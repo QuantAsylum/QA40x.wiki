@@ -9,3 +9,17 @@ There are some basic pieces you are going to use your analyzer. Because most of 
 Some common accessories you will need:
 
 ### BNC Shorting Blocks
+Shorting blocks are used to short in the unused INPUTS on the audio analyzer (never connect to the outputs of the analyzer as it can overheat the output opamps which might cause a shift in performance). 
+
+There are generally two types of shorting blocks: 50 ohms or 75 ohms. Either will work. They are commonly used for terminating CCTV equipment. A picture of some BNC shorting blocks sold on [Amazon](https://www.amazon.com/CESS-Coaxial-Connector-Adapter-Terminator/dp/B01ASF5H18/) are below:
+
+![image](https://user-images.githubusercontent.com/27789827/116827338-56ade300-ab4d-11eb-807e-6a16901d4fa3.png)
+
+You will need at most 4 of these, but they are inexpensive and they will eventually wear out. 
+
+### BNC Cables
+The QA402 uses BNC inputs and outputs. For loopback tests, you might want some short and very flexible BNC cables. These can be useful for patching between the QA401 and other QuantAsylum equipment (such as the QA451). The 6" length works perfectly for loopback and also when the QuantAsylum equipment is stacked.
+
+![image](https://user-images.githubusercontent.com/27789827/116827584-8c070080-ab4e-11eb-8b86-382822dfdac5.png)
+
+For single-ended loopback tests, you will need 2 of these (4 for balanced). 
