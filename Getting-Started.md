@@ -50,9 +50,15 @@ Region 3 is the graph display area.
 Region 4 is the status bar.
 
 ## Making a First Measurements
-For a first measurement, using a BNC cable and a shorting block, configure your QA402 as shown below:
+For a first measurement, using a BNC cable and a shorting block, configure your QA402 as shown below (the red line represents a BNC jumper, and the red block represents a shorting block):
 
 ![image](https://user-images.githubusercontent.com/27789827/116828229-3af90b80-ab52-11eb-9367-991085ec5d10.png)
 
 The configuration shown above is known as a single-ended loopback. And because we aren't using the L-input, it must be shorted to ensure it doesn't pick up extraneous noise.
+
+With the hardware configured, click in the control area on the left side of the application, and use the mouse wheel (or two finger drag on the trackpad) and reveal lower portion of the control panel. Specifically, we want to see the "Generators", "Full Scale Inputs" and "Run/Stop" portions of the panel as highlighted below:
+
+![image](https://user-images.githubusercontent.com/27789827/116831996-a3061c80-ab67-11eb-987e-657729ce2daf.png)
+
+
 
