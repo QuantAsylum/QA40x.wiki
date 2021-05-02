@@ -25,4 +25,26 @@ The QA402 uses BNC inputs and outputs. For loopback tests, you might want some s
 For single-ended loopback tests, you will need 2 of these (4 for balanced). The best source of BNC cables we've found is [PI Manufacturing](https://www.pimfg.com/product-detail/VB870-BNC-MM-6)
 
 ### USB Cable
-The QA402 pulls around 800 mA of current over the USB connection. You want to minimize the drop across the USB cable, and that means you'll want what is normally called a "heavy duty USB cable". Often, you'll see the wire gauges written on the side of the sleeve. Look for cables that are 24 gauge for the power conductors. As with the BNC shorting blocks, [Amazon](https://www.amazon.com/gp/product/B01D8RBSPM) is a good place for these 24 AWG cables
+The QA402 pulls around 800 mA of current over the USB connection. You want to minimize the drop across the USB cable, and that means you'll want what is normally called a "heavy duty USB cable". Often, you'll see the wire gauges written on the side of the sleeve. Look for cables that are 24 gauge for the power conductors. As with the BNC shorting blocks, [Amazon](https://www.amazon.com/gp/product/B01D8RBSPM) is a good place for these 24 AWG cables.
+
+### USB Hub
+A hub probably isn't needed, but a powered hub is an easy way to ensure you are supplying the QA402 with enough current AND it also makes it easy to add more USB-powered test equipment down the road. We use these [14-port USB Hubs](https://www.amazon.com/gp/product/B00HL7Z46K).
+
+With the cabling sorted out, let's move on to your first connections.
+
+# Connecting the QA402
+After you have installed the QA402 software (latest release is [here](https://github.com/QuantAsylum/QA402/releases/)), you can plug in the QA402 to your USB connection. The QA402 is a driverless install. This means you can install the program to a USB drive and easily move the hardware from your desktop to a machine in your factory without needing another install. 
+
+After connecting the QA402, you'll want to check out the application to ensure it connected. This will be shown on the lower left side of the application. 
+
+![image](https://user-images.githubusercontent.com/27789827/116827960-b5289080-ab50-11eb-8b56-4e12339f9673.png)
+
+Before we get into making measurements, let's look the 4 regions of the application shown via callouts in the picture above. 
+
+Region 1 is the left side of the application. This is the control area. You can scroll the control area (if needed) my moving your mouse into the control area, clicking to give the control focus, and then using your mouse wheel to scroll up or down. If you are using a laptop with a trackpad, then a two-finger drag will usually emulate the mouse wheel. 
+
+Region 2 is the measurement area. You can bring up a dialog to pick which measurements you want by clicking in this area. You can also close measurements by clicking the 'X' on each tile, and you can re-order the measurements by clicking your mouse in the "triple stack" next to the 'X' and dragging. 
+
+Region 3 is the graph display area.
+
+Region 4 is the status bar.
