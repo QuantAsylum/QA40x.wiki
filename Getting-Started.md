@@ -48,3 +48,11 @@ Region 2 is the measurement area. You can bring up a dialog to pick which measur
 Region 3 is the graph display area.
 
 Region 4 is the status bar.
+
+## Making a First Measurements
+For a first measurement, using a BNC cable and a shorting block, configure your QA402 as shown below:
+
+![image](https://user-images.githubusercontent.com/27789827/116828229-3af90b80-ab52-11eb-9367-991085ec5d10.png)
+
+The configuration shown above is known as a single-ended loopback. And because we aren't using the L-input, it must be shorted to ensure it doesn't pick up extraneous noise.
+
