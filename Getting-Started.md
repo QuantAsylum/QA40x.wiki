@@ -64,4 +64,9 @@ In the Run/Stop section, you have the option to select a sample rate and "Press 
 
 The I2S button controls whether or not the front-panel Expansion Connector is generating a tone as specified by Gen1. Currently, the front-panel I2S feature is under development. 
 
-Press the "Press to Run" button and verify the Gen1 button is enabled. 
+Press the "Press to Run" button (item 1 in the screen below) and verify the Gen1 button (item 2) is enabled. You should see a yellow trace updating in the graph region (item 3).
+
+![image](https://user-images.githubusercontent.com/27789827/116835190-4b22e200-ab76-11eb-8fb8-8c43c163b501.png)
+
+In the area highlighted by item 4 in the plot above, click in that region and you'll be greeted with a dialog that will allow you to add measurements. Add the following measurements: 
+
