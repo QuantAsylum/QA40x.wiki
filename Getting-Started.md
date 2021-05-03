@@ -60,5 +60,8 @@ With the hardware configured, click in the control area on the left side of the 
 
 ![image](https://user-images.githubusercontent.com/27789827/116831996-a3061c80-ab67-11eb-987e-657729ce2daf.png)
 
+In the Run/Stop section, you have the option to select a sample rate and "Press to Run" to begin an acquisition. The Idle button determines the behavior of the analyzer when it's NOT acquiring data. If the Idle button is off, the the analyzer will be "silent" when not acquiring. That is, nothing will come out of the outputs. If the Idle button is on, then the analyzer will emit a tone at the Gen1 settings (level and frequency) IF Gen1 is enabled. 
 
+The I2S button controls whether or not the front-panel Expansion Connector is generating a tone as specified by Gen1. Currently, the front-panel I2S feature is under development. 
 
+Press the "Press to Run" button and verify the Gen1 button is enabled. 
