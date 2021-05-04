@@ -4,7 +4,7 @@ The full REST API is available when you load the URL http://localhost:9402 with 
 
 # A Simple Example
 
-For this simple example, we're going to use cURL, which is a command line program that allows you to quickly send and receive data using various internet protocols. 
+For this simple example, we're going to use cURL, which is a command line program available on most platforms that allows you to quickly send and receive data using various internet protocols. 
 
 With the QA40x application running, let's first do a query to learn the version of the QA40x application:
 
