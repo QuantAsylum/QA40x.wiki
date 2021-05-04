@@ -23,5 +23,21 @@ If the QA402 input level was set to something other than 6 dBV, then you should 
 
 ```curl -d "" -X PUT http://localhost:9402/Settings/Input/Max/12```
 
+Now let's try sending a sequence of REST commands. What we'll do below is 1) set the analyzer to its default settings, set the max input to +18 dBV, enable Gen1 to generate a 1 kHz sine at 0 dBV, do an acquisition, and then make an RMS measurement from 20 to 20 kHz.
 
+```
+curl -d "" -X PUT http://localhost:9402/Settings/Default
+{ "SessionId":"3385396359" }
+curl -d "" -X PUT http://localhost:9402/Settings/Input/Max/18
+{ "SessionId":"3385396359" }
+curl -d "" -X PUT http://localhost:9402/Settings/AudioGen/Gen1/On/1000/0
+{ "SessionId":"3385396359" }
+curl -d "" -X POST http://localhost:9402/Acquisition
+{ "SessionId":"3107986534" }
+curl -d "" -X GET http://localhost:9402/RmsDbv/20/20000
+{ "SessionId":"3107986534", "Left":"-0.0576729794600683", "Right":"0.0469983685396606" }
+```
 
+And from the returned JSON above, we can see the left channel measured -0.057 dBV in RMS (20 to 20 kHz).
+
+# Using REST in Your Favorite Language
