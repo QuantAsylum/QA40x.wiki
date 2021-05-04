@@ -74,3 +74,12 @@ static private async Task Put(string url, string token = "", int value = 0)
 ```
 And inside the above, the heavy lifting is done by the Client.PutAsync(), which is a standard library function.
 
+Python can also do this out of the box, just include 
+```
+import requests
+```
+and you can use something like
+```
+resp = requests.put('http://localhost:9401/Settings/Input/Max/6')
+```
+to set the attenuator to +6 dBV.
