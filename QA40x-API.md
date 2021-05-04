@@ -5,3 +5,23 @@ The full REST API is available when you load the URL http://localhost:9402 with 
 # A Simple Example
 
 For this simple example, we're going to use cURL, which is a command line program that allows you to quickly send and receive data using various internet protocols. 
+
+With the QA40x application running, let's first do a query to learn the version of the QA40x application:
+
+```
+curl -d "" -X GET http://localhost:9402/Status/Version
+{ "SessionId":"577663019", "Value":"0.97" }
+```
+
+Notice what is returned: It's a short JSON document with two fields. The first is a session ID, and the second is a value. These are both strings that you may or may not wish to convert to ints or doubles. The HTTP GET that we're doing above is what happens every time you enter a URL into a browser. And thus ```http://localhost:9402/Status/Version``` could be entered into your browser and you'd see the raw JSON, as above, returned.
+
+Above we tried an HTTP GET verb. How about an HTTP PUT verb. For that, let's change the relay setting so we can hear a click as the relay changes state:
+
+```curl -d "" -X PUT http://localhost:9402/Settings/Input/Max/6```
+
+If the QA402 input level was set to something other than 6 dBV, then you should have heard a click. You can change the max input level to 12 dBV using:
+
+```curl -d "" -X PUT http://localhost:9402/Settings/Input/Max/12```
+
+
+
