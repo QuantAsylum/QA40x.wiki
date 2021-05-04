@@ -83,3 +83,40 @@ and you can use something like
 resp = requests.put('http://localhost:9401/Settings/Input/Max/6')
 ```
 to set the attenuator to +6 dBV.
+
+## Retrieving Data Series
+
+You can retrieve the raw time series data captured by the QA402 if you'd like to perform your own processing on that data. If we run the following:
+
+```
+curl -d "" -X PUT http://localhost:9402/Settings/Default
+curl -d "" -X PUT http://localhost:9402/Settings/BufferSize/1024
+curl -d "" -X POST http://localhost:9402/Acquisition
+curl -d "" -X GET http://localhost:9402/Data/Time/Input
+```
+
+What is returned is
+```
+curl -d "" -X PUT http://localhost:9402/Settings/Default
+{ "SessionId":"3107986534" }
+curl -d "" -X PUT http://localhost:9402/Settings/BufferSize/1024
+{ "SessionId":"3107986534" }
+curl -d "" -X POST http://localhost:9402/Acquisition
+{ "SessionId":"3987110919" }
+curl -d "" -X GET http://localhost:9402/Data/Time/Input
+{ "SessionId":"3987110919", "Length":"1024",  "Dx":"2.08333333333333E-05", "Left":"st0DT7RUZD+SHD0/m3diP1dMiq0TgGQ/khw9P5t3Yj+SHD0/m3diP4XBvaEO22U/OIvDnfqiYj+EaNBaufliPwoWkKn/R2E/odCpI331YT865LDkT4RlP3Nbdi+CmmA/c1t2L4KaYD8/73i5TyheP784g+xA8WA/ZgD3kfX9Yz/AkXAzltJjP5IcPT+bd2I/khw9P5t3Yj8Mb33wVClkPxnK/I3hxWA/P+94uU8oXj+KzIV2Dn9eP1dMiq0TgGQ/sIQWCF9zYT8ZyvyN4cVgPwoWkKn/R2E/wJFwM5bSYz+WzhfNRTpoP6HQqSN99WE/vzi[Truncated]
+```
+
+The last curl command--the ```/Data/Time/Input``` returns a large JSON document. We can see the session ID, the length (the number of samples for each channel), and the time spacing between each sample (1/2.083e-5 = 48kSps). The left channel comes back as a long string of Base64 encoded text. You can use your favorite method for converting a Base64 string into a byte array and then a double array. In C#, this code might appears as follows:
+
+```
+static double[] ConvertBase64ToDoubles(string base64DoubleArray)
+{
+    byte[] byteArray = Convert.FromBase64String(base64DoubleArray);
+    double[] doubleArray = new double[byteArray.Length / sizeof(double)];
+    Buffer.BlockCopy(byteArray, 0, doubleArray, 0, byteArray.Length);
+    return doubleArray;
+}
+```
+
+In summary, you can control the QA40x with any language that can speak basic internet, and you usually don't need any intermediate DLLs or libraries to make it work. 
