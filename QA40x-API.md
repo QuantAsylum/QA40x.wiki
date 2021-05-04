@@ -12,7 +12,6 @@ With the QA40x application running, let's first do a query to learn the version 
 curl -d "" -X GET http://localhost:9402/Status/Version
 { "SessionId":"577663019", "Value":"0.97" }
 ```
-
 Notice what is returned: It's a short JSON document with two fields. The first is a session ID, and the second is a value. These are both strings that you may or may not wish to convert to ints or doubles. The HTTP GET that we're doing above is what happens every time you enter a URL into a browser. And thus ```http://localhost:9402/Status/Version``` could be entered into your browser and you'd see the raw JSON, as above, returned.
 
 Above we tried an HTTP GET verb. How about an HTTP PUT verb. For that, let's change the relay setting so we can hear a click as the relay changes state:
@@ -41,3 +40,37 @@ curl -d "" -X GET http://localhost:9402/RmsDbv/20/20000
 And from the returned JSON above, we can see the left channel measured -0.057 dBV in RMS (20 to 20 kHz).
 
 # Using REST in Your Favorite Language
+The benefit of REST is that every language has to provide a means for speaking REST to enable developers to do basic tasks, and thus it's often part of the included API. That means you'll want to write simple wrappers for the API calls you want to use. These simple wrappers will convert from strongly-typed quantities to the more loosely typed quantities needed by REST. 
+
+In C#, a function to wrap the Generator 1 control might appear as follows:
+
+```
+static public async Task SetGen1(double freqHz, double ampDbv, bool enabled)
+{
+    await Put(string.Format($"/Settings/AudioGen/Gen1/{freqHz.ToString()}/{ampDbv.ToString()}/{0}", enabled ? "True" : "False"));
+}
+```
+
+Note what is going on above: We take three values, which are the frequency, the amplitude and whether or not the generator is to be enabled. Those are converted to strings, and that calls a Put method, which appears as:
+
+```
+static private async Task Put(string url, string token = "", int value = 0)
+{
+    string json;
+
+    if (token != "")
+        json = string.Format("{{\"{0}\":{1}}}", token, value);
+    else
+        json = "{{}}";
+
+    StringContent content = new StringContent(json, Encoding.UTF8, "application/json");
+
+    HttpResponseMessage response = await Client.PutAsync(url, content);
+
+    // Throw an exception if not successful
+    response.EnsureSuccessStatusCode();
+    response.Dispose();
+}
+```
+And inside the above, the heavy lifting is done by the Client.PutAsync(), which is a standard library function.
+
