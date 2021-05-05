@@ -6,5 +6,7 @@ Did your QA402 just arrive? Try [Getting-Started](https://github.com/QuantAsylum
 
 Looking to automate your QA402 with Python? Java? C++? C#? Haskell? LabView? Try [QA40x API](https://github.com/QuantAsylum/QA402/wiki/QA40x-API)
 
+Sample code to "drive" the QA40x application via REST is located [here](https://github.com/QuantAsylum/QA402_REST_TEST)
+
 
 
