@@ -80,7 +80,7 @@ import requests
 ```
 and you can use something like
 ```
-resp = requests.put('http://localhost:9401/Settings/Input/Max/6')
+resp = requests.put('http://localhost:9402/Settings/Input/Max/6')
 ```
 to set the attenuator to +6 dBV.
 
