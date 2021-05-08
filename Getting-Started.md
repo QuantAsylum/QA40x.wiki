@@ -1,7 +1,7 @@
 # Getting started with your QA402
 
 ## Introduction
-Audio analyzers are complex devices. The aim of this guide is to get you making basic meaningful measurements quickly, and also as a go-to to verify your QA402 is operating as expected.
+Audio analyzers are complex devices. The aim of this guide is to get you making basic meaningful measurements quickly, and also as a go-to guide to verify that your QA402 is operating as expected.
 
 ## Needed Accessories
 There are some basic pieces you are going to use your analyzer. Because most of what you are testing will require some sort of custom connector to connect between the QA402 and your Device Under Test (DUT), we don't provide cables. We also don't provide a USB cable, because anymore most have plenty of USB cables and additional cables just end up in the trash.
@@ -9,23 +9,23 @@ There are some basic pieces you are going to use your analyzer. Because most of 
 Some common accessories you will need:
 
 ### BNC Shorting Blocks
-Shorting blocks are used to short in the unused INPUTS on the audio analyzer (never connect to the outputs of the analyzer as it can overheat the output opamps which might cause a shift in performance). 
+Shorting blocks are used to short the unused INPUTS on the audio analyzer. NEVER connect a shorting block to the outputs of the analyzer as it can overheat the output opamps and that could cause a shift in performance). 
 
 There are generally two types of shorting blocks: 50 ohms or 75 ohms. Either will work. They are commonly used for terminating CCTV equipment. A picture of some BNC shorting blocks sold on [Amazon](https://www.amazon.com/CESS-Coaxial-Connector-Adapter-Terminator/dp/B01ASF5H18/) are below:
 
 ![image](https://user-images.githubusercontent.com/27789827/116827338-56ade300-ab4d-11eb-807e-6a16901d4fa3.png)
 
-You will need at most 4 of these, but they are inexpensive and they will eventually wear out. 
+You will need at most 4 of these, but they are inexpensive and they will eventually "wear out" and deliver an intermittent connection.
 
 ### BNC Cables
 The QA402 uses BNC inputs and outputs. For loopback tests, you might want some short and very flexible BNC cables. These can be useful for patching between the QA401 and other QuantAsylum equipment (such as the QA451). The 6" length works perfectly for loopback and also when the QuantAsylum equipment is stacked.
 
 ![image](https://user-images.githubusercontent.com/27789827/116827584-8c070080-ab4e-11eb-8b86-382822dfdac5.png)
 
-For single-ended loopback tests, you will need 2 of these (4 for balanced). The best source of BNC cables we've found is [PI Manufacturing](https://www.pimfg.com/product-detail/VB870-BNC-MM-6)
+For single-ended loopback tests, you will need 2 of these (4 for balanced). The best source of BNC cables we've found is [PI Manufacturing](https://www.pimfg.com/product-detail/VB870-BNC-MM-6). 
 
 ### USB Cable
-The QA402 pulls around 800 mA of current over the USB connection. You want to minimize the drop across the USB cable, and that means you'll want what is normally called a "heavy duty USB cable". Often, you'll see the wire gauges written on the side of the sleeve. Look for cables that are 24 gauge for the power conductors. As with the BNC shorting blocks, [Amazon](https://www.amazon.com/gp/product/B01D8RBSPM) is a good place for these 24 AWG cables.
+The QA402 pulls around 800 mA of current over the USB connection. You want to minimize the drop across the USB cable, and that means you'll want what is normally called a "heavy duty USB cable". Often, you'll see the wire gauges written on the side of the sleeve. Look for cables that are 24 gauge for the power conductors. As with the BNC shorting blocks, [Amazon](https://www.amazon.com/gp/product/B01D8RBSPM) is a good place for these 24 AWG cables if you don't already have some.
 
 ### USB Hub
 A hub probably isn't needed, but a powered hub is an easy way to ensure you are supplying the QA402 with enough current AND it also makes it easy to add more USB-powered test equipment down the road. We use these [14-port USB Hubs](https://www.amazon.com/gp/product/B00HL7Z46K).
@@ -66,7 +66,23 @@ The I2S button controls whether or not the front-panel Expansion Connector is ge
 
 Press the "Press to Run" button (item 1 in the screen below) and verify the Gen1 button (item 2) is enabled. You should see a yellow trace updating in the graph region (item 3).
 
-![image](https://user-images.githubusercontent.com/27789827/116835190-4b22e200-ab76-11eb-8fb8-8c43c163b501.png)
+![image](https://user-images.githubusercontent.com/27789827/117550414-1b039500-aff5-11eb-8de6-53245de8393e.png)
 
-In the area highlighted by item 4 in the plot above, click in that region and you'll be greeted with a dialog that will allow you to add measurements. Add the following measurements: 
+In the area highlighted by item 4 in the plot above, click in that region and you'll be greeted with a dialog that will allow you to add measurements. Add the following measurements and then click OK
+
+![image](https://user-images.githubusercontent.com/27789827/117550461-628a2100-aff5-11eb-9ac3-06e53d636fd2.png)
+
+The application screen should now appears as follows:
+
+![image](https://user-images.githubusercontent.com/27789827/117550497-8fd6cf00-aff5-11eb-883b-c2d01d550d05.png)
+
+Now, notice our full scale input level is +42 dBV. Generally, we want to be about 20 dB below our full scale input for best performance. Since we're at -10 dB, +20 dB that would be +10 dBV. Let's pick +12 as that is closest. Click that button should result in an audible relay click and an improvement to the measurements:
+
+![image](https://user-images.githubusercontent.com/27789827/117550544-d9271e80-aff5-11eb-8be5-c05d18c997d9.png)
+
+Next, let's increase the size of the FFT. When we change the FFT size, note the FFT measurement tile is automatically added to the display. You can also click on peaks and add markers. 
+
+![image](https://user-images.githubusercontent.com/27789827/117550631-3cb14c00-aff6-11eb-8ebc-f79815b9b9ad.png)
+
+More coming...
 
