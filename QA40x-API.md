@@ -122,3 +122,10 @@ static double[] ConvertBase64ToDoubles(string base64DoubleArray)
 ```
 
 In summary, you can control the QA40x with any language that can speak basic internet, and you usually don't need any intermediate DLLs or libraries to make it work. 
+
+## Sample Code
+There is a sample application on github (located [here](https://github.com/QuantAsylum/QA402_REST_TEST) that allows you to make measurements programmatically in C#. In the screen shot below, you can see the application screen.
+
+![image](https://user-images.githubusercontent.com/27789827/117587883-f41c9000-b0d4-11eb-8678-467e6b8040fd.png)
+
+The button Full Measurement Start and Full Measurement Stop will start/stop a series of measurements over and over.
