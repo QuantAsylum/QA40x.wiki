@@ -1,5 +1,7 @@
 The QA40x can be controlled by an application you write using a REST API. REST defines a method of connecting which relies in internet primitives to set and query the state of the QA402, initiate acquisitions, and perform maths (such as THD or SNR) on those acquisitions. Because REST is so pervasive, just about any computer language that can speak internet protocols can control the QA40x hardware.
 
+In short, to communicate with the QA402, you will issue a series of HTTP protocol commands, such as GET and PUT along with a URL. If you need to capture raw data, you'd do it just as if you were asking a website for that data. The benefit of this approach is huge: It can be supported out-of-the-box by just about any language out there, and the methods for interacting with a web server and very refined on most all languages. You don't need DLLs or special libraries. 
+
 The full REST API is available when you load the URL http://localhost:9402 with the QA40x application running.
 
 # A Simple Example
