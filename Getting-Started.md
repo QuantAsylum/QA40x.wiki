@@ -84,5 +84,15 @@ Next, let's increase the size of the FFT. When we change the FFT size, note the 
 
 ![image](https://user-images.githubusercontent.com/27789827/117550631-3cb14c00-aff6-11eb-8ebc-f79815b9b9ad.png)
 
-More coming...
+## Measuring Frequency Response
+Frequency Response is a common measurement to make with an audio analyzer. A useful shortcut to get the analyzer back to a known state is the File -> New Settings menu option. This will set the analyzer to a known state, which is often easier than trying to put all the settings back to their default state by hand. 
 
+![image](https://user-images.githubusercontent.com/27789827/118572072-6a07a380-b734-11eb-97ab-c3baec4d4a1b.png)
+
+Once you have reverted to known settings, click on the FR button and press the space bar. The FR button will enable the frequency response mode of operation, and the space bar will begin acquisitions. If you can't see the FR button, then either enlarge the window so you can, use the mouse scroll wheel to scroll in the control area to expose it, use the page up/down buttons or, if in a laptop, drag the trackpad with two fingers.
+
+![image](https://user-images.githubusercontent.com/27789827/118572145-9c190580-b734-11eb-863e-95e76aa411a1.png)
+
+The device-under-test will be connected between the QA402 output and QA402 input. For the example below, a simple single-pole low-pass-filter was connected. Note that when the FR button was pressed, we saw a measurement tile pop-up showing that we were using an expo chirp and it was at -12 dBV:
+
+![image](https://user-images.githubusercontent.com/27789827/118572296-f1edad80-b734-11eb-9634-d71752ae0739.png)
