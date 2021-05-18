@@ -96,3 +96,9 @@ Once you have reverted to known settings, click on the FR button and press the s
 The device-under-test will be connected between the QA402 output and QA402 input. For the example below, a simple single-pole low-pass-filter was connected. Note that when the FR button was pressed, we saw a measurement tile pop-up showing that we were using an expo chirp and it was at -12 dBV:
 
 ![image](https://user-images.githubusercontent.com/27789827/118572296-f1edad80-b734-11eb-9634-d71752ae0739.png)
+
+Finally, use the Y MIN and YMAX buttons to adjust the Y axis scale. You can also right click on the X LOG button in the Axis Settings control group to adjust the X axis from 100 to 10 kHz.
+
+The resulting graph clearly shows the 3 dB point of the LPF at around 1.3 kHz:
+
+![image](https://user-images.githubusercontent.com/27789827/118574339-0d5ab780-b739-11eb-9b06-641f0dcf7276.png)
