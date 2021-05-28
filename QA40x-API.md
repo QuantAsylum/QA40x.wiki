@@ -123,6 +123,91 @@ static double[] ConvertBase64ToDoubles(string base64DoubleArray)
 
 In summary, you can control the QA40x with any language that can speak basic internet, and you usually don't need any intermediate DLLs or libraries to make it work. 
 
+### Debugging
+When debugging, there are basically two things that can go wrong. The first is that you asked for a web page that doesn't exist. The second is that a parameter didn't make sense. In both cases, the HTTP status code should shed some light on the problem.
+
+First, let's look at a well-formed URL. Below we set AudioGen 1 to 1000 Hz and -10 dBV:
+
+```
+curl -v -d "" -X PUT http://localhost:9402/Settings/AudioGen/Gen1/On/1000/-10
+*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 9402 (#0)
+> PUT /Settings/AudioGen/Gen1/On/1000/-10 HTTP/1.1
+> Host: localhost:9402
+> User-Agent: curl/7.55.1
+> Accept: */*
+> Content-Length: 0
+> Content-Type: application/x-www-form-urlencoded
+>
+< HTTP/1.1 200 OK
+< Content-Length: 19
+< Content-Type: application/json
+< Server: Microsoft-HTTPAPI/2.0
+< Access-Control-Allow-Origin: *
+< Date: Fri, 28 May 2021 23:41:28 GMT
+<
+{ "SessionId":"0" }* Connection #0 to host localhost left intact
+```
+
+Note we're using the -v command in cURL which gives us verbose output. Note the HTTP response is 200 which says everything is OK.
+
+Let's try again, and this time we will mis-spell settings (there's an extra 't' in the middle:
+
+```
+curl -v -d "" -X PUT http://localhost:9402/Setttings/AudioGen/Gen1/On/1000/-10
+*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 9402 (#0)
+> PUT /Setttings/AudioGen/Gen1/On/1000/-10 HTTP/1.1
+> Host: localhost:9402
+> User-Agent: curl/7.55.1
+> Accept: */*
+> Content-Length: 0
+> Content-Type: application/x-www-form-urlencoded
+>
+< HTTP/1.1 400 Bad Request
+< Transfer-Encoding: chunked
+< Server: Microsoft-HTTPAPI/2.0
+< Date: Fri, 28 May 2021 23:44:11 GMT
+* HTTP error before end of send, stop sending
+<
+* Closing connection 0
+```
+
+Above, the HTTP response is a "bad request": The QA402 server couldn't find that web page that was requested.
+
+Next, let's try again, this time specifying we want to change Generator 8 (which doesn't exist):
+
+```
+curl -v -d "" -X PUT http://localhost:9402/Settings/AudioGen/Gen8/On/1000/-10
+*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 9402 (#0)
+> PUT /Settings/AudioGen/Gen8/On/1000/-10 HTTP/1.1
+> Host: localhost:9402
+> User-Agent: curl/7.55.1
+> Accept: */*
+> Content-Length: 0
+> Content-Type: application/x-www-form-urlencoded
+>
+< HTTP/1.1 400 Generator specified must be 'Gen1' or 'Gen2'
+< Content-Length: 19
+< Content-Type: application/json
+< Server: Microsoft-HTTPAPI/2.0
+< Access-Control-Allow-Origin: *
+< Date: Fri, 28 May 2021 23:45:32 GMT
+* HTTP error before end of send, stop sending
+<
+{ "SessionId":"0" }* Closing connection 0
+```
+
+Now we see the HTTP return code is a 400, and this time we get some guidance that the generator must be Gen1 or Gen2.
+
+In summary, look to the HTTP response code for a clue where things are going wrong. If you are on Linux, then you'll have the console output in the window that you launched the QA40x app, and that may have even more information available. 
+
+
+
 ## Sample Code
 There is a sample application on github (located [here](https://github.com/QuantAsylum/QA402_REST_TEST) that allows you to make measurements programmatically in C#. In the screen shot below, you can see the application screen.
 
