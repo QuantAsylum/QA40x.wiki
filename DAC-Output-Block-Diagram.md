@@ -13,3 +13,5 @@ Exponential Chirp. An expo chirp is useful for quickly testing frequency respons
 As the block diagram shows, the input to the DAC can be sourced from one of five inputs (with one of the inputs being "ground" which will send all-zeros to the DAC.
 
 The output of the DAC then passes through a 4 step attenuator with either 0, 10, 20 or 30 dB of attenuation. The DAC output level and attenuator setting are determined internally. The post attenuator amplifiers generate the signals that are fed to the output BNC connectors. 
+
+The mux settings can be controlled from the front panel of the Analyzer or via the REST command HTTP PUT /Settings/OutputSource/.
