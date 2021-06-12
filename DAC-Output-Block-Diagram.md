@@ -6,9 +6,11 @@ Multitone Sines. This can be a user-selected number of sines per octave. Multito
 
 White Noise. White noise can be useful for testing the frequency response of acoustic elements in non-anechoic chambers. You can specify the RMS of the generated noise in a 20 to 20 kHz bandwidth.
 
-Exponential Chirp. An expo chirp is useful for quickly testing frequency response. You can specify the amplitude of the swept signal
+Exponential Chirp. An expo chirp is useful for quickly testing frequency response. You can specify the amplitude of the swept signal.
+
+User Provided. This is a pair of Base64 encoded strings representing left and right channel data as part of the REST interface.
  
-![image](https://user-images.githubusercontent.com/27789827/121745565-547a6500-cab9-11eb-85eb-6b162dff49b4.png)
+![image](https://user-images.githubusercontent.com/27789827/121759981-31fa4300-cadd-11eb-9e36-b347d4a35e90.png)
 
 As the block diagram shows, the input to the DAC can be sourced from one of five inputs (with one of the inputs being "ground" which will send all-zeros to the DAC.
 
