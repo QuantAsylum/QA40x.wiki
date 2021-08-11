@@ -9,23 +9,23 @@ There are some additional pieces you are going to need use your analyzer. Becaus
 Some common accessories you will need:
 
 ### BNC Shorting Blocks
-Shorting blocks are used to short the unused INPUTS on the audio analyzer. NEVER connect a shorting block to the outputs of the analyzer as it can overheat the output opamps and that could cause a shift in performance). 
+Shorting blocks are used to short the unused INPUTS on the audio analyzer. NEVER connect a shorting block to the outputs of the analyzer as it can overheat the output opamps and that could cause a shift in performance. 
 
 There are generally two types of shorting blocks: 50 ohms or 75 ohms. Either will work. They are commonly used for terminating CCTV equipment. A picture of some BNC shorting blocks sold on [Amazon](https://www.amazon.com/CESS-Coaxial-Connector-Adapter-Terminator/dp/B01ASF5H18/) are below:
 
 ![image](https://user-images.githubusercontent.com/27789827/116827338-56ade300-ab4d-11eb-807e-6a16901d4fa3.png)
 
-You will need at most 4 of these, but they are inexpensive and they will eventually "wear out" and deliver an intermittent connection.
+You will need at most 4 of these, but they are inexpensive and they will eventually "wear out" and deliver an intermittent connection. So, look for a deal where you are buying 10 at a time. They are handy to have around.
 
 ### BNC Cables
-The QA402 uses BNC inputs and outputs. For loopback tests, you might want some short and very flexible BNC cables. These can be useful for patching between the QA401 and other QuantAsylum equipment (such as the QA451). The 6" length works perfectly for loopback and also when the QuantAsylum equipment is stacked.
+The QA402 uses BNC inputs and outputs. For loopback tests, you might want some short and very flexible BNC cables. These can be useful for patching between the QA401 and other QuantAsylum equipment (such as the QA451). The 6" length works perfectly for loopback and also when the QuantAsylum equipment is stacked atop each other.
 
 ![image](https://user-images.githubusercontent.com/27789827/116827584-8c070080-ab4e-11eb-8b86-382822dfdac5.png)
 
 For single-ended loopback tests, you will need 2 of these (4 for balanced). The best source of BNC cables we've found is [PI Manufacturing](https://www.pimfg.com/product-detail/VB870-BNC-MM-6). 
 
 ### USB Cable
-The QA402 pulls around 800 mA of current over the USB connection. You want to minimize the drop across the USB cable, and that means you'll want what is normally called a "heavy duty USB cable". Often, you'll see the wire gauges written on the side of the sleeve. Look for cables that are 24 gauge for the power conductors. As with the BNC shorting blocks, [Amazon](https://www.amazon.com/gp/product/B01D8RBSPM) is a good place for these 24 AWG cables if you don't already have some.
+The QA402 pulls around 800 mA of current over the USB connection. You want to minimize the drop across the USB cable, and that means you'll want what is normally called a "heavy duty USB cable." Often, you'll see the wire gauges written on the side of the sleeve. Look for cables that are 24 gauge for the power conductors. As with the BNC shorting blocks, [Amazon](https://www.amazon.com/gp/product/B01D8RBSPM) is a good place for these 24 AWG cables if you don't already have some.
 
 ### USB Hub
 A hub probably isn't needed, but a powered hub is an easy way to ensure you are supplying the QA402 with enough current AND it also makes it easy to add more USB-powered test equipment down the road. We use these [14-port USB Hubs](https://www.amazon.com/gp/product/B00HL7Z46K).
@@ -102,3 +102,50 @@ Finally, use the Y MIN and YMAX buttons to adjust the Y axis scale. You can also
 The resulting graph clearly shows the 3 dB point of the LPF at around 1.3 kHz:
 
 ![image](https://user-images.githubusercontent.com/27789827/129060944-d1de5f81-b605-42ea-81f7-e66f9b37aa50.png)
+
+## Measuring Noise
+
+Noise is a basic audio measurement. Let's first measure the self-noise of the QA402. Start with the following procedure
+
+1. Short all inputs of the QA402 using a BNC shorting block.
+2. Select File-> New Settings to get to a known state
+3. Change the FFT size to 128k.
+4. Add the measurement "RMS dBV"
+5. Set the full scale input to 0 dBV
+
+The display should appear as follows: 
+
+![image](https://user-images.githubusercontent.com/27789827/129062293-c553eaca-89b6-41c8-945f-bb88f2e6d913.png)
+
+The self-noise of the QA402 would be reported as "-114.56 dBV (no weighting)."
+
+If we wanted to make an A-weighted noise measurement, we'd press the A-Weighting button:
+
+![image](https://user-images.githubusercontent.com/27789827/129062597-35eec781-5305-4945-8e8d-10a1c00b402b.png)
+
+In this case, the self-noise of the QA402 would be reported as "-116.57 dBV (A Weighting)."
+
+Note that as we change in the full scale input, the noise floor changes. That is, the noise floor will rise about 6 dB if we select the 6 dBV full scale input range. 
+
+While the above measures the self-noise of the QA402, you could replace the shorting blocks with BNC cables and connect to your DUT and make a noise measurement of that DUT. 
+
+## Measuring THD(N) in loopback
+
+To measure the THD or THD+N of the QA402 in loopback, do the following:
+
+1. Short the L- and R- inputs with a shorting block.
+2. Connect the L+ output to the L+ input, and the R+ output to the R+ input
+3. Select File-> New Settings to get to a known state
+4. Change the FFT size to 16k
+5. Enable Gen1 (the default amplitude is -10 dBV)
+6. Select +18 dBV full scale input
+
+Begin running (press the run/stop button), and then press the THD measurement button (or, add the THD measurement by clicking at the top of the graph). You should see a display similar to what is shown below: 
+
+![image](https://user-images.githubusercontent.com/27789827/129064456-12c8750e-0b14-4dce-bdff-81bd571602c9.png)
+
+From the plot, we cannot see any harmonics. As you increase the FFT size, you'll reduce the displayed noise floor and harmonics should appear. Increase the FFT size to 512k, and disable the right channel. Then, click on the peak of the fundamental and a harmonic to display markers. Note the markers will only update after an acquisition is complete, so monitor the status in the lower left to watch a cycle complete. The graph should be similar to that below:
+
+![image](https://user-images.githubusercontent.com/27789827/129065009-4c6721ab-93ae-4d8a-aa81-1d0326675071.png)
+
+
