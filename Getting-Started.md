@@ -89,11 +89,11 @@ Frequency Response is a common measurement to make with an audio analyzer. A use
 
 ![image](https://user-images.githubusercontent.com/27789827/118572072-6a07a380-b734-11eb-97ab-c3baec4d4a1b.png)
 
-Once you have reverted to known settings, click on the FR button and press the space bar. The FR button will enable the frequency response mode of operation, and the space bar will begin acquisitions. If you can't see the FR button, then either enlarge the window so you can, use the mouse scroll wheel to scroll in the control area to expose it, use the page up/down buttons or, if in a laptop, drag the trackpad with two fingers.
+Once you have reverted to known settings, click on the Expo Chirp button and press the space bar. The Expo Chirp button will enable the frequency response mode of operation, and the space bar will begin acquisitions. If you can't see the Expo Chirp button, then either enlarge the window so you can, use the mouse scroll wheel to scroll in the control area to expose it, use the page up/down buttons or, if in a laptop, drag the trackpad with two fingers.
 
 ![image](https://user-images.githubusercontent.com/27789827/129060094-3e8b401e-cd38-4d7a-95a0-a0cd08238da7.png)
 
-The device-under-test will be connected between the QA402 output and QA402 input. For the example below, a simple single-pole low-pass-filter was connected. Note that when the FR button was pressed, we saw a measurement tile pop-up showing that we were using an expo chirp and it was at -12 dBV. Open the Expo Chirp context menu (right click, or control+click or click + hold) and adjust the amplitude to 0 dBV:
+The device-under-test will be connected between the QA402 output and QA402 input. For the example below, a simple single-pole low-pass-filter was connected. Note that when the Expo Chirp button was pressed, we saw a measurement tile pop-up showing that we were using an expo chirp and it was at -12 dBV. Open the Expo Chirp context menu (right click on the Expo Chirp button, or control+click or click + hold) and adjust the amplitude to 0 dBV:
 
 ![image](https://user-images.githubusercontent.com/27789827/129060383-560754ef-ad5a-4b78-91f1-ce22f71883b9.png)
 
