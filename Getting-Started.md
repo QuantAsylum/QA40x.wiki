@@ -37,7 +37,7 @@ After you have installed the QA402 software (latest release is [here](https://gi
 
 After connecting the QA402, you'll want to check out the application to ensure it connected. This will be shown on the lower left side of the application. 
 
-![image](https://user-images.githubusercontent.com/27789827/116827960-b5289080-ab50-11eb-8b56-4e12339f9673.png)
+![image](https://user-images.githubusercontent.com/27789827/129057876-1665cc06-c701-49f1-acc7-9b18693af4cb.png)
 
 Before we get into making measurements, let's look the 4 regions of the application shown via callouts in the picture above. 
 
@@ -58,7 +58,7 @@ The configuration shown above is known as a single-ended loopback. And because w
 
 With the hardware configured, click in the control area on the left side of the application, and use the mouse wheel (or two finger drag on the trackpad) and reveal lower portion of the control panel. Specifically, we want to see the "Generators", "Full Scale Inputs" and "Run/Stop" portions of the panel as highlighted below:
 
-![image](https://user-images.githubusercontent.com/27789827/116831996-a3061c80-ab67-11eb-987e-657729ce2daf.png)
+![image](https://user-images.githubusercontent.com/27789827/129058155-866bda27-f447-477d-b6a6-8c7e212336f1.png)
 
 In the Run/Stop section, you have the option to select a sample rate and "Press to Run" to begin an acquisition. The Idle button determines the behavior of the analyzer when it's NOT acquiring data. If the Idle button is off, the the analyzer will be "silent" when not acquiring. That is, nothing will come out of the outputs. If the Idle button is on, then the analyzer will emit a tone at the Gen1 settings (level and frequency) IF Gen1 is enabled. 
 
@@ -66,11 +66,11 @@ The I2S button controls whether or not the front-panel Expansion Connector is ge
 
 Press the "Press to Run" button (item 1 in the screen below) and verify the Gen1 button (item 2) is enabled. You should see a yellow trace updating in the graph region (item 3).
 
-![image](https://user-images.githubusercontent.com/27789827/117550414-1b039500-aff5-11eb-8de6-53245de8393e.png)
+![image](https://user-images.githubusercontent.com/27789827/129058542-bbaf8ef9-c9f8-4fdc-81f6-2dab78e3e9ac.png)
 
 In the area highlighted by item 4 in the plot above, click in that region and you'll be greeted with a dialog that will allow you to add measurements. Add the following measurements and then click OK
 
-![image](https://user-images.githubusercontent.com/27789827/117550461-628a2100-aff5-11eb-9ac3-06e53d636fd2.png)
+![image](https://user-images.githubusercontent.com/27789827/129058869-d27946e6-6f56-475f-a697-43abc29d2971.png)
 
 The application screen should now appears as follows:
 
