@@ -74,15 +74,15 @@ In the area highlighted by item 4 in the plot above, click in that region and yo
 
 The application screen should now appears as follows:
 
-![image](https://user-images.githubusercontent.com/27789827/117550497-8fd6cf00-aff5-11eb-883b-c2d01d550d05.png)
+![image](https://user-images.githubusercontent.com/27789827/129059103-da889049-e569-4a92-bb06-48fcafe3d1ba.png)
 
 Now, notice our full scale input level is +42 dBV. Generally, we want to be about 20 dB below our full scale input for best performance. Since we're at -10 dB, +20 dB that would be +10 dBV. Let's pick +12 as that is closest. Click that button should result in an audible relay click and an improvement to the measurements:
 
-![image](https://user-images.githubusercontent.com/27789827/117550544-d9271e80-aff5-11eb-8be5-c05d18c997d9.png)
+![image](https://user-images.githubusercontent.com/27789827/129059339-7944b4e8-41e1-42cf-839d-b0bb1ac95e3e.png)
 
 Next, let's increase the size of the FFT. When we change the FFT size, note the FFT measurement tile is automatically added to the display. You can also click on peaks and add markers. 
 
-![image](https://user-images.githubusercontent.com/27789827/117550631-3cb14c00-aff6-11eb-8ebc-f79815b9b9ad.png)
+![image](https://user-images.githubusercontent.com/27789827/129059610-5d0c3974-302a-4d20-a7ed-efe313cab377.png)
 
 ## Measuring Frequency Response
 Frequency Response is a common measurement to make with an audio analyzer. A useful shortcut to get the analyzer back to a known state is the File -> New Settings menu option. This will set the analyzer to a known state, which is often easier than trying to put all the settings back to their default state by hand. 
@@ -91,14 +91,14 @@ Frequency Response is a common measurement to make with an audio analyzer. A use
 
 Once you have reverted to known settings, click on the FR button and press the space bar. The FR button will enable the frequency response mode of operation, and the space bar will begin acquisitions. If you can't see the FR button, then either enlarge the window so you can, use the mouse scroll wheel to scroll in the control area to expose it, use the page up/down buttons or, if in a laptop, drag the trackpad with two fingers.
 
-![image](https://user-images.githubusercontent.com/27789827/118572145-9c190580-b734-11eb-863e-95e76aa411a1.png)
+![image](https://user-images.githubusercontent.com/27789827/129060094-3e8b401e-cd38-4d7a-95a0-a0cd08238da7.png)
 
-The device-under-test will be connected between the QA402 output and QA402 input. For the example below, a simple single-pole low-pass-filter was connected. Note that when the FR button was pressed, we saw a measurement tile pop-up showing that we were using an expo chirp and it was at -12 dBV:
+The device-under-test will be connected between the QA402 output and QA402 input. For the example below, a simple single-pole low-pass-filter was connected. Note that when the FR button was pressed, we saw a measurement tile pop-up showing that we were using an expo chirp and it was at -12 dBV. Open the Expo Chirp context menu (right click, or control+click or click + hold) and adjust the amplitude to 0 dBV:
 
-![image](https://user-images.githubusercontent.com/27789827/118572296-f1edad80-b734-11eb-9634-d71752ae0739.png)
+![image](https://user-images.githubusercontent.com/27789827/129060383-560754ef-ad5a-4b78-91f1-ce22f71883b9.png)
 
-Finally, use the Y MIN and YMAX buttons to adjust the Y axis scale. You can also right click on the X LOG button in the Axis Settings control group to adjust the X axis from 100 to 10 kHz.
+Finally, use the Y MIN and YMAX buttons to adjust the Y axis scale. You can also right click on the X LOG button in the Axis Settings control group to adjust the X axis from 100 to 10 kHz. Alternately, you can press the "+1 to -1" button in the Axis Settings control group to quick change the Y Axis, followed by some adjustments using the Y MIN and Y MAX controls..
 
 The resulting graph clearly shows the 3 dB point of the LPF at around 1.3 kHz:
 
-![image](https://user-images.githubusercontent.com/27789827/118574339-0d5ab780-b739-11eb-9b06-641f0dcf7276.png)
+![image](https://user-images.githubusercontent.com/27789827/129060944-d1de5f81-b605-42ea-81f7-e66f9b37aa50.png)
