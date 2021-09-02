@@ -152,7 +152,7 @@ curl -v -d "" -X PUT http://localhost:9402/Settings/AudioGen/Gen1/On/1000/-10
 
 Note we're using the -v command in cURL which gives us verbose output. Note the HTTP response is 200 which says everything is OK.
 
-Let's try again, and this time we will mis-spell settings (there's an extra 't' in the middle:
+Let's try again, and this time we will mis-spell 'settings' (there's an extra 't' in the middle:
 
 ```
 curl -v -d "" -X PUT http://localhost:9402/Setttings/AudioGen/Gen1/On/1000/-10
@@ -204,19 +204,21 @@ curl -v -d "" -X PUT http://localhost:9402/Settings/AudioGen/Gen8/On/1000/-10
 
 Now we see the HTTP return code is a 400, and this time we get some guidance that the generator must be Gen1 or Gen2.
 
-In summary, look to the HTTP response code for a clue where things are going wrong. If you are on Linux, then you'll have the console output in the window that you launched the QA40x app, and that may have even more information available. 
-
-
+In summary, look to the HTTP response code for a clue where things are going wrong. See the section on Timing below to see how to open a console windows in the QA40x application.
 
 ## Sample Code
-There is a sample application on github (located [here](https://github.com/QuantAsylum/QA402_REST_TEST) that allows you to make measurements programmatically in C#. In the screen shot below, you can see the application screen.
+There is a sample application on Github (located [here](https://github.com/QuantAsylum/QA402_REST_TEST)) that allows you to make measurements programmatically in C#. In the screen shot below, you can see the application screen.
 
-![image](https://user-images.githubusercontent.com/27789827/117587883-f41c9000-b0d4-11eb-8678-467e6b8040fd.png)
+![image](https://user-images.githubusercontent.com/27789827/131869678-d0018ebe-6823-4e17-8d1c-f4df12fba591.png)
 
-The button Full Measurement Start and Full Measurement Stop will start/stop a series of measurements over and over.
+The button Full Measurement Start and Full Measurement Stop will start/stop a series of measurements over and over, and could be a good starting point for understanding how to automate a series of measurements for your product.
 
 ## Timing
-The QA40x application will open a console window with the -C command line option. This window will let you see the incoming HTTP requests as well as the response. As an example, we'll use the REST_TEST application to set the generator. The buttons used on the test app are shown below. With these 3 buttons, we specify the parameters for the generator 1 (if needed), we start an acquisition with the POST command, and we compute the THD.
+The QA40x application will open a console window with the -C command line option. This window will let you see the incoming HTTP requests as well as the response. The picture below shows the console window atop the main application.
+
+![image](https://user-images.githubusercontent.com/27789827/131869932-91d0bdac-907f-4f8f-85ce-6715b8f6ab88.png)
+
+As an example, we'll use the REST_TEST application to set the generator. The buttons used on the test app are shown below. With these 3 buttons, we specify the parameters for the generator 1 (if needed), we start an acquisition with the POST command, and we compute the THD.
 
 ![image](https://user-images.githubusercontent.com/27789827/131868101-c12a6629-afd1-4494-a035-58b8b664a7c6.png)
 
