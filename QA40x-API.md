@@ -214,3 +214,39 @@ There is a sample application on github (located [here](https://github.com/Quant
 ![image](https://user-images.githubusercontent.com/27789827/117587883-f41c9000-b0d4-11eb-8678-467e6b8040fd.png)
 
 The button Full Measurement Start and Full Measurement Stop will start/stop a series of measurements over and over.
+
+## Timing
+The QA40x application will open a console window with the -C command line option. This window will let you see the incoming HTTP requests as well as the response. As an example, we'll use the REST_TEST application to set the generator. The buttons used on the test app are shown below. With these 3 buttons, we specify the parameters for the generator 1 (if needed), we start an acquisition with the POST command, and we compute the THD.
+
+![image](https://user-images.githubusercontent.com/27789827/131868101-c12a6629-afd1-4494-a035-58b8b664a7c6.png)
+
+The console output appears as shown below. From the log, we can see the time required to set the audio generator parameters is about 8 mS and the time to do the 64K acquisition is 1.69 seconds. The acquisition should make sense because we're grabbing 64K samples at 48K sample rate, and 65536/48000=1.37 seconds. Finally, when we ask for the THD calculation, we can see that takes about 18 mS. What is important to note here is the data remains in the QA40x application. That is, you aren't pulling over large data sets to make a simple calculation such as THD. You can pull the data if you wish to do your own processing. The upshot is that measurements can be done very quickly over REST.
+
+```
+---
+Time 07:58:14.319
+PUT	Request:http://localhost:9402/Settings/AudioGen/Gen1/On/1000/-10
+Return: { "SessionId":"4204223619" }
+Status: 200 (Elapsed: 8.00 mS)
+---
+Time 07:58:19.151
+POST	Request:http://localhost:9402/Acquisition
+====================
+Acquisition started. Fs: 48000 FFTSize: 65536 Window: Hann Rounding: True  Max Input: 42 dBV
+Acquisition completed. Elapsed 1.50 seconds.
+Return: { "SessionId":"2550853133" }
+Status: 200 (Elapsed: 1694.38 mS)
+---
+Time 07:58:22.238
+GET	Request:http://localhost:9402/ThdDb/1000/20000
+Return: { "SessionId":"2550853133", "Left":"-98.5186384053783", "Right":"7.57282687163747" }
+Status: 200 (Elapsed: 21.00 mS)
+---
+Time 08:02:50.380
+PUT	Request:http://localhost:9402/Settings/AudioGen/Gen1/On/1000/-10
+Return: { "SessionId":"2550853133" }
+Status: 200 (Elapsed: 18.00 mS)
+```
+
+
+
