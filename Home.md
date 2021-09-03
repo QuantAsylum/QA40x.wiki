@@ -2,7 +2,7 @@
 
 The QA40x is the software application that drives the QA402 hardware.
 
-Please see topics on the right-hand side of this page. The manual for the QA40x is installed when the application is installed. See Help->Open User's Manual PDF. The Wiki is for longer topics that focus on application of the QA40x. 
+Please see topics on the right-hand side of this page. **The manual for the QA40x is installed when the application is installed**. See Help->Open User's Manual PDF. The Wiki is for longer topics that focus on application of the QA40x. 
 
 Looking to install the latest software? It's [here](https://github.com/QuantAsylum/QA402/releases)
 
