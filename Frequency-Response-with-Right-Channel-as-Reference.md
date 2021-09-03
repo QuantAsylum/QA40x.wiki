@@ -12,7 +12,7 @@ That gives us the following:
 
 ![image](https://user-images.githubusercontent.com/27789827/132054989-79c36265-455c-460b-97a3-9a3d37b57da6.png)
 
-Here we can see that at 20 Hz we're measuring 0.76 dB low, and at 20 kHz we're measuring about 0.27 dB low. What is causing this? The answer is that the frequency response measurement assumes everything is coming from the DUT, and there's no way for the frequency response measurement to know what is being contributed by the following:
+Here we can see that at 20 Hz we're measuring 0.76 dB low, and at 20 kHz we're measuring about 0.27 dB low. What is causing this? The answer is that the frequency response measurement assumes all differences between output and input sweeps are coming from the DUT, and there's no way for the frequency response measurement to know what is being contributed by the following:
 
 1) Output DAC filters
 2) Output DAC anti-alias filters
