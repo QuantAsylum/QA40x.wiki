@@ -250,5 +250,8 @@ Return: { "SessionId":"2550853133" }
 Status: 200 (Elapsed: 18.00 mS)
 ```
 
+## Conclusion
+Your favorite programming language can already speak REST, and thus "talking" to the QA40x application should be quick to code. If you still aren't sure where to start, just ask your community how to load a web page in your favorite language (also known as an HTTP GET). And then, ask how to make a simple HTTP PUT call. With those two pieces--the basis of most all machine to machine communication on the internet, you have the pieces you need. 
 
+Using REST you can code some automated tests that are extremely fast and capable of making many measurements per second. And [ask at the forum](https://forum.quantasylum.com/) if you need more help!
 
