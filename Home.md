@@ -12,7 +12,7 @@ Looking to automate your QA402 with Python? Java? C++? C#? Haskell? LabView? Try
 
 Sample code to "drive" the QA40x application via REST API is located [here](https://github.com/QuantAsylum/QA402_REST_TEST)
 
-Not sure how to do something? Feel free to search the forum OR post a topic [here](https://forum.QuantAsylum.com). Signup is easy, and the Discourse forum software makes posting screen shots, schematics or other material a snap: Just drag and drop into your forum post. 
+Not sure how to do something? Feel free to search the forum OR post a topic [here](https://forum.QuantAsylum.com). Signup is easy, and the Discourse forum software makes posting screen shots, schematics or other material a snap: Just paste or drag and drop into your forum post. 
 
 
 
