@@ -8,15 +8,15 @@ The pinout of the connector is shown below. Note that earlier discussions in the
 
 ![image](https://user-images.githubusercontent.com/27789827/135952647-f9ed3932-62b5-4e1b-a4a0-2e79a204cb92.png)
 
-The signal descriptions are as follows:
+The signal descriptions for the QA402 are as follows (other analyzers might have different pin-outs OR functionality).
 
-**FP_I2S_DAC**: This is the output bit stream from the QA402. It is nominally a 3.2V digital signal.
-**FP_I2C_SDA**: This is the bidirectional I2C data line.
-**FP_I2C_SCL**: This is the output I2C clock line.
-**FP_I2S_BCLK**: This is the output I2S bit clock. Typically, this is will be either 32X or 64X (depending on bit width) of the sample frequency.
-**FP_I2S_MCK**: This is the master clock output, typically 24.576 MHz.
-**FP_I2S_ADC**: This is the I2S ADC data. This should be left as "NC" on your board as the signal will present as GND.
-**FP_PWR**: This is a small source of power that can be used to drive an digital isolator (see the schematics).
+**FP_I2S_DAC**: This is the output bit stream from the QA402. It is nominally a 3.2V digital signal.  
+**FP_I2C_SDA**: This is the bidirectional I2C data line.  
+**FP_I2C_SCL**: This is the output I2C clock line.  
+**FP_I2S_BCLK**: This is the output I2S bit clock. Typically, this is will be either 32X or 64X (depending on bit width) of the sample frequency.  
+**FP_I2S_MCK**: This is the master clock output, typically 24.576 MHz.  
+**FP_I2S_ADC**: This is the I2S ADC data. This should be left as "NC" on your board as the signal will present as GND.  
+**FP_PWR**: This is a small source of power that can be used to drive an digital isolator (see the schematics).  
 
 The FP_PWR will be enabled when the QA402 is plugged in. It will appear as a 3.2V source with a 10 ohm series resistance. You should not pull more than 10 or 20 mA from this pin, which is enough to drive an isolator or two.
 
