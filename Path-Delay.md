@@ -35,7 +35,7 @@ If we start the burst at 500 mS instead of 100 mS, we get a very similar plot an
 
 ![image](https://user-images.githubusercontent.com/27789827/138569291-d42ef5a3-722f-43ac-a0cc-2ae60030f3e6.png)
 
-If our DUT has a noise gate that takes 50 mS to open, then we could set up a burst to start at 100 mS and also enable some noise to ensure the gate will open. In this case below, this is a lot of noise we're adding. Most products will have a noise gate threshold far below this:
+If our DUT has a noise gate that takes 50 mS to open, then we could set up a burst to start at 100 mS and also enable some noise to ensure the gate will open before the tone burst. In this case below, this is a lot of noise we're adding. Most products will have a noise gate threshold far below this:
 
 ![image](https://user-images.githubusercontent.com/27789827/138569357-b85a7e8a-8187-4dcc-b670-e0cc3a6adbff.png)
 
