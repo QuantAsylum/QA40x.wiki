@@ -1,0 +1,1 @@
+The Path Delay plug-in makes it easy to quickly determine the path delay of a DUT. For most analog electronics, this is of little interest. But for DUTs that involve digital signal processing, this becomes increasingly important.
