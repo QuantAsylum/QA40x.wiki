@@ -4,7 +4,7 @@ The path delay is determined with a very short singe-cycle burst of a sine wave.
 
 ![image](https://user-images.githubusercontent.com/27789827/138569506-3d22f7fe-ab58-4705-9173-5886c7ae1c7f.png)
 
-The **Amplitude **specifies the amplitude of the burst. If you enable noise floor generation, then a background noise will be present throughout the non-burst portion. This can be useful if you need to open a noise gate on a DUT.
+The **Amplitude** specifies the amplitude of the burst. If you enable noise floor generation, then a background noise will be present throughout the non-burst portion. This can be useful if you need to open a noise gate on a DUT.
 
 The **Stimulus Start** allows you to set the location of the single-cycle burst in the frame. If you are not generating a background noise, then it makes sense to leave it at zero. The overall frame is about 1.3 seconds, so if you set the burst to occur at 1 second, then the maximum delay you can detect is 0.3 seconds.
 
