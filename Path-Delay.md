@@ -43,5 +43,5 @@ And the resulting plot is as shown:
 
 ![image](https://user-images.githubusercontent.com/27789827/138569428-5b51b1d4-f64a-45f4-bfcd-56cf2274c1ce.png)
 
-Note that the presence of noise has degraded things a bit, in that the path delay is measured at a few hundred microseconds longer. As with most measurements, make sure you are operating with sufficient signal for the task at hand (eg attenuator disabled if not needed) and also work to understand how noise will add uncertainty to your measurement. 
+Note that the presence of noise has degraded things a bit, in that the path delay is measured at a 20 microseconds longer (a single sample). As with most measurements, make sure you are operating with sufficient signal for the task at hand (eg attenuator disabled if not needed) and also work to understand how noise will add uncertainty to your measurement. 
 
