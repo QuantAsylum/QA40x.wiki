@@ -9,3 +9,4 @@
   * [Frequency Response with Right Channel as Reference](https://github.com/QuantAsylum/QA402/wiki/Frequency-Response-with-Right-Channel-as-Reference)
 * [Test Plugins](https://github.com/QuantAsylum/QA402/wiki/Test-Plugins)
   * [Speaker Impedance Testing](https://github.com/QuantAsylum/QA402/wiki/Speaker-Impedance-Testing)
+  * [Path Delay](https://github.com/QuantAsylum/QA402/wiki/Path-Delay)
