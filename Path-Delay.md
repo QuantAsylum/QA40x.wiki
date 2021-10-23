@@ -8,7 +8,7 @@ The **Amplitude** specifies the amplitude of the burst. If you **Enable Noise Fl
 
 The **Stimulus Start** allows you to set the location of the single-cycle burst in the frame. If you are not generating background noise, then it makes sense to leave it at the default settings of 0.1 seconds. The overall frame is about 1.3 seconds (and the maximum delay you can measure is about 1.2 seconds), so if you set the burst to occur at 1 second, then the maximum delay you can detect is 0.2 seconds.
 
-Finally, you can specify the noise floor level, relative to the amplitude. That is, if you have specified a 0 dBV signal amplitude and a -10 dBc noise floor level, the noise will be roughly 300 mV or so. You should really specify just enough noise level to open the gate on the DUT you want to test.
+Finally, you can specify the noise floor level, relative to the amplitude. That is, if you have specified a 0 dBV signal amplitude and a -10 dBc noise floor level, the noise will be roughly 300 mV or so. To minimize errors, you should specify just enough noise level to open the gate on the DUT you want to test.
 
 For the demonstration, let's first setup a 250 mS delay. This is done in Cakewalk, which is a Digital Audio Workstation. For this test, we use a delay VST, with the delay value set to 250 mS and the signal mixing set to 100% wet:
 
