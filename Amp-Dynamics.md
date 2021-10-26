@@ -30,4 +30,38 @@ In the section above, we looked at the time-domain of the waveform to understand
 
 What we see in this graph is the peaks taken inside windows that are twice the period of the stimulus frequency. That is, if you are using a 1 kHz stimulus, then the peak-detection window is 2 mS. So, imagine the time-domain plots divided up into 2 mS segments, and inside each segment you note the peak amplitude. 
 
-In the plot the output (blue) and input (light blue) are mostly on top of each other, which is expected because the QA402 was in loopback mode. But we can see the 100 mS regions clearly in this plot. We can also see the gain, as determined by comparing the output and the input. Because the QA401 is operating in a linear region, the gain in constant. If you were dealing with an amplifier that was clipping, you'd see the gain as being reduced. 
+In the plot the output (blue) and input (light blue) are mostly on top of each other, which is expected because the QA402 was in loopback mode. But we can see the 100 mS regions clearly in this plot. We can also see the gain, as determined by comparing the output and the input. Because the QA401 is operating in a linear region, the gain in constant. If you were dealing with an amplifier that was clipping, you'd see the gain as being reduced. We'll show that below as we look at the QA460.
+
+## CEA-490
+The CEA-490 specification looks at how the dynamic power of an amplifier is specified. Let's set-up a burst so that we have 480 mS of signal at -20 dBV, followed by 20 mS at 0 dBV. We'll use a transition time between the levels at 0 seconds:
+
+![image](https://user-images.githubusercontent.com/27789827/138914061-6f96f813-e89f-4bb6-bc9f-2017bf3e9079.png)
+
+The resulting time-domain signals appears as follows:
+
+![image](https://user-images.githubusercontent.com/27789827/138913941-15874e68-3f0a-44a8-b017-0e9970a779f8.png)
+
+And the resulting Dynamics plot appears as follows:
+
+![image](https://user-images.githubusercontent.com/27789827/138914471-c270a480-516b-4740-8a06-c62c09c3e361.png)
+
+Note in the above plot the in and out amplitudes are the same. The input burst appears to linger a bit longer than the input. That is an artifact of the 2 mS window discussed above and can be ignored as the interest here is the amplitude. The artifact also results in an erroneous momentary gain glitch, which can also be ignored. 
+
+OK, so let's run that same signal into the QA460 Transducer Amplifier. The maximum output of that amp is around 15 dBV and it has 20 dB of input gain. So the 0 dBV we'll input into that amp would demand a 20 dBV output. But we can see the amp will fall about 5 dB short of that. And the plot of the measurement is shown below:
+
+![image](https://user-images.githubusercontent.com/27789827/138915965-4ee234e3-c55c-419e-af00-f307e6cff752.png)
+
+The plot has had the axis adjusted. But take a look at the gain: We see the gain normally is 20 dB, except for the area we asked the amp to output 20 dBV when we knew the expected maximum was around 15 dBV. In actuality, we can see the amp managed 17.2 dB of output level (that is plateau of the light blue input). But that was short of what was needed, and thus the gain was effectively reduced. This apparent gain reduction is an important part of understanding the health of an amplifier. If RF amplifiers, an amplifier is usually considered "done" when it's operating at its 1 dB compression point. That is, 1 dB below it's expected gain. Beyond that, the amp spectrum is degrading quickly. 
+
+The time domain plot below is a zoom of the transient we injected: The amp responded the only way it knew how, by clipping the tips of the sine:
+
+![image](https://user-images.githubusercontent.com/27789827/138924725-d3d01a5c-4a62-4a15-a82e-cc0c96c29c54.png)
+
+## Examining a Compressor
+
+Compressors are crucial in modern pro-sound audio amplifiers as they help protect the amp during transients that often cannot be anticipated given the realities of live music. But they are also a key part in most all music production. From voice to instrument recording, the chances are great that several compressors were used at various parts of the signal chain. 
+
+
+
+
+
