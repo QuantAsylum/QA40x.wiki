@@ -61,6 +61,30 @@ The time domain plot below is a zoom of the transient we injected: The amp respo
 
 Compressors are crucial in modern pro-sound audio amplifiers as they help protect the amp during transients that often cannot be anticipated given the realities of live music. But they are also a key part in most all music production. From voice to instrument recording, the chances are great that several compressors were used at various parts of the signal chain. 
 
+Let's take the stimulus we used above and send that through a compressor with 0 mS attack and decay, and a hard limit. For this test, we'll use a DAW-based compressor. 
+
+![image](https://user-images.githubusercontent.com/27789827/138959845-f08be26b-9e07-4e3f-b844-3b38032fd4de.png)
+
+The waveform looks as follows: 
+
+![image](https://user-images.githubusercontent.com/27789827/138960092-666071af-e060-4692-87e6-32c1ffb8ff62.png)
+
+Right away we can see something odd: The output occurs some 100 mS after the input. This is to be expected, because the compressor is an algorithm in the PC, and we're seeing the round trip delay. So, let's run the Path Delay plug-in to learn the precise path delay. Below, we can see it's reported at 75.312 mS.
+
+![image](https://user-images.githubusercontent.com/27789827/138960361-0cb66be2-5c75-40a6-b44b-9b0c7d3a4409.png)
+
+Now, with that knowledge, let's got back to the Dynamics plug-in and indicate that figure in the de-skew:
+
+![image](https://user-images.githubusercontent.com/27789827/138960529-848ac9de-5359-4fbe-a479-d8422b3b4ba6.png)
+
+And now when we run the Dynamics plug-in again, we see the input and output are better aligned. There's still a bit of a lag which is due to the peak detection envelope. But we can see what the compressor is doing here. That is, once the threshold exceeded the "knee", the compressor pulled back the gain by about 5.5 dB.
+
+![image](https://user-images.githubusercontent.com/27789827/138960883-5094989d-2950-4e32-9ece-34eca3a35e52.png)
+
+Now, this looks similar to what we saw above in the QA460. But there's a big difference that is apparent when you look at the time domain. And that is that the sine wasn't hard clipped. Instead it was a bit softer:
+
+![image](https://user-images.githubusercontent.com/27789827/138961344-888b8596-9086-4f95-95ff-cc1a1c325c9d.png)
+
 
 
 
