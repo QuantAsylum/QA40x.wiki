@@ -85,6 +85,15 @@ Now, this looks similar to what we saw above in the QA460. But there's a big dif
 
 ![image](https://user-images.githubusercontent.com/27789827/138961344-888b8596-9086-4f95-95ff-cc1a1c325c9d.png)
 
+## Looking at Longer Attack and Decay Times
+
+Next, let's look at the compressor in a region it's more commonly used, and that is for controlling longer duration peaks. In plot below, each region has a 200 mS dwell time, and the compressor attack and decay values have been set to 50 mS. The red arrows are indicating the attack and decay response. We can see the gain pull-back started at 200 mS, and was finished by 250 mS. And the release of the gain pullback started at 400 mS, and had been restored 425 mS. So, while the attack pullback looks to be what was requested (50 mS), the release pushback appears to be somewhat shorter. 
+
+![image](https://user-images.githubusercontent.com/27789827/138962639-12c34f63-844a-4622-af46-c722284b521b.png)
+
+## Conclusion
+With the additional peak detection intelligence added and the ability to de-skew the incoming waveform (both added in release 1.13) it should be much easier to see the mechanics of a DAW-based compressor in action.
+
 
 
 
