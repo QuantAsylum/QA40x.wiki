@@ -1,0 +1,33 @@
+The Dynamics plug-in allows you to examine the dynamic performance of a DUT. That is, how the DUT responds to transient events. Newer commercial audio amplifiers are increasingly building in DSP that will compress the incoming signal rather than allow it to distort, and thus the study of these compressors is important. And established standards such as CEA-490
+
+>**5.2 Dynamic Headroom**  
+>The dynamic headroom of a power amplifier (or such section) shall be the ratio of the maximum power
+>output level or a 20 ms burst of a 1 kHz sine wave at the clipping point of the amplifier (see 3.22), to the
+>power output rating (see 5.1), said ratio to be expressed in decibels.
+
+>The signal shall be applied at the line input and shall consist of a 1 kHz sinusoidal wave, alternating in
+>level between a nominal level and a level that is 20 dB greater than the nominal level. The signal shall
+>maintain the nominal level for a period of 480 ms ± 10% and shall increase in level for a period of 20 ms ±
+>10%. The cycle shall repeat with a 0.5 second ± 10% period.
+
+The Dynamics plug-in is focused on looking at peak amplitudes and not distortion. An amplifier that is clipping will fail to display higher peak power, but it can continue to deliver higher RMS power as in the waveform distorts from a sine (RMS = 0.707Vpk) to a square (RMS = Vpk). 
+
+## Constructing An Envelope
+The plug-in is started by going to the Automated Tests menu item and selecting the ```AMP Dynamics``` plug-in. The plug-in configuration is shown below.
+
+![image](https://user-images.githubusercontent.com/27789827/138906669-530dc4e5-7e8c-4b44-9f6e-c9fa470e0ca1.png)
+
+Running the plug-in we can switch to the time domain (Press the Time button in Display Options) and examine the output waveform. That waveform is shown below, annotated with the regions we defined above. The -T indicates a transition region, and the -D indicates a dwell region. Note that the T2-D (Dwell) Level was specified at 0 dBV, and we see the corresponding 1.41Vrms amplitude in the time domain.
+
+![image](https://user-images.githubusercontent.com/27789827/138910554-0e1f1b37-cf9a-4a15-91e5-3ae0439ebe05.png)
+
+The time durations you specify are limited by the maximum FFT size. At 48K, a 1M FFT offers about 21.8 seconds of buffer (1M/48k). If the sum of T1..T4 exceeds that limit, you will receive an error.
+
+## Examining the Response Graph
+In the section above, we looked at the time-domain of the waveform to understand what was being generated. After the plug-in runs, you'll be greeted with a graph that appears as below:
+
+![image](https://user-images.githubusercontent.com/27789827/138911809-da41f993-cf26-4e7d-a57d-9e977d64c8a0.png)
+
+What we see in this graph is the peaks taken inside windows that are twice the period of the stimulus frequency. That is, if you are using a 1 kHz stimulus, then the peak-detection window is 2 mS. So, imagine the time-domain plots divided up into 2 mS segments, and inside each segment you note the peak amplitude. 
+
+In the plot the output (blue) and input (light blue) are mostly on top of each other, which is expected because the QA402 was in loopback mode. But we can see the 100 mS regions clearly in this plot. We can also see the gain, as determined by comparing the output and the input. Because the QA401 is operating in a linear region, the gain in constant. If you were dealing with an amplifier that was clipping, you'd see the gain as being reduced. 
