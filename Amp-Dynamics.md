@@ -1,4 +1,4 @@
-The Dynamics plug-in allows you to examine the dynamic performance of a DUT. That is, how the DUT responds to transient events. Newer commercial audio amplifiers are increasingly building in DSP that will compress the incoming signal rather than allow it to distort, and thus the study of these compressors is important. And established standards such as CEA-490
+The Dynamics plug-in allows you to examine the dynamic performance of a DUT. That is, how the DUT responds to transient events. Newer commercial audio amplifiers are increasingly building in DSP that will compress the incoming signal rather than allow it to distort, and thus the study of these compressors is important. Established standards such as CEA-490 have defined the expected test method for examining a power amp at the limits of its output:
 
 >**5.2 Dynamic Headroom**  
 >The dynamic headroom of a power amplifier (or such section) shall be the ratio of the maximum power
