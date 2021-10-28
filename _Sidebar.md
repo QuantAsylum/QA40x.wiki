@@ -10,3 +10,4 @@
 * [Test Plugins](https://github.com/QuantAsylum/QA402/wiki/Test-Plugins)
   * [Speaker Impedance Testing](https://github.com/QuantAsylum/QA402/wiki/Speaker-Impedance-Testing)
   * [Path Delay](https://github.com/QuantAsylum/QA402/wiki/Path-Delay)
+  * [Amp Dynamics](https://github.com/QuantAsylum/QA402/wiki/Amp-Dynamics)
