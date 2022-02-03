@@ -1,6 +1,6 @@
-## Welcome to the QA40x and QA402 wiki!
+## Welcome to the QA40x Software and QA40x Hardware wiki!
 
-The QA40x is the software application that drives the QA402 hardware.
+The QA40x software is the software application that drives the QA402 and QA403 hardware. The QA40x hardware refers to the QA402 and QA403 hardware. 
 
 Please see topics on the right-hand side of this page. **The manual for the QA40x is installed when the application is installed**. See Help->Open User's Manual PDF. The Wiki is for longer topics that focus on application of the QA40x. 
 
