@@ -36,17 +36,17 @@ We can zoom in by changing Y1 Max and Min values to +/-0.1 dB:
 
 ![image](https://user-images.githubusercontent.com/27789827/153467614-47e1cfe2-cb73-44e9-9180-7fd3bc86a0ab.png)
 
-The test above has exercise all the input and output relays, and verifies that the gain (which is really the amplitude error for loopback) is within reasonable limits. The deviation you see at the 16 and 18 dBV output levels is a bit of compression that occurs in the software to keep the output from distorting. This may or may not be present on all units. 
+The test above has exercise all the input and output relays, and verifies that the gain (which is really the amplitude error for loopback) is within reasonable limits. The slight deviation you see at the 16 and 18 dBV output levels can be expected. Some might be related to internal compression that is done in software to ensure the output isn't clipping, while others might be related to drive limitations and could be exacerbated as load impedances drop.  
 
 ### Long Term Trends
 It's not clear yet how the ADC and DACs in the QA403 will "age" over time because they are new. This can be learned by artificially aging the silicon using higher temperatures. This is commonly known as a "high temperature operating life" test, which accelerates the aging process of an IC. This is accomplished by applying power the device and letting it bake at an elevated temperature. Roughly, for every 10C you increase the operating temperature, you double the failure rate. The failures generally come from electro-migration, which presumably would also cause shifts in performance over time. TI has a good document on the process [HERE](https://www.ti.com/lit/an/sprabx4b/sprabx4b.pdf). 
 
-A QA403 that has undergone 50X acceleration factor for 24 hours (equivalent to 1200 hours of operation at room temperature) is shown below and it's relatively unchanged from its starting point. There is roughly a 0.01 dB shift in gain.
+A QA403 that has undergone 50X acceleration factor for 24 hours (equivalent to 1200 hours of powered operation at room temperature) is shown below and it's relatively unchanged from its starting point. There is roughly a 0.01 dB shift in loopback gain.
 
 ![image](https://user-images.githubusercontent.com/27789827/153472682-38914bbd-3334-4da4-9e46-354cfcdfe9b8.png)
 
 ### Summary
-The tests above make it easy to determine if your QA40x hardware is performing as expected. And the tests above can be repeated at different operating temperatures if your needs are critical. If your measurements are showing an excessive deviation, send us a mail or post a note on the forum. We can always re-calibrate, or we could add the ability for you to recalibrate in your lab if the need arises. Since the converters are new, we'll continue to monitor. 
+The tests above make it easy to determine if your QA40x hardware is performing as expected in terms of gain accuracy. And the tests above can be repeated at different operating temperatures if your needs are critical. If your measurements are showing an excessive deviation, send us a mail or post a note on the forum. We can always re-calibrate, or we could add the ability for you to recalibrate in your lab if the need arises. Since the converters are new, we'll continue to monitor. 
 
 
 
