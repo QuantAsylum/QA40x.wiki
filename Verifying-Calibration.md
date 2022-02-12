@@ -45,7 +45,7 @@ A QA403 that has undergone 50X acceleration factor for 24 hours (equivalent to 1
 
 ![image](https://user-images.githubusercontent.com/27789827/153472682-38914bbd-3334-4da4-9e46-354cfcdfe9b8.png)
 
-After 72 hours of 50X acceleration (equivalent to 3600 hours, or 150 days of continuous operation, or about 2 years when operating for five hours per day) we have the plot below. This has shown a slight shift back to the center.
+After 72 hours of 50X acceleration (equivalent to 3600 hours of operating life which is 150 days of continuous operation, or about 2 years when operating for five hours per day) we have the plot below. This has shown a slight shift back to the center.
 
 ![image](https://user-images.githubusercontent.com/27789827/153728768-d61f2b51-caa5-480b-ba2a-f0a0059a457d.png)
 
