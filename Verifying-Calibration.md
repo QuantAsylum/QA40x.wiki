@@ -3,7 +3,7 @@ The QA402 and QA403 hardware (referred to as the QA40x hardware) are factory cal
 ## Verifying Calibration
 The process for verifying the calibration is explained below. If you encounter unexpected readings or wonder if your hardware might have been damaged, this is a quick and easy process you can do to check.
 
-Before starting, you will need a good DVM. Most DVMs are very accurate for AC measurements at 50 or 60 Hz, but at 1 kHz, some DVMs suffer from roll-off, and the readings at 1 kHz might be a bit low. A good DVM that reads accurately at 1 kHz is a Fluke 115 multimeter. In the lab, the AC measurement at 1 kHz is unchanged from the 60 Hz reading.
+Before starting, you will need a good DVM that has had a recent calibration. Most DVMs are very accurate for AC measurements at 50 or 60 Hz, but at 1 kHz, some DVMs suffer from roll-off, and the readings at 1 kHz might be a bit low. A good DVM that reads accurately at 1 kHz is a Fluke 115 multimeter. In the lab, the AC measurement at 1 kHz is unchanged from the 60 Hz reading.
 
 ### Step 1: Verify QA40x Flatness
 Connect the QA40x into single-ended loopback as shown:
