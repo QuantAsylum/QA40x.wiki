@@ -24,6 +24,6 @@ The expectation is that you will create an adaptor board to convert the QA40x ex
 
 ![image](https://user-images.githubusercontent.com/27789827/135953700-3bdf70d9-7bb6-4e26-9271-090445d78192.png)
 
-The schematic above will allow your DUT to operate between 2.5V and 5.5V, and provides a good isolation barrier such that the insulation between the QA402 side and the DUT side of the circuit will readily deliver > 10 GOhm @ 1KV of insulation testing. If you are building a board similar to what is shown for your own DUT, please feel free to contact us for review if you'd like. 
+The schematic above (for the QA402, the QA403 has a slightly different connector pinout) will allow your DUT to operate between 2.5V and 5.5V, and provides a good isolation barrier such that the insulation between the QA402 side and the DUT side of the circuit will readily deliver > 10 GOhm @ 1KV of insulation testing. If you are building a board similar to what is shown for your own DUT, please feel free to contact us for review if you'd like. 
 
 The ultimate speeds supported are as of yet unknown, but 48 kHz sampling rate and 16- and 32-bit word width is functioning in current releases. 
