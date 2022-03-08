@@ -93,21 +93,21 @@ Frequency Response is a common measurement to make with an audio analyzer. A use
 
 Once you have reverted to known settings, click on the Expo Chirp button and press the space bar. The Expo Chirp button will enable the frequency response mode of operation, and the space bar will begin acquisitions. If you can't see the Expo Chirp button, then either enlarge the window so you can, use the mouse scroll wheel to scroll in the control area to expose it, use the page up/down buttons or, if in a laptop, drag the trackpad with two fingers.
 
-![image](https://user-images.githubusercontent.com/27789827/129060094-3e8b401e-cd38-4d7a-95a0-a0cd08238da7.png)
+![image](https://user-images.githubusercontent.com/27789827/157284435-9ce5e481-b7ae-414d-830d-3eab4cf56e34.png)
 
 The device-under-test will be connected between the QA402 output and QA402 input. For the example below, a simple single-pole low-pass-filter was connected. Note that when the Expo Chirp button was pressed, we saw a measurement tile pop-up showing that we were using an expo chirp and it was at -12 dBV. Open the Expo Chirp context menu (right click on the Expo Chirp button, or control+click or click + hold) and adjust the amplitude to 0 dBV:
 
-![image](https://user-images.githubusercontent.com/27789827/129060383-560754ef-ad5a-4b78-91f1-ce22f71883b9.png)
+![image](https://user-images.githubusercontent.com/27789827/157284616-20af92f4-eaf9-4a2b-b9eb-fd0ac0e2e26e.png)
 
-Finally, use the Y MIN and YMAX buttons to adjust the Y axis scale. You can also right click on the X LOG button in the Axis Settings control group to adjust the X axis from 100 to 10 kHz. Alternately, you can press the "+1 to -1" button in the Axis Settings control group to quick change the Y Axis, followed by some adjustments using the Y MIN and Y MAX controls..
+Finally, use the Y MIN and YMAX buttons to adjust the Y axis scale. You can also right click on the X LOG button in the Axis Settings control group to adjust the X axis from 100 to 10 kHz. Alternately, you can press the "+1 to -1" button in the Axis Settings control group to quick change the Y Axis, followed by some adjustments using the Y MIN and Y MAX controls.
 
-The resulting graph clearly shows the 3 dB point of the LPF at around 1.3 kHz:
+We can then click on the C1 and C2 buttons to enable the cursors. Drag C1 well into the the passband and move C2 until the DY is shown to be -3 dB. This is the 3 dB point of the low-pass filter, and we can see that it is 1458 Hz. 
 
-![image](https://user-images.githubusercontent.com/27789827/129060944-d1de5f81-b605-42ea-81f7-e66f9b37aa50.png)
+![image](https://user-images.githubusercontent.com/27789827/157284942-941e820a-e5f6-4f7d-98c1-54e10f81acbd.png)
 
 ## Measuring Noise
 
-Noise is a basic audio measurement. Let's first measure the self-noise of the QA402. Start with the following procedure
+Noise is a basic audio measurement. Let's first measure the self-noise of the QA40x. Start with the following procedure
 
 1. Short all inputs of the QA402 using a BNC shorting block.
 2. Select File-> New Settings to get to a known state
