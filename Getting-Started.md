@@ -1,15 +1,15 @@
 # Getting started with your QA402
 
 ## Introduction
-Audio analyzers are complex devices. The aim of this guide is to get you making basic, meaningful measurements quickly, and also as a go-to guide to verify that your QA402 is operating as expected.
+Audio analyzers are complex devices with a lot of settings, and many settings will often change the results of a measurement. The aim of this guide is to get you making basic, meaningful measurements quickly, and also as a go-to guide to verify that your QA402 or QA403 (collectively referred to as the QA40x hardware) is operating as expected.
 
 ## Needed Accessories
-There are some additional pieces you are going to need use your analyzer. Because most of what you are testing will require some sort of custom connector to connect between the QA402 and your Device Under Test (DUT), we don't provide cables. We also don't provide a USB cable, because anymore most have plenty of USB cables and additional cables just end up in the trash.
+There are some additional pieces you are going to need use your analyzer. Because most of what you are testing will require some sort of custom connector to connect between the QA40x hardware and your Device Under Test (DUT), we don't provide cables. We also don't provide a USB cable, because anymore most have plenty of USB cables and additional cables just end up in the trash.
 
 Some common accessories you will need:
 
 ### BNC Shorting Blocks
-Shorting blocks are used to short the unused INPUTS on the audio analyzer. NEVER connect a shorting block to the outputs of the analyzer as it can overheat the output opamps and that could cause a shift in performance. 
+The analyzer has differential inputs for both the left and right channels. Shorting blocks are used to short the unused INPUTS on the audio analyzer. For example, if you want to make a single-ended measurement on the L+ input, then you need a shorting block on the L- input. NEVER connect a shorting block to the outputs of the analyzer as it can overheat the output opamps and that could cause a shift in performance. 
 
 There are generally two types of shorting blocks: 50 ohms or 75 ohms. Either will work. They are commonly used for terminating CCTV equipment. A picture of some BNC shorting blocks sold on [Amazon](https://www.amazon.com/CESS-Coaxial-Connector-Adapter-Terminator/dp/B01ASF5H18/) are below:
 
@@ -18,7 +18,7 @@ There are generally two types of shorting blocks: 50 ohms or 75 ohms. Either wil
 You will need at most 4 of these, but they are inexpensive and they will eventually "wear out" and deliver an intermittent connection. So, look for a deal where you are buying 10 at a time. They are handy to have around.
 
 ### BNC Cables
-The QA402 uses BNC inputs and outputs. For loopback tests, you might want some short and very flexible BNC cables. These can be useful for patching between the QA401 and other QuantAsylum equipment (such as the QA451). The 6" length works perfectly for loopback and also when the QuantAsylum equipment is stacked atop each other.
+The QA402 uses BNC inputs and outputs. For loopback tests, you might want some short and very flexible BNC cables. These can be useful for patching between the QA40x hardware and other QuantAsylum equipment (such as the QA451). The 6" length works well for loopback and also when the QuantAsylum equipment is stacked atop each other. At audio frequencies, you don't need thick coax. Long, thick cables are tougher to bend around a tight radius. 
 
 ![image](https://user-images.githubusercontent.com/27789827/116827584-8c070080-ab4e-11eb-8b86-382822dfdac5.png)
 
@@ -27,15 +27,17 @@ For single-ended loopback tests, you will need 2 of these (4 for balanced). The 
 ### USB Cable
 The QA402 pulls around 800 mA of current over the USB connection. You want to minimize the drop across the USB cable, and that means you'll want what is normally called a "heavy duty USB cable." Often, you'll see the wire gauges written on the side of the sleeve. Look for cables that are 24 gauge for the power conductors. As with the BNC shorting blocks, [Amazon](https://www.amazon.com/gp/product/B01D8RBSPM) is a good place for these 24 AWG cables if you don't already have some.
 
+The QA40x application will report the measured USB voltage in the status bar. When the voltage is too low, you'll see the USB voltage reported with an orange background (borderline) or red background (too low). It's OK to use with the analyzer if your USB voltage is too low, but some measurements that rely on large signal swings might be invalid. 
+
 ### USB Hub
-A hub probably isn't needed, but a powered hub is an easy way to ensure you are supplying the QA402 with enough current AND it also makes it easy to add more USB-powered test equipment down the road. We use these [14-port USB Hubs](https://www.amazon.com/gp/product/B00HL7Z46K).
+A hub probably isn't needed, but a powered hub is an easy way to ensure you are supplying the QA40x with enough current AND it also makes it easy to add more USB-powered test equipment down the road. We use these [14-port USB Hubs](https://www.amazon.com/gp/product/B00HL7Z46K).
 
 With the cabling sorted out, let's move on to your first connections.
 
-# Connecting the QA402
-After you have installed the QA402 software (latest release is [here](https://github.com/QuantAsylum/QA402/releases/)), you can plug in the QA402 to your USB connection. The QA402 is a driverless install. This means you can install the program to a USB drive and easily move the hardware from your desktop to a machine in your factory without needing another install. 
+# Connecting the QA40x
+After you have installed the QA40x software (latest release is [here](https://github.com/QuantAsylum/QA402/releases/)), you can plug in the QA402 or QA403 hardware to your USB connection. The QA40x is a driverless install--Windows won't need to install a driver to "talk" to the hardware.  
 
-After connecting the QA402, you'll want to check out the application to ensure it connected. This will be shown on the lower left side of the application. 
+After connecting the QA40x, you'll want to check out the application to ensure it connected. This will be shown on the lower left side of the application. 
 
 ![image](https://user-images.githubusercontent.com/27789827/157277118-b6f71649-60cb-4847-91b8-f530e500d985.png)
 
@@ -50,25 +52,25 @@ Region 3 is the graph display area.
 Region 4 is the status bar.
 
 ## Making a First Measurements
-For a first measurement, using a BNC cable and a shorting block, configure your QA402 as shown below (the red line represents a BNC jumper, and the red block represents a shorting block):
+For a first measurement, using a BNC cable and a shorting block, configure your QA40x as shown below (the red line represents a BNC jumper, and the red block represents a shorting block):
 
 ![image](https://user-images.githubusercontent.com/27789827/116828229-3af90b80-ab52-11eb-9367-991085ec5d10.png)
 
-The configuration shown above is known as a single-ended loopback. And because we aren't using the L-input, it must be shorted to ensure it doesn't pick up extraneous noise.
+The configuration shown above is known as a single-ended loopback. And because we aren't using the L- input, it must be shorted to ensure it doesn't pick up extraneous noise.
 
 With the hardware configured, click in the control area on the left side of the application, and use the mouse wheel (or two finger drag on the trackpad) and reveal lower portion of the control panel. Specifically, we want to see the "Generators", "Full Scale Inputs" and "Run/Stop" portions of the panel as highlighted below:
 
 ![image](https://user-images.githubusercontent.com/27789827/157277898-7d904232-fb3a-4bd4-a1be-98e8bbf658c0.png)
 
-In the Run/Stop section, you have the option to select a sample rate and "Press to Run" to begin an acquisition. The Idle button determines the behavior of the analyzer when it's NOT acquiring data. If the Idle button is off, the the analyzer will be "silent" when not acquiring. That is, nothing will come out of the outputs. If the Idle button is on, then the analyzer will emit a tone at the Gen1 settings (level and frequency) IF Gen1 is enabled. 
+In the Run/Stop section, you have the option to select a sample rate and "RUN" to begin an acquisition. The Idle button determines the behavior of the analyzer when it's NOT acquiring data. If the Idle button is off, the the analyzer will be "silent" when not acquiring. That is, nothing will come out of the outputs. If the Idle button is on, then the analyzer will emit a tone at the Gen1 settings (level and frequency) IF Gen1 is enabled. 
 
 The I2S button controls whether or not the front-panel Expansion Connector is generating a tone as specified by Gen1. Currently, the front-panel I2S feature is under development. 
 
-Press the "Press to Run" button (item 1 in the screen below) and verify the Gen1 button (item 2) is enabled. You should see a yellow trace updating in the graph region (item 3).
+To get to a known starting point, select the File->New Settings menu option. Then, press the "RUN" button (item 1 in the screen below) and verify the Gen1 button (item 2) is enabled. You should see a yellow trace updating in the graph region (item 3).
 
 ![image](https://user-images.githubusercontent.com/27789827/157279077-f3a1423e-b84a-4f93-8165-f602f7831a92.png)
 
-In the area highlighted by item 4 in the plot above, click in that region and you'll be greeted with a dialog that will allow you to add measurements. Add the following measurements and then click OK
+In the area highlighted by item 4 in the plot above, click in that region and you'll be greeted with a dialog that will allow you to add measurements. Add the following measurements (and THD and THD+N) and then click OK
 
 ![image](https://user-images.githubusercontent.com/27789827/129058869-d27946e6-6f56-475f-a697-43abc29d2971.png)
 
@@ -76,11 +78,11 @@ The application screen should now appears as follows:
 
 ![image](https://user-images.githubusercontent.com/27789827/157280139-a8a26bad-df22-48a7-917b-7b590be03a4c.png)
 
-Now, notice our full scale input level is +42 dBV. Generally, we want to be about 20 dB below our full scale input for best performance. Since we're at -10 dB, +20 dB that would be +10 dBV. Let's pick +12 as that is closest. Click that button should result in an audible relay click and an improvement to the measurements. Also, turn off the right channel (if showing) by clicking the "RIGHT" button in the DISPLAY control group:
+Now, notice our full scale input level is +42 dBV. Generally, we want to be about 5 to 20 dB below our full scale input for best performance. Since we're at -10 dB, +20 dB that would be +10 dBV. Let's pick +12 as that is closest. Click that button should result in an audible relay click and an improvement to the measurement noise floor. Also, turn off the right channel (if showing) by clicking the "RIGHT" button in the DISPLAY control group:
 
 ![image](https://user-images.githubusercontent.com/27789827/157280390-2e3d4069-548b-49f7-b6ad-a38ce172999b.png)
 
-Next, let's increase the size of the FFT. When we change the FFT size, note the FFT measurement tile is automatically added to the display. You can also click on peaks and add markers. 
+Next, let's increase the size of the FFT. When we change the FFT size, note the FFT measurement tile is automatically added to the display. You can also click on peaks and add markers. Larger FFTs give you a more detailed measurement, but they take longer to complete. Generally, when you are rapidly adjusting settings, you want to be on a smaller FFT (32K), and then once you have the settings you like, increase the FFT to 64K or 128K. For some measurements (THD), this might improve the measurement. For others (THD+N) it generally won't. You can experiment to understand the tradeoffs. 
 
 ![image](https://user-images.githubusercontent.com/27789827/157280832-8c30f7e8-554e-43bf-8b53-342d0b228dcf.png)
 
