@@ -37,7 +37,7 @@ After you have installed the QA402 software (latest release is [here](https://gi
 
 After connecting the QA402, you'll want to check out the application to ensure it connected. This will be shown on the lower left side of the application. 
 
-![image](https://user-images.githubusercontent.com/27789827/129057876-1665cc06-c701-49f1-acc7-9b18693af4cb.png)
+![image](https://user-images.githubusercontent.com/27789827/157277118-b6f71649-60cb-4847-91b8-f530e500d985.png)
 
 Before we get into making measurements, let's look the 4 regions of the application shown via callouts in the picture above. 
 
@@ -58,7 +58,7 @@ The configuration shown above is known as a single-ended loopback. And because w
 
 With the hardware configured, click in the control area on the left side of the application, and use the mouse wheel (or two finger drag on the trackpad) and reveal lower portion of the control panel. Specifically, we want to see the "Generators", "Full Scale Inputs" and "Run/Stop" portions of the panel as highlighted below:
 
-![image](https://user-images.githubusercontent.com/27789827/129058155-866bda27-f447-477d-b6a6-8c7e212336f1.png)
+![image](https://user-images.githubusercontent.com/27789827/157277898-7d904232-fb3a-4bd4-a1be-98e8bbf658c0.png)
 
 In the Run/Stop section, you have the option to select a sample rate and "Press to Run" to begin an acquisition. The Idle button determines the behavior of the analyzer when it's NOT acquiring data. If the Idle button is off, the the analyzer will be "silent" when not acquiring. That is, nothing will come out of the outputs. If the Idle button is on, then the analyzer will emit a tone at the Gen1 settings (level and frequency) IF Gen1 is enabled. 
 
@@ -66,7 +66,7 @@ The I2S button controls whether or not the front-panel Expansion Connector is ge
 
 Press the "Press to Run" button (item 1 in the screen below) and verify the Gen1 button (item 2) is enabled. You should see a yellow trace updating in the graph region (item 3).
 
-![image](https://user-images.githubusercontent.com/27789827/129058542-bbaf8ef9-c9f8-4fdc-81f6-2dab78e3e9ac.png)
+![image](https://user-images.githubusercontent.com/27789827/157279077-f3a1423e-b84a-4f93-8165-f602f7831a92.png)
 
 In the area highlighted by item 4 in the plot above, click in that region and you'll be greeted with a dialog that will allow you to add measurements. Add the following measurements and then click OK
 
@@ -74,15 +74,15 @@ In the area highlighted by item 4 in the plot above, click in that region and yo
 
 The application screen should now appears as follows:
 
-![image](https://user-images.githubusercontent.com/27789827/129059103-da889049-e569-4a92-bb06-48fcafe3d1ba.png)
+![image](https://user-images.githubusercontent.com/27789827/157280139-a8a26bad-df22-48a7-917b-7b590be03a4c.png)
 
-Now, notice our full scale input level is +42 dBV. Generally, we want to be about 20 dB below our full scale input for best performance. Since we're at -10 dB, +20 dB that would be +10 dBV. Let's pick +12 as that is closest. Click that button should result in an audible relay click and an improvement to the measurements:
+Now, notice our full scale input level is +42 dBV. Generally, we want to be about 20 dB below our full scale input for best performance. Since we're at -10 dB, +20 dB that would be +10 dBV. Let's pick +12 as that is closest. Click that button should result in an audible relay click and an improvement to the measurements. Also, turn off the right channel (if showing) by clicking the "RIGHT" button in the DISPLAY control group:
 
-![image](https://user-images.githubusercontent.com/27789827/129059339-7944b4e8-41e1-42cf-839d-b0bb1ac95e3e.png)
+![image](https://user-images.githubusercontent.com/27789827/157280390-2e3d4069-548b-49f7-b6ad-a38ce172999b.png)
 
 Next, let's increase the size of the FFT. When we change the FFT size, note the FFT measurement tile is automatically added to the display. You can also click on peaks and add markers. 
 
-![image](https://user-images.githubusercontent.com/27789827/129059610-5d0c3974-302a-4d20-a7ed-efe313cab377.png)
+![image](https://user-images.githubusercontent.com/27789827/157280832-8c30f7e8-554e-43bf-8b53-342d0b228dcf.png)
 
 ## Measuring Frequency Response
 Frequency Response is a common measurement to make with an audio analyzer. A useful shortcut to get the analyzer back to a known state is the File -> New Settings menu option. This will set the analyzer to a known state, which is often easier than trying to put all the settings back to their default state by hand. 
