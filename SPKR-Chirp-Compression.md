@@ -50,7 +50,7 @@ By knowing the above, we can readily compute dBSPL. We know that the mic produce
 
 This is the benefit of using no-cal equipment with fixed, known gains (QA470 and QA401) that don't have gain adjustment knobs. 
 
-MEASUREMENT RESULT
+## MEASUREMENT RESULT
 The speaker tested was an Alto TS112A. This is an 800W speaker with a 12" low frequency speaker and a 1" driver and a passive crossover. The maximum dBSPL at 1m is rated for 125 dB peak and 122 dB continuous. The measured plot is shown below. We'll dissect the key regions of operation in more detail below. 
 
 ![image](https://user-images.githubusercontent.com/27789827/162595529-d21a9069-c71b-470e-8951-e8ed8a34861c.png)
