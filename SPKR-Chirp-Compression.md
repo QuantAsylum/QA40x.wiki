@@ -2,7 +2,7 @@ The SPKR Chirp Compression plug-in will subject the speaker DUT to a range of ch
 
 The integrated amp + speaker are getting smarter and smarter, and there's often a DSP inside the box (before the amp) to make sure the speaker isn't overdriven. What this means is that instead of the speaker getting to a point where it begins to fail or tear itself apart mechanically, the DSP will instead simply compress the signal to ensure the speaker is protected. 
 
-A compression curve appears as follows:
+A compression curve for a single frequency typically appears as follows:
 
 ![image](https://user-images.githubusercontent.com/27789827/162591669-6b23697c-7a0e-4032-aefd-19fb4733dea7.png)
 
