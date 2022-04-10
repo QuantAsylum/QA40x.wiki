@@ -34,9 +34,9 @@ The **Burst Duration (mS)** allows you to specify the time duration of the burst
 
 There are two THD thresholds to specify: **THD Thresh 1 (%)** and **THD Thresh 2 (%)**. You may specify value from 0.1% (-60 dB) THD to 31% (-10 dB) THD. The units are always percent and cannot be changed. But as a quick source of conversion, the typical values are listed below:
 
--60 dB THD = 0.1%
--40 dB THD = 1%
--20 dB THD = 10%
+-60 dB THD = 0.1%\
+-40 dB THD = 1%\
+-20 dB THD = 10%\
 -10 dB THD = 31%
 
 The **Autoset Input Range** checkbox will automatically adjust the full scale input level if requested. When checked, before the measurement is run a measurement will be made and the gain of the system will be be determined. And then, the full scale input will will be automatically adjusted to ensure the incoming signal is at least the specified level (in the Input Level Adder (dB) field.
