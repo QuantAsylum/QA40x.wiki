@@ -44,7 +44,7 @@ The **Autoset Input Range** checkbox will automatically adjust the full scale in
 
 The **Mic Sensitivty** is about -40 dBV at 94 dBSPL. This is provided by the manufacturer. We did NOT use a calibrated mic on this measurement. But if we did, we'd use the 1 kHz figure that came with the calibration certificate and we'd also load a user-weighting of the calibration file before we ran the plug-in. 
 
-Finally, the distance between the mic and speaker is set to 1m in the **Mic to Speaker Distance (m)** field. 
+Finally, the distance between the mic and speaker is set to 1m in the **Mic to Speaker Distance (m)** field. This will adjust the plotted SPL level. 1m of distance will result in no adjustment to the plotted data. If you specify 2m, the plotted data will increase by 6 dB to account for the increased distance. The plug-in applies a far-field correction factor of 6 dB per doubling if distance. 
 
 By knowing the above, we can readily compute dBSPL. We know that the mic produces -40 dBV for a 94dBSPL signal. That is gained up to 20 dBV by the QA470. We can then add (94 + 20) = 114 dB to the measurement to get the level in dBSPL. The gain of any mic preamp is set in the "input gain" section of the dBV context menu (right click on the dBV button in the Axis control group on the main screen).
 
