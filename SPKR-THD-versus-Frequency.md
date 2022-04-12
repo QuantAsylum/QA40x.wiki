@@ -16,6 +16,8 @@ We could also opt for a CEA-2010-A burst, which will always give a specified num
 
 ![image](https://user-images.githubusercontent.com/27789827/162632147-28949965-fe6a-4282-a3cb-b9cbb1ea5023.png)
 
+Regardless of the burst type, the peak burst voltage (after DC removal) will be used for the peak SPL calculation. So, if the waveform peak is 1.41V at the tip of the sine, and your mic sensitivity is -40 dBV @ 94 dBSPL (10mVrms @ 94 dBSPL, or 14.1mVpk @ 94 dBSPL), that means your incoming signal is 40 dB stronger than the reference, and so your dBSPL will be 40 dB higher--134 dB SPL in this case.
+
 The test is selected from the Automated Test menu:
 
 ![image](https://user-images.githubusercontent.com/27789827/162632190-184bdeae-b4a6-4081-9f96-07dc88ffc4c5.png)
