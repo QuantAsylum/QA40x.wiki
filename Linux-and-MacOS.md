@@ -12,7 +12,7 @@ The application will generate the latest suggested install script via the Help->
 
 Since you can't get run the app yet, the script from Release 1.149 is shown below. The steps involve installing Mono, installing LibUSB, and making the USB VID:PID known to the OS. Depending on your platform, changes will probably be needed. 
 
-**IMPORTANT: ** There are some issues related to updating the device firmware from Linux. If you are confronted with that option, note the current firmware version in the status bar of the application, decline the firmware update, and then switch to the latest release that supports that version of firmware (the firmware version for a given release is shown in the release notes for each version). That will ensure your new hardware can be run initially. Later, you can see the discussion related to permissions [HERE](https://forum.quantasylum.com/t/qa402-software-on-linux-and-mac/330) and proceed accordingly. 
+**IMPORTANT:** There are some issues related to updating the device firmware from Linux. If you are confronted with that option, note the current firmware version in the status bar of the application, decline the firmware update, and then switch to the latest release that supports that version of firmware (the firmware version for a given release is shown in the release notes for each version). That will ensure your new hardware can be run initially. Later, you can see the discussion related to permissions [HERE](https://forum.quantasylum.com/t/qa402-software-on-linux-and-mac/330) and proceed accordingly. 
 
 ```
 # The steps needed to make the Audio Analyzer known to 
