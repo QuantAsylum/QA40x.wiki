@@ -46,4 +46,4 @@ Since you can't get run the app yet, the script from Release 1.149 is shown belo
 ```
 
 ## Forum Info
-There are several threads on the forum discussing Linux installs. Make sure to visit the forum [HERE](https://forum.quantasylum.com/) and search to see if others might have blazed a trail ahead of you for a particular variant. Especially relevant is the thread [HERE](https://forum.quantasylum.com/t/qa401h-on-qa402) where a user was able to get the QA40x software running on a Rasberry Pi, but only with a x64 OS. The x32 sort-of worked for the ADC, but curiously, the DAC didn't work. The issue resolved with x64 OS. 
+There are several threads on the forum discussing Linux installs. Make sure to visit the forum [HERE](https://forum.quantasylum.com/) and search to see if others might have blazed a trail ahead of you for a particular variant. Especially relevant is the thread [HERE](https://forum.quantasylum.com/t/qa401h-on-qa402) where a user (@chris) was able to get the QA40x software running on a Rasberry Pi, but only with a x64 OS. The x32 sort-of worked for the ADC, but curiously, the DAC didn't work. The issue resolved with x64 OS. 
