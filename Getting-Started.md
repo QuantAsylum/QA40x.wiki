@@ -24,6 +24,25 @@ The QA402 uses BNC inputs and outputs. For loopback tests, you might want some s
 
 For single-ended loopback tests, you will need 2 of these (4 for balanced). The best source of BNC cables we've found is [PI Manufacturing](https://www.pimfg.com/product-detail/VB870-BNC-MM-6). 
 
+### Getting to XLR
+The QA402 and QA403 hardware can be adapted to XLR via adapters. In an XLR connection, Pin 2 and Pin 3 carry the signals. The signals are balanced, meaning they are 180 degrees out of phase. If you wanted to take the QA40x hardware output to an XLR connector, you'd take the L+ output and connect that to Pin 2 of the XLR, and the L- output and connect that to Pin 3 of the XLR. And the BNC shells (which are all connected together) would be Pin 1 on the XLR connector.
+
+To manage this, you could either build your own cable, or you could use off-the-shelf cables. For example, you could use a BNC to RCA adaptor (commonly sold on Amazon):
+
+![image](https://user-images.githubusercontent.com/27789827/169872095-35992084-c43d-4e82-9ba2-6e5bd64bd722.png)
+
+And then, use a RCA to 1/4" TRS. The cable below (also available on Amazon from many suppliers)
+
+![image](https://user-images.githubusercontent.com/27789827/169874039-f49b9486-2c40-46c6-8668-d808d16f0029.png)
+
+The 1/4" TRS is commonly used for patchbays, so it's straightforward to go from 1/4" TRS to XLR:
+
+![image](https://user-images.githubusercontent.com/27789827/169875192-d7a33e94-c696-450e-8814-618478624101.png)
+
+When looking at cables, it's important to make sure the balanced signals are preserved. Some cables will sometimes short the Pin 3 connection. You want to make sure the cable preserves the balanced signals as shown:
+
+![image](https://user-images.githubusercontent.com/27789827/169875348-08899404-d28a-4fc0-ba5a-ce340c04edaf.png)
+
 ### USB Cable
 The QA402 pulls around 800 mA of current over the USB connection. You want to minimize the drop across the USB cable, and that means you'll want what is normally called a "heavy duty USB cable." Often, you'll see the wire gauges written on the side of the sleeve. Look for cables that are 24 gauge for the power conductors. As with the BNC shorting blocks, [Amazon](https://www.amazon.com/gp/product/B01D8RBSPM) is a good place for these 24 AWG cables if you don't already have some.
 
