@@ -15,3 +15,5 @@
   * [Speaker THD versus Frequency](https://github.com/QuantAsylum/QA40x/wiki/SPKR-THD-versus-Frequency)
   * [Path Delay](https://github.com/QuantAsylum/QA402/wiki/Path-Delay)
   * [Amp Dynamics](https://github.com/QuantAsylum/QA402/wiki/Amp-Dynamics)
+* [Visualizers](https://github.com/QuantAsylum/QA402/wiki/Visualizers)
+  * [THD Bargraph Display](https://github.com/QuantAsylum/QA40x/wiki/THD-Bargraph-Display)
