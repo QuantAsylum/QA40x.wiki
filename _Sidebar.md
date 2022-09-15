@@ -20,3 +20,4 @@
   * [Oscilloscope](https://github.com/QuantAsylum/QA40x/wiki/Oscilloscope)
   * [Residual](https://github.com/QuantAsylum/QA40x/wiki/Visualizer-Residual)
   * [THD Bargraph Display](https://github.com/QuantAsylum/QA40x/wiki/THD-Bargraph-Display)
+  * [Wow and Flutter](https://github.com/QuantAsylum/QA40x/wiki/Visualizer-Wow-and-Flutter)
