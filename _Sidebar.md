@@ -17,4 +17,5 @@
   * [Amp Dynamics](https://github.com/QuantAsylum/QA402/wiki/Amp-Dynamics)
 * [Visualizers](https://github.com/QuantAsylum/QA402/wiki/Visualizers)
   * [Filter Explorer](https://github.com/QuantAsylum/QA40x/wiki/Filter-Explorer)
+  * [Oscilloscope](https://github.com/QuantAsylum/QA40x/wiki/Oscilloscope)
   * [THD Bargraph Display](https://github.com/QuantAsylum/QA40x/wiki/THD-Bargraph-Display)
