@@ -1,10 +1,10 @@
 There are generally two types of IMD measurements to consider. The first involves a very low frequency tone and a somewhat high frequency tone. This is commonly known as the SMTPE IMD measurement. The second involves two higher frequency tones. This is commonly known as the ITU method. 
 
-IMD measurements are a means for teasing out non-linearities in amplifiers at frequencies beyond what THD can measure. Consider that with a 48 kHz samplng rate, measuring the linearity of an amplifier using at 10 kHz isn't that effective because you can only capture a single harmonic at 20 kHz. 
+IMD measurements are a means for teasing out non-linearities in amplifiers at frequencies beyond what THD can measure. Consider that with a 48 kHz samplng rate, measuring the linearity of an amplifier using a 10 kHz tone isn't that effective because you can only capture a single harmonic at 20 kHz. The third harmonic and beyond are beyond the Nyquist freuqency.
 
 SMPTE This method has been around since the late 1930’s. This test involves subjecting the device under test (DUT) to a low frequency tone (usually 60 Hz) and a mid-high tone (usually 7 KHz) and looking at the output. The ratio is also important, and the lower frequency tone is usually the stronger stimulus signal, and is usually 12 dB higher than the higher frequency tone.
 
-ITU-R The ITU method might be even older than the SMPTE measurement, though it was originally known as the CCIF method. While the SMPTE was created by motion picture engineers, the CCIF/ITU test was created by communication engineers. In this test, two tones are generated 1 KHz apart and at the same amplitude. Usually, this is 19 KHz and 20 KHz, and then the resulting 1 KHz tone level is measured and referenced to the combined amplitude of the 19 and 20 KHz tones. But there are other variants of the test where the second and third order products are considered, or the 2nd through 5th order products are considered. The 1 KHz measurement is easy to make on the QA40x.
+ITU-R The ITU method might be even older than the SMPTE measurement, though it was originally known as the CCIF method. While the SMPTE was created by motion picture engineers, the CCIF/ITU test was created by communication engineers. In this test, two tones are generated 1 KHz apart and at the same amplitude. Usually, this is 19 KHz and 20 KHz, and then the resulting 1 kHz tone level is measured and referenced to the combined amplitude of the 19 and 20 KHz tones. You can also consider higher-order products, but usually 1 kHz is the most interesting. 
 
 ## SMTPE
 The options for the SMTPE IMD measurement are shown below. You specify the start and stop frequency of the 60 Hz tone. The 7 kHz tone will be automatically set 12 dB below the 60 Hz level you specified. 
@@ -32,7 +32,7 @@ And you specify an order of 3, then that means you see the amplitudes of the fol
 1*F1 - 2*F2
 ```
 
-Now, in practice, as you move to higher orders, the amplitudes of the various products will down in the noise and specifying a higher-order IMD measurement will degrade your measurement and make it seem worse than it is. You need to consider the setting carefully. 
+Now, in practice, as you move to higher orders, the amplitudes of the various products will often be down in the noise and specifying a higher-order IMD measurement will degrade your measurement and make it seem worse than it is. You need to consider the setting carefully.  
 
 ### Running an SMPTE Test
 When the SMTPE test is run, you'll see a main display similar to the following. Note that we see a 60 Hz tone, and a 7 kHz tone that 12 dB below the level of the 60 Hz tone. This 4:1 ratio is fixed and prescribed by the specification. 
@@ -60,6 +60,11 @@ The resultant plot is below:
 
 ![image](https://user-images.githubusercontent.com/27789827/194415632-6c3d4613-de57-448e-a37d-fd48b5f5a494.png)
 
+## IMD with a Class D Amp
+
+Class D amps have a difficult time with the ITU IMD test. As an example, take a look at the plot below. Note that the 19 and 20 kHz tone are likely inaudible to anyone under the age of 12. And yet, a 1 kHz tone has been synthesized by the amp non-linearity. If you listed carefully to this amp through speakers, you'd clearly hear a 1 kHz tone.
+
+![image](https://user-images.githubusercontent.com/27789827/194421962-3f077c9b-2ebe-4ee9-a738-1d2d187c7c37.png)
 
 
 
