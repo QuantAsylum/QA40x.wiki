@@ -5,3 +5,51 @@ IMD measurements are a means for teasing out non-linearities in amplifiers at fr
 SMPTE This method has been around since the late 1930’s. This test involves subjecting the device under test (DUT) to a low frequency tone (usually 60 Hz) and a mid-high tone (usually 7 KHz) and looking at the output. The ratio is also important, and the lower frequency tone is usually the stronger stimulus signal, and is usually 12 dB higher than the higher frequency tone.
 
 ITU-R The ITU method might be even older than the SMPTE measurement, though it was originally known as the CCIF method. While the SMPTE was created by motion picture engineers, the CCIF/ITU test was created by communication engineers. In this test, two tones are generated 1 KHz apart and at the same amplitude. Usually, this is 19 KHz and 20 KHz, and then the resulting 1 KHz tone level is measured and referenced to the combined amplitude of the 19 and 20 KHz tones. But there are other variants of the test where the second and third order products are considered, or the 2nd through 5th order products are considered. The 1 KHz measurement is easy to make on the QA40x.
+
+## SMTPE
+The options for the SMTPE IMD measurement are shown below. You specify the start and stop frequency of the 60 Hz tone. The 7 kHz tone will be automatically set 12 dB below the 60 Hz level you specified. 
+
+![image](https://user-images.githubusercontent.com/27789827/194401946-00d8d740-d8f2-44ba-bd41-e8cb24adc55f.png)
+
+The IMD order determines the products that will be considered when computing the RMS of the harmonics. The "order" of products refers to the sum of the coefficients. For example, in an ideal amplifier, if you input frequencies F1 and F2, then the output will consist purely of those frequencies. But in an actual amplifier with non-linearities, you'll see mixing products. That is, you will see frequencies at 3*F1 - 2*F2. Or 2*F1 + 2*F2. Generalizing, you will see products at the following frequencies:
+
+```M*F1 +/- N*F2, where M and N = 1..order-1```
+
+So, if you specify an order of 2 (the minimum), then that means you see the amplitudes of the following products considered:
+
+```
+1*F1 + 1*F2
+1*F1 - 1*F2
+```
+
+And you specify an order of 3, then that means you see the amplitudes of the following products considered:
+```
+1*F1 + 1*F2
+1*F1 - 1*F2
+2*F1 + 1*F2
+2*F1 - 1*F2
+1*F1 + 2*F2
+1*F1 - 2*F2
+```
+
+Now, in practice, as you move to higher orders, the amplitudes of the various products will down in the noise and specifying a higher-order IMD measurement will degrade your measurement and make it seem worse than it is. You need to consider the setting carefully. 
+
+### Running an SMPTE Test
+When the SMTPE test is run, you'll see a main display similar to the following. Note that we see a 60 Hz tone, and a 7 kHz tone that 12 dB below the level of the 60 Hz tone. This 4:1 ratio is fixed and prescribed by the specification. 
+
+![image](https://user-images.githubusercontent.com/27789827/194404726-293c2e5e-2ea3-4dd3-bf34-3dcdbe5d5268.png)
+
+If we zoom in on the 7 kHz tone, we can see the mixing products clearly shown. Marker 0 is our 7 kHz tone, and markers 1 and 2 and 3 are the mixing products (along with the unmarked tones on the other side of the 7 kHz). Because we specified 5th order IMD measurement, the following frequencies are being considered: 7060,6940,7120,6880,7180,6820,7240,6760 (frequencies below 6 kHz and above 8 kHz are always ignored for this measurement, regardless of 
+
+![image](https://user-images.githubusercontent.com/27789827/194406139-fb35b36d-b889-416d-a72a-fa540951c5cd.png)
+
+The run above was with a 256K FFT. If you specify an FFT that is too small, the measurement won't be able to discern the various mixing products. Make sure your system resolution (Add Measurements-> Sys:Resolution) is at least low single digit Hz
+
+The resultant graph of the sweep is below. The plot above was the last measurement made, which is about -123 dBC. We know the harmonic that dominated the measurement was marker 1 (7.120 kHz), which is -115 dB below the 7 kHz reference. And we know the 7 kHz reference is 12 dB below the 60 Hz. So, the 7.120 kHz product is -115 -12 = 127 dB below the 60 Hz. 
+
+![image](https://user-images.githubusercontent.com/27789827/194407241-7f3cd6f9-84c4-480e-9086-ba343d496b4c.png)
+
+
+
+
+
