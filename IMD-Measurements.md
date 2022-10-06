@@ -39,15 +39,27 @@ When the SMTPE test is run, you'll see a main display similar to the following. 
 
 ![image](https://user-images.githubusercontent.com/27789827/194404726-293c2e5e-2ea3-4dd3-bf34-3dcdbe5d5268.png)
 
-If we zoom in on the 7 kHz tone, we can see the mixing products clearly shown. Marker 0 is our 7 kHz tone, and markers 1 and 2 and 3 are the mixing products (along with the unmarked tones on the other side of the 7 kHz). Because we specified 5th order IMD measurement, the following frequencies are being considered: 7060,6940,7120,6880,7180,6820,7240,6760 (frequencies below 6 kHz and above 8 kHz are always ignored for this measurement, regardless of 
+If we zoom in on the 7 kHz tone, we can see the mixing products clearly shown. Marker 0 is our 7 kHz tone, and markers 1 and 2 and 3 are the mixing products (along with the unmarked tones on the other side of the 7 kHz). Because we specified 5th order IMD measurement, the following frequencies are being considered: 7060,6940,7120,6880,7180,6820,7240,6760 (frequencies below 6 kHz and above 8 kHz are always ignored for this measurement, regardless of the IMD Order setting. 
 
 ![image](https://user-images.githubusercontent.com/27789827/194406139-fb35b36d-b889-416d-a72a-fa540951c5cd.png)
 
-The run above was with a 256K FFT. If you specify an FFT that is too small, the measurement won't be able to discern the various mixing products. Make sure your system resolution (Add Measurements-> Sys:Resolution) is at least low single digit Hz
+The run above was with a 256K FFT. If you specify an FFT that is too small, the measurement won't be able to discern the various mixing products. Make sure your system resolution (Add Measurements-> Sys:Resolution) is at least low single digit Hz. At a 48K sample rate, the 256K FFT yields a bin size of 0.18 Hz. 
 
-The resultant graph of the sweep is below. The plot above was the last measurement made, which is about -123 dBC. We know the harmonic that dominated the measurement was marker 1 (7.120 kHz), which is -115 dB below the 7 kHz reference. And we know the 7 kHz reference is 12 dB below the 60 Hz. So, the 7.120 kHz product is -115 -12 = 127 dB below the 60 Hz. 
+The resultant graph of the sweep is below. The plot above was the last measurement made, which is about -123 dBC. We know the harmonic that dominated the measurement was marker 1 (7.120 kHz), which is -115 dB below the 7 kHz reference. And we know the 7 kHz reference is 12 dB below the 60 Hz. So, the 7.120 kHz product is -115 -12 = 127 dB below the 60 Hz. And there are two of these mixing products: One at 7.120 kHz and another at 6880. When combined, that would bring the -127 figure to -124. 
 
 ![image](https://user-images.githubusercontent.com/27789827/194407241-7f3cd6f9-84c4-480e-9086-ba343d496b4c.png)
+
+### Running an ITU-R Test
+The ITU test uses a 19 kHz and 20 kHz tones set at equal levels. If you specify a 0 dBV output level, then each tone will be set to -3 dBV, which will give an RMS value of 0 dBV. Specifying an IMD order of five will result in the following frequencies being used for the RMS level calculation: 1000,18000,2000,17000,3000,16000,4000. Specifying an IMD order of 2 will result in just 1000 Hz being used. And an order of 3 will result in 1000, 2000 and 18000 being used. For the ITU-R test, the products are limited to those between 0 and 20 kHz.
+
+A graph of the ITU-R run is shown below. This was a run specified for -10 dBV, and as a result, each tone was set to -13 dBV. The product at 1 kHz is non-existent, and product at 18 kHz is -126 below the 19 kHz, or -129 below the RMS sum of the 19 and 20 kHz. 
+
+![image](https://user-images.githubusercontent.com/27789827/194415192-3506e819-a559-48de-8a49-be4e4f78e1df.png)
+
+The resultant plot is below:
+
+![image](https://user-images.githubusercontent.com/27789827/194415632-6c3d4613-de57-448e-a37d-fd48b5f5a494.png)
+
 
 
 
