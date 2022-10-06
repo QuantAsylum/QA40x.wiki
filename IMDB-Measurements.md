@@ -1,0 +1,3 @@
+There are generally two types of IMD measurements to consider. The first involves a very low frequency tone and a somewhat high frequency tone. This is commonly known as the SMTPE IMD measurement. The second involves two higher frequency tones. This is commonly known as the ITU. 
+
+IMD measurements are a means for teasing out non-linearities in amplifiers at frequencies beyond what THD can measure. Consider that with a 48 kHz samplng rate, measuring the linearity of an amplifier using at 10 kHz isn't that effective because you can only capture a single harmonic at 20 kHz. 
