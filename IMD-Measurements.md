@@ -85,7 +85,7 @@ Order: 6  Freqs: 1000, 2000, 3000, 17000, 18000
 
 ## IMD with a Class D Amp
 
-Class D amps have a difficult time with the ITU IMD test. As an example, take a look at the plot below. Note that the 19 and 20 kHz tone are likely inaudible to anyone under the age of 12. And yet, a 1 kHz tone has been synthesized by the amp non-linearity. If you listed carefully to this amp through speakers, you'd clearly hear a 1 kHz tone.
+Class D amps have a difficult time with the ITU IMD test. As an example, take a look at the plot below. Note that the 19 and 20 kHz tone are likely inaudible to anyone over the age of 12. And yet, a 1 kHz tone has been synthesized by the amp non-linearity. If you listed carefully to this amp through speakers, you'd clearly hear the spurious 1 kHz tone.
 
 ![image](https://user-images.githubusercontent.com/27789827/194421962-3f077c9b-2ebe-4ee9-a738-1d2d187c7c37.png)
 
