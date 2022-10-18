@@ -34,13 +34,13 @@ The dialog that pops up allows you to set some options:
 
 ![image](https://user-images.githubusercontent.com/27789827/196459830-2a35643d-89fb-4d5e-9f9b-aa81043ce2ae.png)
 
-The **Output Level **refers to the level coming out of the QA40x hardware. The QA460 used in this test has 20 dB of gain, so this means the -20 dBV signal chirp will hit the speaker at 0 dBV. You will need to adjust this based on the size of the speaker and your desired test power. For example, 0 dBV into a 4 ohm speaker is about 250 mW which is reasonable for a speaker this size.
+The **Output Level** refers to the level coming out of the QA40x hardware. The QA460 used in this test has 20 dB of gain, so this means the -20 dBV signal chirp will hit the speaker at 0 dBV. You will need to adjust this based on the size of the speaker and your desired test power. For example, 0 dBV into a 4 ohm speaker is about 250 mW which is reasonable for a speaker this size.
 
 The **Normalization Frequency** refers to the frequency at which the energy output will be normalized. You want to enter a figure where that represents the center of primary frequency band and also a frequency that isn't showing any wild peaks or valleys due to the measurement setup. A sub would have a much lower frequency that the 1 kHz shown. Since the speaker being testing is a full range speaker, 1 kHz makes sense.
 
-The** Tracking HPF Multiplier** sets the corner frequency on the high pass filter as a multiple of the measured incoming frequency. Valid values here are between 5 and 15 (inclusive). As you set lower values, your measurement will become more sensitive to harmonic distortion and overdrive and could result in false positives. As you set higher values, you will miss energy that could be indicative of a flaw, resulting in false negatives.
+The **Tracking HPF Multiplier** sets the corner frequency on the high pass filter as a multiple of the measured incoming frequency. Valid values here are between 5 and 15 (inclusive). As you set lower values, your measurement will become more sensitive to harmonic distortion and overdrive and could result in false positives. As you set higher values, you will miss energy that could be indicative of a flaw, resulting in false negatives.
 
-The ability to** ﻿Mute Left** ﻿and ﻿**Mute Right** ﻿is important if you are measuring a finished stereo speaker with a single measurement mic. In that case, you'd want to run the sweep twice: Once with the right muted (so you could measure the left channel speaker) and again with the left muted (so you could measure the right channel speaker). If you are only measuring a single speaker, then you should probably treat the left channel as your measurement channel and mute the right channel for all of your measurements. 
+The ability to **Mute Left** ﻿and ﻿**Mute Right** ﻿is important if you are measuring a finished stereo speaker with a single measurement mic. In that case, you'd want to run the sweep twice: Once with the right muted (so you could measure the left channel speaker) and again with the left muted (so you could measure the right channel speaker). If you are only measuring a single speaker, then you should probably treat the left channel as your measurement channel and mute the right channel for all of your measurements. 
 
 The **Series Name** will appear on the graph.
 
