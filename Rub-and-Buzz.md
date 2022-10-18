@@ -22,29 +22,29 @@ Next, let's look at the spectrum of a speaker at the same frequency that has a t
 
 ![image](https://user-images.githubusercontent.com/27789827/196457960-2eb5877f-53ed-4f40-a7a3-39b4f2985fa7.png)
 
-In the plot above, you can readily see a range of harmonics extending from 3H up to nearly 10 kHz (approaching the 100th harmonic). Now, all of these harmonics are small in amplitude. They are generally 30 to 40 dB below the 2H, which means they don't degrade the measured THD by much. However, because they are in the middle of the region where the ear is most sensitive (1-2 kHz) AND because the desired tone (100 Hz) is so far removed from that 1 kHz region (ie masking isn't happening), the unwanted tones are very easy to hear, and they sound like a buzz.
+In the plot above, you can readily see a range of harmonics extending from 3H up to nearly 10 kHz (approaching the 100th harmonic). Note first that the 2H and 3H are basically in the same place as on the healthy speaker. The high frequency harmonics are small in amplitude. They are generally 30 to 40 dB below the 2H, which means they don't degrade the measured THD by much. However, because they are in the middle of the region where the ear is most sensitive (1-2 kHz) AND because the desired tone (100 Hz) is so far removed from that 1 kHz region (ie masking isn't happening), the unwanted tones are very easy to hear, and they sound like a buzz.
 
 Summarizing, in the plot above, we have some readily audible tones but a THD measurement can't resolve the higher frequency tones because they are masked by the massive low-order harmonics. This is where the tracking filter comes into play. If we estimate the sweep is currently at 100 Hz, and if the frequency multiplier is 10, then the tracking filter will be told to filter out everything that is below 1 kHz. And when the tone increases to 110 Hz, the tracking filter will be told to filter out everything below 1100 Hz. During the sweep, the adjustments to the cutoff frequency are small and continuous. 
 
 The run the Rub & Buzz plug-in, you click on the Test Plug-ins menu and select the SPKR RubAndBuzz option:
 
-![image](https://user-images.githubusercontent.com/27789827/196458100-23e2ee8c-c753-46a7-8259-fa76dcdd21c6.png)
+![image](https://user-images.githubusercontent.com/27789827/196459396-ad781a15-a038-44cd-8456-e0fb2ec94d14.png)
 
 The dialog that pops up allows you to set some options:
 
-![image](https://user-images.githubusercontent.com/27789827/196458356-3b2ce753-cd26-4dd7-bf6f-0ddbfbb9c544.png)
+![image](https://user-images.githubusercontent.com/27789827/196459830-2a35643d-89fb-4d5e-9f9b-aa81043ce2ae.png)
 
-The Output Level refers to the level coming out of the QA401. The QA460 has 20 dB of gain, so this means the -20 dBV signal chirp will hit the speaker at 0 dBV. You may need to adjust based on the size of the speaker and your desired test power. 0 dBVinto a 4 ohm speaker is about 250 mW.
+The Output Level refers to the level coming out of the QA40x hardware. The QA460 used in this test has 20 dB of gain, so this means the -20 dBV signal chirp will hit the speaker at 0 dBV. You will need to adjust this based on the size of the speaker and your desired test power. For example, 0 dBV into a 4 ohm speaker is about 250 mW which is reasonable for a speaker this size.
 
 The Normalization Frequency refers to the frequency at which the energy output will be normalized. You want to enter a figure where that represents the center of primary frequency band and also a frequency that isn't showing any wild peaks or valleys due to the measurement setup. A sub would have a much lower frequency that the 1 kHz shown. Since the speaker being testing is a full range speaker, 1 kHz makes sense.
 
 The Tracking HPF Multiplier sets the corner frequency on the high pass filter as a multiple of the measured incoming frequency. Valid values here are between 5 and 15 (inclusive). As you set lower values, your measurement will become more sensitive to harmonic distortion and overdrive and could result in false positives. As you set higher values, you will miss energy that could be indicative of a flaw, resulting in false negatives.
 
-The ability to ﻿Mute Left ﻿and ﻿Mute Right ﻿is important if you are measuring a finished stereo speaker with a single measurement mic. In that case, you'd want to run the sweep twice: Once with the right muted (so you could measure the left channel speaker) and again with the left muted (so you could measure the right channel speaker). If you are only measuring a single speaker, then you should probably treat the left channel is your measurement channel and mute the right channel for all of your measurements. 
+The ability to ﻿Mute Left ﻿and ﻿Mute Right ﻿is important if you are measuring a finished stereo speaker with a single measurement mic. In that case, you'd want to run the sweep twice: Once with the right muted (so you could measure the left channel speaker) and again with the left muted (so you could measure the right channel speaker). If you are only measuring a single speaker, then you should probably treat the left channel as your measurement channel and mute the right channel for all of your measurements. 
 
 The Series Name will appear on the graph.
 
-The ﻿Plot Debug Info ﻿will allow you to see more details on the speaker and can help debug issues with settings. This graph will have a lot of info on it, and isn't really useful by itself but instead can be helpful if you need to debug a measurement.
+The ﻿Plot Debug Info ﻿will allow you to see more details on the speaker and can help debug issues with settings. This graph will have a lot of info on it, and isn't really useful by itself but instead can be helpful if you need to debug a measurement. It's important to note that the Rub and Buzz test isn't turnkey--it will need some setting adjustments and study to ensure it is finding the problems you anticipate in manufacturing.
 
 Below is a sample plot with the Debug option enabled:
 
@@ -52,13 +52,13 @@ Below is a sample plot with the Debug option enabled:
 
 Above, we can see captured sweep in red, the estimated energy in blue and the estimated frequency in black. Remember, this is debug info and it's not really designed to be consumable--think of it instead as the raw inputs to the algorithm. But, if you are having trouble getting a measurement on a speaker, and if you share the debug plot back with us we can quickly determine where the algorithm is breaking down and and provide that guidance back to you.
 
-You can zoom on the debug image and see what the residual measured energy shows up as when superimposed on the captured wave. In the plot below you can see the "squiggles" on the sine: These are higher order (>>10X) products that are untouched by the high pass filter. This is what the buzzing distortion appears as in the  time domain.
+You can zoom on the debug image and see what the residual measured energy shows up as when superimposed on the captured wave. In the plot below you can see the "squiggles" on the sine: These are higher order (>>10X) products that are untouched by the high pass filter. This is how the buzzing distortion appears as in the time domain.
 
 ![image](https://user-images.githubusercontent.com/27789827/196458517-28f09c05-17e8-4bb1-9668-8c4a8029f386.png)
 
 So, what does a good speaker look like and how sensitive is the algorithm?
 
-In the plot below, we see a speaker that was placed into the test fixture 6 times and measured. The aim here is to determine how much variation we might expect due to the fixture. This plot shows some low-level energy appearing when the sweep hit around 1300 Hz. This means something was measured rattling around above 13000 Hz. Generally, at this high frequency this is far too low to worry about. But more importantly, what we're looking for is speakers that are different from a group of "golden" speakers that engineering has determined are correctly manufactured.
+In the plot below, we see a speaker that was placed into the test fixture 6 times and measured each time. The aim here is to determine how much variation we might expect due to the fixture. This plot shows some low-level energy appearing when the sweep hit around 1300 Hz. This means something was measured rattling around above 13000 Hz. Generally, at this high frequency this is far too low to worry about. But more importantly, what we're looking for is speakers that are different from a group of "golden" speakers that engineering has determined are correctly manufactured.
 
 ![image](https://user-images.githubusercontent.com/27789827/196458574-7817bbed-91f4-4f8c-9ada-740078284e39.png)
 
@@ -66,7 +66,7 @@ Next, we take the same speaker, leave it in the fixture in the same place and do
 
 ![image](https://user-images.githubusercontent.com/27789827/196458623-b44c28e0-64b1-4b8f-95fb-093b358faee9.png)
 
-Next, let's add a loose particle to the measurement. Loose particles can sometimes get introduced during manufacturing and they can seriously degrade the speaker's performance. For this test, a 0402 ceramic capacitor was used as the loose particle. These parts are about 1mm x 0.5 mm in size, and weigh 0.09 mg per part (11,000 parts per kg). The plot for 3 runs is shown below. Note the measured energy peaks around -60 dB, which is 80 to 90 dB above the nominal "good unit" measurement. In other words, a loose particle this size is easy to detect. Much smaller particles can also be detected.
+Next, let's add a loose particle to the measurement. Loose particles can sometimes get introduced during manufacturing and they can seriously degrade the speaker's performance. For this test, a 0402 ceramic capacitor was used as the loose particle. These parts are about 1mm x 0.5 mm in size, and weigh about 1 mg per part (1000 parts per gram). The plot for 3 runs is shown below. Note the measured energy peaks around -60 dB, which is 80 to 90 dB above the nominal "good unit" measurement. In other words, a loose particle this size is easy to detect. Much smaller particles can also be detected.
 
 ![image](https://user-images.githubusercontent.com/27789827/196458672-84a86c32-2627-4e57-ae7d-b8a5236512e2.png)
 
