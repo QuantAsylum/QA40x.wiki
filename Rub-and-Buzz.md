@@ -81,7 +81,7 @@ Finally, let's look at a plot of a speaker with a torn dust cap. Again, it's eas
 The plot above is interesting because the energy that was previously present around 1300 Hz is now gone, and has been replaced with some broad energy from 0 to 200 Hz.
 
 ## CONCLUSION
-The Rub and Buzz algorithm in release 1.80 that exhibits very good sensitivity to commonly encountered speaker manufacturing defects. If you are building raw speakers  (instead of finished speaker units), we'd love to work with you in refining the algorithm and moving it into the automated test flow. Just send a mail to the sales alias. 
+The Rub and Buzz algorithm exhibits very good sensitivity to commonly encountered speaker manufacturing defects. If you are building raw speakers  (instead of finished speaker units), we'd love to work with you in refining the algorithm and moving it into the automated test flow. Just send a mail to the sales alias. 
 
 
 
