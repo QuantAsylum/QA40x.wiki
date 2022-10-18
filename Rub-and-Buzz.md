@@ -4,7 +4,7 @@ After a bit of user training, it's easy to hear what a rub and buzz defect sound
 
 The challenge in finding this is that it often takes a specific frequency to make it happen. For example, 100 Hz could be really buzzy, but 95, 50 and 150 Hz are not. To find these frequencies that cause the excitation, a quick sweep can be used to cover the range of frequencies from 20 Hz or so up to a few kHz.
 
-Detection of Rub and Buzz is fairly straightforward. First, let's start with a setup as shown in the block diagram below. The [QA401](https://quantasylum.com/collections/frontpage/products/qa401-audio-analyzer) output goes to a speaker driver (shown here as the [QA460](https://quantasylum.com/collections/frontpage/products/qa460-transducer-driver)), which drives the speaker we're interested in testing. The speaker output is captured by a MEMS mic, amplified by the [QA470 ](https://quantasylum.com/collections/frontpage/products/qa470-low-noise-mic-pre-amp)(which also provides phantom power), and amplified version goes back into the QA401 for analysis.
+Detection of Rub and Buzz is fairly straightforward. First, let's start with a setup as shown in the block diagram below. The analyzer output goes to a speaker driver (shown here as the [QA460](https://quantasylum.com/collections/frontpage/products/qa460-transducer-driver)), which drives the speaker we're interested in testing. The speaker output is captured by a MEMS mic, amplified by the [QA470 ](https://quantasylum.com/collections/frontpage/products/qa470-low-noise-mic-pre-amp)(which also provides phantom power), and amplified version goes back into the QA401 for analysis.
 
 ![image](https://user-images.githubusercontent.com/27789827/196457717-204527bd-c165-46ec-9a93-93ee18644bad.png)
 
