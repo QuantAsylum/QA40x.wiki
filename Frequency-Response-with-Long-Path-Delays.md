@@ -14,11 +14,11 @@ Then click RUN and you can observe the spectrum below.
 
 ![image](https://user-images.githubusercontent.com/27789827/198673350-55cb5236-9b19-408a-8873-c3cbeab6c548.png)
 
-This is very unexpected. What is going on? The clue comes if we look at the time domain (click TIME in the display control block). In the plot below, we can see the low-frequency sweep started on far right side of the display, and wrapped around to the left side. What we're actually seeing here is two different bursts, captured at slightly overlapping times. 
+This is very unexpected. What is going on? The clue comes if we look at the time domain (click TIME in the display control block). In the plot below, we can see the low-frequency sweep started on far right side of the display, and wrapped around to the left side. What we're actually seeing here is two different bursts, misplaced in the buffer due to the long delay. 
 
-![image](https://user-images.githubusercontent.com/27789827/198673646-6cfb0249-5c7d-4bcf-bb53-1851d039ffbb.png)
+![image](https://user-images.githubusercontent.com/27789827/198679634-e8a1e2a0-a1ec-4776-b11d-9186b3e0dbe9.png)
 
-To help sort this out, first go into the Edit->Settings menu and click the Show Truncated Burst in Time Domain. What this does is shows you only the data that is used for the FFT calculations. The time leading up to and after the FFT regions won't be shown.
+To help sort this out, first go into the Edit->Settings menu and click the Show Truncated Burst in Time Domain. What this does is shows you only the data that is used for the FFT calculations. The pre- and post-buffer regions aren't shown
 
 ![image](https://user-images.githubusercontent.com/27789827/198674100-0ce17fda-ab03-43b6-96fe-090ee5dd4051.png)
 
