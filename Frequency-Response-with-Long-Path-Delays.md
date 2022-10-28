@@ -1,1 +1,6 @@
 Most DUT measurements involve very small path delays. That is, the processing time for the signal inside the DUT is under a millisecond or so. If the circuit is purely analog, then the path delay of the DUT will be measured in microseconds. But if a DSP is involved and perhaps a radio link (such as Bluetooth), the path delay can be 10's of milliseconds. And with some devices, such as effects processors for vocals or guitars, the path delay can intentionally be 100 ms or so (so-called "slap-back" echo). But it isn't uncommon for delays to stretch even longer. Think of a David Gilmore guitar tone, for example, with multiple long-delays cascading over a second. 
+
+Release 1.166 of the QA40x software will make it easier to characterize the frequency response of DUTs with long path delays. We'll start with a guitar effects processor with a delay value set to 100 mS, 100% wet and no feedback. The signal must be 100% wet (delayed signal only) otherwise we're dealing with two signals (dry and wet) at the same time and the result won't make any sense. And delay feedback must be eliminated because, again, if not, we're dealing with more than one signal. 
+
+With the QA40x output running to the effect (DUT) input, and the DUT output running to the QA40x input, we can measure path delay (Automated Tests -> MISC Path Delay). 
+
