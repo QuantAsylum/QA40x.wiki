@@ -1,7 +1,27 @@
-## Driver Installation
+Normally, when you receive your analyzer, you need only follow the the following steps to start making measurements:
+
+## Install the application software
+The software is located [HERE](https://github.com/QuantAsylum/QA40x/releases). The application download is under 10 Mbytes in size and makes no changes to your registry. You can run it as a portable install from a thumb drive if needed.
+
+## Run the application. 
+It will be listed under the Windows Start as "QA40x".
+
+## Select the correct device. 
+Before plugging in the hardware, you need to tell the application which hardware you plan on connecting. That is done from the File->Devices menu. 
+
+![image](https://user-images.githubusercontent.com/27789827/200616486-a0e950cb-5a13-4c49-84a1-c82573bacf34.png)
+
+The status bar in the lower-left corner will indicate the hardware device that the application is expecting:
+
+![image](https://user-images.githubusercontent.com/27789827/200617283-547ab8de-66e9-40e7-9146-007373e0f039.png)
+
+## Plug in your hardware. 
+You should see the 3 front-panel LEDs on the hardware cycle for about one second, and the status bar on the lower left will indicate "Connected." And at that point, you are ready to make measurements. 
+
+## Troubleshooting Connectivity
 On Windows 10 and Windows 11, no drivers are needed for the hardware (see [HERE](https://github.com/QuantAsylum/QA40x/wiki/Linux-and-MacOS) for Linux). Plugging in a QA40x device (QA402, QA403, QA404, etc) will result in Windows automatically installing the default Microsoft driver for the hardware. 
 
-The QA40x devices (QA402 and QA403) will appear in the Windows Device Manager Tree underneath the "Universal Serial Bus devices" tag.
+When plugged-in, the QA40x devices (QA402, QA403, QA404) will appear in the Windows Device Manager Tree underneath the "Universal Serial Bus devices" tag.
 
 ![image](https://user-images.githubusercontent.com/27789827/200608554-ba12a2c0-3ccc-4a75-8649-4766d943b69b.png)
 
