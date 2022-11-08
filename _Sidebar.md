@@ -3,6 +3,7 @@
 * [Getting Started](https://github.com/QuantAsylum/QA402/wiki/Getting-Started)
 * [Linux and MacOS](https://github.com/QuantAsylum/QA40x/wiki/Linux-and-MacOS)
 * [Verifying Calibration](https://github.com/QuantAsylum/QA40x/wiki/Verifying-Calibration)
+* [Verifying USB Connectivity](https://github.com/QuantAsylum/QA40x/wiki/Verifying-USB-Connectivity)
 * [DAC Output Diagram](https://github.com/QuantAsylum/QA402/wiki/DAC-Output-Block-Diagram)
 * [Front Panel Expansion Connector](https://github.com/QuantAsylum/QA402/wiki/Front-Panel-Expansion-Connector)
 * [QA40x API](https://github.com/QuantAsylum/QA402/wiki/QA40x-API)
