@@ -10,7 +10,7 @@ The application will generate the latest suggested install script via the Help->
 
 ![image](https://user-images.githubusercontent.com/27789827/163449097-c5f47043-3d93-4bd8-8284-43fd99e3b1bd.png)
 
-Since you can't get run the app yet, the script from Release 1.149 is shown below. The steps involve installing Mono, installing LibUSB, and making the USB VID:PID known to the OS. Depending on your platform, changes will probably be needed. 
+The script from Release 1.149 is shown below. The steps involve installing Mono, installing LibUSB and making the USB VID:PID known to the OS. Depending on your platform, changes will probably be needed. 
 
 **IMPORTANT:** There are some issues related to updating the device firmware from Linux. If you are confronted with that option, note the current firmware version in the status bar of the application, decline the firmware update, and then switch to the latest release that supports that version of firmware (the firmware version for a given release is shown in the release notes for each version). That will ensure your new hardware can be run initially. Later, you can see the discussion related to permissions [HERE](https://forum.quantasylum.com/t/qa402-software-on-linux-and-mac/330) and proceed accordingly. 
 
@@ -50,10 +50,26 @@ Since you can't get run the app yet, the script from Release 1.149 is shown belo
 ## Forum Info
 There are several threads on the forum discussing Linux installs. Make sure to visit the forum [HERE](https://forum.quantasylum.com/) and search to see if others might have blazed a trail ahead of you for a particular variant. Especially relevant is the thread [HERE](https://forum.quantasylum.com/t/qa401h-on-qa402) where a user (@chris) was able to get the QA40x software running on a Rasberry Pi, but only with a x64 OS. The x32 sort-of worked for the ADC, but curiously, the DAC didn't work. The issue resolved with x64 OS. 
 
-## <a name="makeitbetter"></a> Improving the experience
-By default, Ubuntu 20.04 LTS will install Mono 6.8.0.105. This offers a good experience, but there have been significant performance improvements in Mono 6.12.0.182. There is a version of LibGdiPlus that is installed by default and used by Mono 6.8 and Mono 6.12--this version is 6.0.4. This version has a memory leak that will cap the number of total acquisitions to about 5000 or so. To see the leak in action, start the QA40x app, click the RUN button, and set the FFT size to 1K to run the acquisitions as fast as possible. And in another terminal (ctrl-alt-T) type ```free -h``` over and over and look at the far right column marked "available." When using version 6.0.4 of LibGdiPlus, you'll see the "available" count drop slowly but surely to nearly 0. At that point, the system is out of memory and will freeze. With version 6.0.5 of LibGdiPlus, the "available" memory drops a bit initially, and then remains mostly constant.
+## <a name="makeitbetter"></a> Improving the Experience
+By default, Ubuntu 20.04 LTS will install Mono 6.8.0.105 when you enter the ```sudo apt-get install mono-complete``` command. This offers a good experience, but there have been significant performance improvements in Mono 6.12.0.182. There is a version of LibGdiPlus that is installed by default and used by Mono 6.8 and Mono 6.12--this version is 6.0.4. This version has a memory leak that will cap the number of total acquisitions to about 5000 or so. To see the leak in action, start the QA40x app, click the RUN button, and set the FFT size to 1K to run the acquisitions as fast as possible. And in another terminal (ctrl-alt-T) type ```free -h``` over and over and look at the far right column marked "available." When using version 6.0.4 of LibGdiPlus, you'll see the "available" count drop slowly but surely to nearly 0. At that point, the system is out of memory and will freeze. With version 6.0.5 of LibGdiPlus, the "available" memory drops a bit initially, and then remains mostly constant. Before we can update the LibGdiPlus component, we need to get the right version of Mono installed.
 
-This leak can be corrected by downloading and installing LibGdiPlus version 6.0.5. The details of this are outlined (HERE)[https://www.yoctopuce.com/EN/article/yocto-visualization-linux-and-memory-leaks). The steps and the details are at the link. But in short, you want to do the following:
+First, install Mono 6.12.0.182. If you've already installed the default Mono per the script above, you'll want to first remove that. First, type:
+```dpkg --list```
+
+Look for the entry ```mono-complete``` and verify it is there. Assuming it is, type ```sudo apt-get remove mono-complete``` to remove it. 
+
+The instructions for installing Mono 6.12 are outlined [HERE](https://www.mono-project.com/download/stable/#download-lin-ubuntu). First, you need to add the Mono repo to your system (assuming 20.04 LTS): 
+```
+sudo apt install gnupg ca-certificates
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF
+echo "deb https://download.mono-project.com/repo/ubuntu stable-focal main" | sudo tee /etc/apt/sources.list.d/mono-official-stable.list
+sudo apt update
+```
+
+Then install Mono:
+```sudo apt install mono-complete```
+
+With the new version of Mono in place, we can then work on update LibGdiPlus to avoid the leak. This is done by downloading and installing LibGdiPlus version 6.0.5. The details of this are outlined [HERE](https://www.yoctopuce.com/EN/article/yocto-visualization-linux-and-memory-leaks). The steps and the details are at the link, but in short, you want to do the following:
 
 1) Download [libgdiplus-6.0.5.tar.tz](https://download.mono-project.com/sources/libgdiplus/libgdiplus-6.0.5.tar.gz) and decompress into a directory.
 2) Install needed dependencies: ```sudo apt-get install libgif-dev autoconf libtool automake build-essential gettext libglib2.0-dev libcairo2-dev libtiff-dev libexif-dev```
