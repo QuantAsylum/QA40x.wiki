@@ -4,7 +4,7 @@ C# and DotNet and Mono enable most of this. And LibUSB is the other piece of the
 
 If you’d like to try the QA40x software on Linux (and potentially MacOS), you can try the following steps:
 
-Download the latest installation EXE from [HERE](https://github.com/QuantAsylum/QA40x/releases). You will need to us a PC running Windows or potentially WINE to copy the directory structure from the install location. The root of the install location contains the QA40x.exe application, and there are two directories (one titled UserWeighting and another titled Documentation) that are needed. 
+Download the latest installation EXE from [HERE](https://github.com/QuantAsylum/QA40x/releases). You will need to use a PC running Windows or potentially WINE to install the EXE and then copy the directory structure from the install location (usually ```C:\Program Files (x86)\QuantAsylum\QA40x```) to your linux machine. The root of the install location contains the QA40x.exe application, and there are two directories (one titled UserWeighting and another titled Documentation) that are also needed. 
 
 The application will generate the latest suggested install script via the Help-> Generate Linux USB Install Script as shown below. 
 
@@ -13,6 +13,8 @@ The application will generate the latest suggested install script via the Help->
 Since you can't get run the app yet, the script from Release 1.149 is shown below. The steps involve installing Mono, installing LibUSB, and making the USB VID:PID known to the OS. Depending on your platform, changes will probably be needed. 
 
 **IMPORTANT:** There are some issues related to updating the device firmware from Linux. If you are confronted with that option, note the current firmware version in the status bar of the application, decline the firmware update, and then switch to the latest release that supports that version of firmware (the firmware version for a given release is shown in the release notes for each version). That will ensure your new hardware can be run initially. Later, you can see the discussion related to permissions [HERE](https://forum.quantasylum.com/t/qa402-software-on-linux-and-mac/330) and proceed accordingly. 
+
+**IMPORTANT:** The steps below are the most straightforward steps to getting the QA40x software running on Ubuntu 20.04 LTS. However, the defaults don't deliver the best experience. See the section [below](#makeitbetter) to see what is required. 
 
 ```
 # The steps needed to make the Audio Analyzer known to 
@@ -47,3 +49,29 @@ Since you can't get run the app yet, the script from Release 1.149 is shown belo
 
 ## Forum Info
 There are several threads on the forum discussing Linux installs. Make sure to visit the forum [HERE](https://forum.quantasylum.com/) and search to see if others might have blazed a trail ahead of you for a particular variant. Especially relevant is the thread [HERE](https://forum.quantasylum.com/t/qa401h-on-qa402) where a user (@chris) was able to get the QA40x software running on a Rasberry Pi, but only with a x64 OS. The x32 sort-of worked for the ADC, but curiously, the DAC didn't work. The issue resolved with x64 OS. 
+
+## <a name="makeitbetter"></a> Improving the experience
+By default, Ubuntu 20.04 LTS will install Mono 6.8.0.105. This offers a good experience, but there have been significant performance improvements in Mono 6.12.0.182. There is a version of LibGdiPlus that is installed by default and used by Mono 6.8 and Mono 6.12--this version is 6.0.4. This version has a memory leak that will cap the number of total acquisitions to about 5000 or so. To see the leak in action, start the QA40x app, click the RUN button, and set the FFT size to 1K to run the acquisitions as fast as possible. And in another terminal (ctrl-alt-T) type ```free -h``` over and over and look at the far right column marked "available." When using version 6.0.4 of LibGdiPlus, you'll see the "available" count drop slowly but surely to nearly 0. At that point, the system is out of memory and will freeze. With version 6.0.5 of LibGdiPlus, the "available" memory drops a bit initially, and then remains mostly constant.
+
+This leak can be corrected by downloading and installing LibGdiPlus version 6.0.5. The details of this are outlined (HERE)[https://www.yoctopuce.com/EN/article/yocto-visualization-linux-and-memory-leaks). The steps and the details are at the link. But in short, you want to do the following:
+
+1) Download [libgdiplus-6.0.5.tar.tz](https://download.mono-project.com/sources/libgdiplus/libgdiplus-6.0.5.tar.gz) and decompress into a directory.
+2) Install needed dependencies: ```sudo apt-get install libgif-dev autoconf libtool automake build-essential gettext libglib2.0-dev libcairo2-dev libtiff-dev libexif-dev```
+3) Switch to the directory containing the sources you decompressed. Type ```./configure```
+4) Type ```make```
+5) Install the library you just made with ```sudo make install```
+6) Update the symbolic links originally installed by the mono-complete install:
+```
+cd /usr/lib
+sudo rm libgdiplus.so
+sudo rm libgdiplus.so.0
+sudo ln -s /usr/local/lib/libgdiplus.so.0.0.0 libgdiplus.so
+sudo ln -s /usr/local/lib/libgdiplus.so.0.0.0 libgdiplus.so.0
+```
+7) Verify the version of LibGdiPlus is 6.0.5: ```strings /usr/lib/libgdiplus.so | grep "6\.0\."```
+
+The screenshot below shows >10K acquisitions and the available memory remains mostly unchanged around 315M or so. Additional, we can watch the memory in System Monitor and also verify the system memory remains more or less constant.
+
+![image](https://user-images.githubusercontent.com/27789827/204446237-053d0e72-6cb6-4fc2-b298-559ddb7a9a49.png)
+
+
