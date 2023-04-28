@@ -19,7 +19,7 @@ Above, the flat response shows that the output difference in the QA40x DAC outpu
 
 ![image](https://user-images.githubusercontent.com/27789827/153465092-8228c12d-6e69-48ae-af85-987114094d4f.png)
 
-At this point, the output of the DAC is bursted, which is the normal measurement mode for the QA40x hardware. To switch to a continuous output, stop the measurement and press the IDLE button. This will generate the tone you specified in the GEN1 settings continuously, which can be measured by your DVM.
+At this point, the output of the DAC is bursted, which is the normal measurement mode for the QA40x hardware. To switch to a continuous output, stop the measurement and press the IDLE button (the 'i' key on your keyboard also toggles IDLE tone generation). This will generate the tone you specified in the GEN1 settings continuously, which can be measured by your DVM.
 
 Using your DVM, measure the AC level at the 1 kHz and 60 Hz. Both should read very close to 1.00Vrms volts. The aim here is to understand how your DVM responds at 1 kHz versus 60 Hz. 
 
