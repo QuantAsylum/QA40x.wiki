@@ -1,1 +1,28 @@
-Placeholder
+The MISC R, L and C Measurement Automated Test allows you to sweep a passive component (resistor, inductor or capacitor) using the QA40x analyzer. The output from this test is an impedance measurement along with a calculated inductance or capacitance. The Automated Test plug-in is accessed from the Automated Test menu:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/e3aea1b6-40d5-495d-a3d2-0e88770a1690)
+
+The QA461 is used to provide the drive. With up to 1.6A of source/sink, the QA461 has plenty of drive to push component tests to extremes in some cases. The typical setup is shown below:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/0ee09cab-b6d3-4049-96b7-f47c7c4e763b)
+
+In the diagram above, note that the single-ended output of the QA403 is driving into the QA461 input. The QA461 has 20 dB of gain, so if you set the QA40x to drive at -20 dBV, that will result in a 0 dBV = 1Vrms drive signal to the DUT. The DUT in this case is a resistor, capacitor or inductor. 
+
+A DUT test fixture was created to allow easy connections to R, L and C surface mount components. The PCB layout of fixture is show below:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/26b86507-d50f-488d-b037-f25ef94b2201)
+
+The schematic for the fixture is shown here:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/b172b8bf-4f90-4ecb-8bca-591e52b027c5)
+
+And the actual board is shown here:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/6785ec3e-66a6-457c-9408-97da496c4683)
+
+What the DUT fixture allows is sliding small surface mount components up into the rails for measurement. The rails are 1.5mm square copper bars, angled such that any size surface mount can be slide into position. The blue arrow in the picture above shows a 0603 capacitor lodged into position.
+
+When the fixture is connected the QA461, what you have is the QA461 driving directly across the DUT. This drive comes from the QA461 output via the INPUT BNC on the DUT test board. And an OUTPUT BNC allows the voltage across the DUT to be directly sensed. The OUTPUT CURRENT SENSE
+
+
+
