@@ -18,6 +18,7 @@
   * [Path Delay](https://github.com/QuantAsylum/QA402/wiki/Path-Delay)
   * [Amp Dynamics](https://github.com/QuantAsylum/QA402/wiki/Amp-Dynamics)
   * [IMD](https://github.com/QuantAsylum/QA40x/wiki/IMD-Measurements)
+  * [RLC Measurements](https://github.com/QuantAsylum/QA40x/wiki/RLC-Measurements)
 * [Visualizers](https://github.com/QuantAsylum/QA402/wiki/Visualizers)
   * [Filter Explorer](https://github.com/QuantAsylum/QA40x/wiki/Filter-Explorer)
   * [Oscilloscope](https://github.com/QuantAsylum/QA40x/wiki/Oscilloscope)
