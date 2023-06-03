@@ -22,7 +22,45 @@ And the actual board is shown here:
 
 What the DUT fixture allows is sliding small surface mount components up into the rails for measurement. The rails are 1.5mm square copper bars, angled such that any size surface mount can be slide into position. The blue arrow in the picture above shows a 0603 capacitor lodged into position.
 
-When the fixture is connected the QA461, what you have is the QA461 driving directly across the DUT. This drive comes from the QA461 output via the INPUT BNC on the DUT test board. And an OUTPUT BNC allows the voltage across the DUT to be directly sensed. The OUTPUT CURRENT SENSE
+When the fixture is connected the QA461, what you have is the QA461 driving directly across the DUT. This drive comes from the QA461 output via the INPUT BNC on the DUT test board. And an OUTPUT BNC allows the voltage across the DUT to be directly sensed. The OUTPUT CURRENT SENSE on the QA461 allows the current flowing through the DUT to be sense. That goes into the right channel on the analyzer.
+
+And with the voltage across the DUT and the current through the DUT both known, we can deduce the impedance of the DUT with some fairly simple complex (as in real and imaginary) maths.
+
+**10 Ohm Resistor**
+To start, let's first test a 10 ohm resistor using the setup outlined above. For the automated test plug-in, we use the following settings:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/81f36562-705b-45cf-ab1f-59004864efdb)
+
+Above we're specifying -40 dBV expo chirp from the QA40x analyzer. With the 20 dB of gain in the QA461, this translates to a drive current of -20 dBV, which is 100 mVrms. We'd expect to see a current of 0.1/10 = 10 mA. When we run the measurement, we can see the main screen on the analyzer as shown:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/71e9e029-6684-4cb1-98b2-5b20758da156)
+
+Note that the blue trace (left) shows we drove across the DUT at the constant level of -20 dBV. And the red trace (right), which is measuring the current, shows -40 dBV. Since the QA461 has an effective output impedance of 1 ohm, this -40 dBV translates to 10mVrms, and the one ohm effective output impedance means that 10 mVrms represents 10 mArms. 
+
+In reality, the QA461 output sense resistor is 0.02 ohms, and that is followed by an INA199 current sense amplifier with a gain of 50. The 0.02 * 50 gives us the 1 ohm effective output impedance. 
+
+The plot from the Automated Test is shown below. In this plot, we can see the impedance (blue) is very nearly 10 ohms. We can also see the part has 40 uH of inductance or so. In reality, the part probably has some stray inductance measured in the nH range. But the cabling and layout dominates here. 
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/3bbe6b93-ff2c-48b0-89f4-0067d373a999)
+
+If we run the test fixture open-circuit (nothing installed), we get a main plot as follows:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/cd8a7b5e-e086-4328-9d2d-01058ed194b3)
+
+And we get a test plot as follows. Note that the stray reactance is reported as capacitance in the nF range. But more importantly, note that the impedance is around 3kOhms or so. 
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/d1fa6435-a1d9-4d49-9cc6-d8a18709e8de)
+
+
+
+
+
+
+
+
+
+
+
 
 
 
