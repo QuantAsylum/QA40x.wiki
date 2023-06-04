@@ -43,13 +43,15 @@ The plot from the Automated Test is shown below. In this plot, we can see the im
 
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/3bbe6b93-ff2c-48b0-89f4-0067d373a999)
 
-If we run the test fixture open-circuit (nothing installed), we get a main plot as follows:
+If we run the test fixture open-circuit (nothing installed), we get a main plot as follows. In the plot below, note that the current at 1 kHz is around -75 dBV or so, which is about 177uV or 177uA. But we don't have a DUT connected, so the amount of current flowing to ground should be zero. This non-zero current "floor" is due to two factors. The first is because the output voltage sense goes through a 20 dB resistive attenuator formed by a 4.22k ohm and 470 ohm resistor. This means that with -20 dBV = 10mV of drive voltage, we can expect 10mV/4500 = 2.2uA of "lost" current to the divider. But here our "lost" current is quite a bit larger: 177uA. The second factor is the offset voltage of the INA199. Per the TI spec, the nominal offset (referenced to input) is +/- 5uV, and with a gain of 50, this suggests we should readily expect +/-250 uA of offset when zero current is flowing.
 
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/cd8a7b5e-e086-4328-9d2d-01058ed194b3)
 
-And we get a test plot as follows. Note that the stray reactance is reported as capacitance in the nF range. But more importantly, note that the impedance is around 3kOhms or so. 
+The test plot from the above sweep as follows. Note that the stray reactance is reported as being capacitive in the nF range. But more importantly, note that the impedance is around 500 ohms or so. 
 
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/d1fa6435-a1d9-4d49-9cc6-d8a18709e8de)
+
+Let's run this open circuit test again, this time with -10 dBV of analyzer drive, which means 10 dBV (3.16Vrms) of drive out of the QA461. 
 
 
 
