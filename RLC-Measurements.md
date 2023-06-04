@@ -97,6 +97,40 @@ Now instead of a gentle 100mVrms test signal, let's increase it to -30 dBV out o
 
 And next increase it again to -20 dBV out of the QA403:
 
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/6118932e-3509-485d-8440-f66bd1f7adf9)
+
+And next we increase it again to 0 dBV drive out of the QA403. Here we can see the inductance has collapsed. When inductor current exceeds the saturation current, then the inductance drops off quickly. And we've obviously exceeded the saturation current here. The inductor audibly complained and you could hear the swept tone radiating from the inductor via microphonics.
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/ef500d95-8e0f-4d70-aa7d-2bcf28bc5cf9)
+
+Let's repeat the test with a 2.2uH inductor rated for 640 mA and 429 mOhm of impedance. Since this inductor has much a much higher saturation current, we'll use a -20 dBV drive. Here, the impedance is as expected, but the inductance at 5.5 uH is quite a bit more than the 2.2 uH we expect. 
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/8da8125d-c022-4616-906e-38b5e46591a6)
+
+The spec on the part (CBC2012T2R2M...spec [HERE](https://media.digikey.com/pdf/Data%20Sheets/Taiyo%20Yuden%20PDFs%20URL%20links/CBC2012T2R2M_SS.pdf)) shows the following. Note that the inductance value is specified at 7.96 MHz. And we can see that at 100 kHz, the inductance is about 3 uH. Eyeballing, the plot out another 2 orders of magnitude (from 100 kHz to 1 kHz) it seems plausible. But be aware that inductance isn't flat over frequency.
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/6d84a2d8-cf43-464f-81bc-3292dc178d2d)
+
+For completeness, we can measure a 0 ohm 0603 and we get the following plot. The impedance is reported at 40 mOhm, and the inductance is reported around 50 nH or so 
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/075f2861-4ffd-47a2-9c2a-f58dd6fd7249)
+
+**Measuring a Capacitor**
+
+A 4.7 uF capacitor was measured at a -20 dBV drive level out of the QA403:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/3e95e83a-9aa3-48e8-b35b-f8f40f1a3664)
+
+**Summary**
+There are a lot of possibilities for improvements to this plug-in. Graphing real and imaginary quantities, phase and even providing stepped measurements so that inductor saturation can be recognized. The greatest limitation is the upper bound of the analyzer. For now, the plug-in limits the frequency to 10 kHz due to noise and also the inherent limitation of the QA461 current sense amp (INA199 has a corner frequency around 80 kHz). 
+
+
+
+
+
+
+
+
 
 
 
