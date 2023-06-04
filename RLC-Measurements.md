@@ -26,7 +26,10 @@ When the fixture is connected the QA461, what you have is the QA461 driving dire
 
 And with the voltage across the DUT and the current through the DUT both known, we can deduce the impedance of the DUT with some fairly simple complex (as in real and imaginary) maths.
 
+In the next section, we're going to start by exploring limits of the hardware. For these tests, we'll use a QA461, but you can readily make the measurements using just the QA40x. You just can drive the DUT with as much current as the QA461 can provide.
+
 **10 Ohm Resistor**
+
 To start, let's first test a 10 ohm resistor using the setup outlined above. For the automated test plug-in, we use the following settings:
 
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/81f36562-705b-45cf-ab1f-59004864efdb)
@@ -51,7 +54,63 @@ The test plot from the above sweep as follows. Note that the stray reactance is 
 
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/d1fa6435-a1d9-4d49-9cc6-d8a18709e8de)
 
-Let's run this open circuit test again, this time with -10 dBV of analyzer drive, which means 10 dBV (3.16Vrms) of drive out of the QA461. 
+Let's run this open circuit test again (remember, we're running open-circuit), this time with -10 dBV of analyzer drive, which means 10 dBV (3.16Vrms) of drive out of the QA461. First, we see the main screen plot. Note here the current level (red) is higher and there's less noise.
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/fab3e910-5bff-457b-bf9e-1008cd0042f3)
+
+And the impedance plot is as follows. Note here we're showing about 15kohms at 1 kHz. And so, the ability to better sense the current using the higher drive voltage has helped a lot. But we're still not where we want to be.
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/a09d2c3f-e545-42d6-8e45-dc45d714c1ce)
+
+OK, so let's shift gears here a bit and re-visit the speaker impedance test setup from the link [HERE](https://github.com/QuantAsylum/QA40x/wiki/Speaker-Impedance-Testing). What the link below is showing is how to add in a series R to measure the current, and then measure that differentially using the right channel.
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/3fdd3d25-b911-40f0-b7da-e38c57528efc)
+
+For this test, another board is used, which is shown below. This board enables the insertion of a series R into the BNC signal path, and has a differential tap off the resistor. 
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/ec6b4bb1-4a4f-47b8-b0b3-15f1214509be)
+
+Now, when we make an open circuit measurement, we see the resistance is reported as about 43k.
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/1c59f879-93c4-4d52-91ff-1f2bd7261cdd)
+
+OK, so now we have some understanding in what it takes to measure a higher value resistor. And that means a higher-value sense resistor. And we can see that a 10 ohm sense resistor can probably let us measure up to 1kohm or so with great accuracy. Using the 10 ohm sense resistor, let's re-run the RLC test. First, the main plot. For this test, the output drive was reduced to -20 dBV. With a small sense resistor, we'd expect the voltage sense trace (left = blue) to be at the 0 dBV level. But we have a much larger sense resistor (10 ohms), and so the voltage is showing around -5 dBV. And the current trace, curiously, is at the same level and hidden in this plot. 
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/12932c97-99d8-48f6-9234-916621ed02ec)
+
+And the impedance plot is below. Note the impedance is 10 ohms and ruler flat. The inductance is around 100 nH.
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/7fa100c7-0d3f-4494-b82a-7325f4abab4c)
+
+**Running L's and C's**
+Using the 10 ohm sense resistor, let's run a 100 uH (10%) inductor rated for 50 mA (5.2 ohm DC resistance). Let's use a -40 dBV drive voltage out of the QA403, which will result in a -20 dBV = 100mVrms into the sense resistor (since the QA461 has 20 dB of gain), and a lesser voltage into the inductor. The main plot appears as follows:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/41f7f7be-c82c-4149-b730-c991a2ab16a1)
+
+And the impedance trace as follows. The inductance is showing about 120 uH, which is about 20% high. The impedance is where expected.
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/3b834ec6-5bec-43f4-9828-eb111b4b9ec1)
+
+Now instead of a gentle 100mVrms test signal, let's increase it to -30 dBV out of the QA403:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/a74c9445-24e9-43ed-b8a4-b83d3c4cfbda)
+
+And next increase it again to -20 dBV out of the QA403:
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
 
 
 
