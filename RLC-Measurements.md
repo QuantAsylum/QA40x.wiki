@@ -82,7 +82,7 @@ And the impedance plot is below. Note the impedance is 10 ohms and ruler flat. T
 
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/7fa100c7-0d3f-4494-b82a-7325f4abab4c)
 
-**Running L's and C's**
+**Testing L's and C's**
 Using the 10 ohm sense resistor, let's run a 100 uH (10%) inductor rated for 50 mA (5.2 ohm DC resistance). Let's use a -40 dBV drive voltage out of the QA403, which will result in a -20 dBV = 100mVrms into the sense resistor (since the QA461 has 20 dB of gain), and a lesser voltage into the inductor. The main plot appears as follows:
 
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/41f7f7be-c82c-4149-b730-c991a2ab16a1)
@@ -103,7 +103,7 @@ And next we increase it again to 0 dBV drive out of the QA403. Here we can see t
 
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/ef500d95-8e0f-4d70-aa7d-2bcf28bc5cf9)
 
-Let's repeat the test with a 2.2uH inductor rated for 640 mA and 429 mOhm of impedance. Since this inductor has much a much higher saturation current, we'll use a -20 dBV drive. Here, the impedance is as expected, but the inductance at 5.5 uH is quite a bit more than the 2.2 uH we expect. 
+Let's repeat the test with a 2.2uH inductor rated for 640 mA and 429 mOhm of resistance. Since this inductor has much a much higher saturation current, we'll use a -20 dBV drive. Here, the impedance is as expected, but the inductance at 5.5 uH is quite a bit more than the 2.2 uH we expect. 
 
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/8da8125d-c022-4616-906e-38b5e46591a6)
 
@@ -122,7 +122,14 @@ A 4.7 uF capacitor was measured at a -20 dBV drive level out of the QA403:
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/3e95e83a-9aa3-48e8-b35b-f8f40f1a3664)
 
 **Summary**
-There are a lot of possibilities for improvements to this plug-in. Graphing real and imaginary quantities, phase and even providing stepped measurements so that inductor saturation can be recognized. The greatest limitation is the upper bound of the analyzer. For now, the plug-in limits the frequency to 10 kHz due to noise and also the inherent limitation of the QA461 current sense amp (INA199 has a corner frequency around 80 kHz). 
+There are a lot of possibilities for improvements to this plug-in. Graphing real and imaginary quantities, phase and even providing stepped measurements so that inductor saturation can be recognized. The greatest limitation is the upper frequency bound of the analyzer. 
+
+Keep the following in mind when using this plug-in:
+
+1) If using the QA461, there is a lower limit on current you can detect that will be limited by the INA199 offset used inside the QA461, and also the INA199 noise.
+2) If using the QA461, there is a 80 kHz bandwidth limit on the current sense output. This is inherent to the INA199.
+3) Keep your drive voltage up across the DUT, but not so high you harm the DUT due to excessive power or current
+4) If you use a separate series resistor for the current sensing, make sure your polarity is correct AND size the sense resistor so that it makes sense for your DUT. Understand the open circuit and short-circuit readings, and use those as a guide to dial in the sense resistor
 
 
 
