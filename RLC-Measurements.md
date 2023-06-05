@@ -130,6 +130,7 @@ Keep the following in mind when using this plug-in:
 2) If using the QA461, there is a 80 kHz bandwidth limit on the current sense output. This is inherent to the INA199.
 3) Keep your drive voltage up across the DUT, but not so high you harm the DUT due to excessive power or current
 4) If you use a separate series resistor for the current sensing, make sure your polarity is correct AND size the sense resistor so that it makes sense for your DUT. Understand the open circuit and short-circuit readings, and use those as a guide to dial in the sense resistor
+5) In all cases, seek settings that will give you low-noise traces on the primary display. The math involved will tend to magnify noise. If your primary display is noisy, your results will be even more noisy.
 
 
 
