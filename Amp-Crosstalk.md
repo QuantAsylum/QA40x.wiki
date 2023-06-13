@@ -33,7 +33,17 @@ and if we switch to a larger FFT (128K) then tone is still tough to discern. Thi
 
 **Sample Plot**
 
-The plot below is the QA40x in single-ended loopback, run with a 32K FFT
+The plot below is the QA40x in single-ended loopback, run with a 32K FFT. 
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/9ef925db-fb2d-4d0b-9ef1-c1c0ce13d021)
+
+The default plot will show all left measurements in blue, and all right measurements in red. You can pick the Graph Tool menu option Traces->Make all Color Distinct to get a better view of some outlier data. Additionally, the thickness of traces can adjusted to highlight further. Here, the +15 dBV output levels have been set to a width of 4. What we can see from the plot below is that as the drive level increases, the crosstalk of the QA40x increases too. The mechanism here coupling via the shared rail LDO between the left and right channels. That is, the currents required at the higher drive levels (15 dBV) manifest as a tone on the LDO output as the LDO regulation fights to keep the rail voltage constant. And that tone on the LDO is then picked up by the other opamps sharing that same rail. 
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/0383febf-95c1-476a-827c-7bc900288046)
+
+
+
+
 
 
 
