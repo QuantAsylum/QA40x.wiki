@@ -17,6 +17,7 @@
   * [Speaker Rub and Buzz](https://github.com/QuantAsylum/QA40x/wiki/Rub-and-Buzz)
   * [Path Delay](https://github.com/QuantAsylum/QA402/wiki/Path-Delay)
   * [Amp Dynamics](https://github.com/QuantAsylum/QA402/wiki/Amp-Dynamics)
+  * [Amp Crosstalk](https://github.com/QuantAsylum/QA40x/wiki/Amp-Crosstalk)
   * [IMD](https://github.com/QuantAsylum/QA40x/wiki/IMD-Measurements)
   * [RLC Measurements](https://github.com/QuantAsylum/QA40x/wiki/RLC-Measurements)
 * [Visualizers](https://github.com/QuantAsylum/QA402/wiki/Visualizers)
