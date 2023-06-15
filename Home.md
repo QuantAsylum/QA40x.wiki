@@ -4,7 +4,7 @@ The QA40x software is the software application that drives the QA402 and QA403 h
 
 Please see topics on the right-hand side of this page. **The manual for the QA40x is installed when the application is installed**. See Help->Open User's Manual PDF. The Wiki is for longer topics that focus on application of the QA40x. 
 
-Looking to install the latest software? It's [here](https://github.com/QuantAsylum/QA402/releases)
+Looking to install the latest software? Github uses the "Latest" tag and "Pre-release" tags to differentiate between the more stable "production" releases ("Latest"), and the less stable "new feature" releases ("Pre-release"). The "Latest" production release is located [HERE](https://github.com/QuantAsylum/QA40x/releases/latest) and the most recent "Pre-release" is located [HERE](https://github.com/QuantAsylum/QA40x/releases)
 
 Did your QA402 or QA403 just arrive? Try [Getting-Started](https://github.com/QuantAsylum/QA402/wiki/Getting-Started)...
 
