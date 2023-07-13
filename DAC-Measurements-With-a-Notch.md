@@ -53,6 +53,8 @@ The QA40x analyzer drives the DAC via mirroring. This means the QA40x is generat
 
 Additionally, while the QA403 knows the precise timing between it's input and output, that isn't known for Windows audio devices. As a result, when the QA40x changes the frequency or amplitude of the mirrored tone, you might need to wait a little longer for the mirrored tone to settle, depending on the Windows latency. This can be controlled using the Edit->Settings Freq/Amp Pause setting in the PC Mirroring section. What this setting does is delay any measurement for the specified time anytime a frequency or amplitude changes in the mirrored tone. And in the lower right of the QA40x application, you might see "Mirror Settling" from time to time. This is the main application pausing while waiting for the settling interval you specified to elapse. 
 
+If you are having trouble with measurements that make sense, set the Freq/Amp Pause settings to 5000 mS or so and see if that helps. Because the notches usually have lots of gain, a change in amplitude can result in a step function with energy that spills outside of the notch, and that is then amplified by the post-notch gain stage, and it might trip the input overload on the QA40x, resulting in the ATTEN relay being engaged momentarily. 
+
 
 
 
