@@ -1,8 +1,11 @@
+A notch is a very powerful way to extend the measurements capability of an audio analyzer. The notch works by suppressing the fundamental from the measurement, allowing the measuring device to see a much lower signal. That, in turns, helps to reduce the noise and harmonics that are inherently generated in ADC of the audio analyzer. The QA403, for example, can measure about -110 dB THD+N in loopback back. When the ADC is driven by a very clean source (such as a state of the art DAC), the ADC side of the analyzer can measure down to about -115 dB THD+N. A notch will extend that to about -124 dB THD+N. 
+
+## Notch Background: The QA480 ##
 The QA480 was introduced in early 2020 as a short-run product, but it quickly became a regular product as its utility became obvious . It featured a discrete 1 kHz analog oscillator followed by a 64 step 1 dB mechanical attenuator. It also featured an unbalanced notch. The notch allowed the fundamental frequency to be attenuated, and prevented the rise of QA40x ADC harmonics from spoiling the measurement on high-performance DUTs. In loopback, the QA480 could achieve THD+N around -122 dB. This is significantly better than the QA40x ADC+DAC combo, which can hit about -110 dB THD+N in loopback. The QA403 ADC can hit about -115 dB THD+N or so when driven by a super-clean signal. 
 
-Since 2020, there's been a new AKM DAC (AK4499EXEQ) that appeared that can deliver THD+N around -124 or so. This means a high-performance analog oscillator is mostly out-of-business anymore unless it is delivering numbers quite a bit better than that AND has the frequency agility to. But there's still a need for a notch to permit the measurement of these super-DACs. The AKM DAC has been built into some phenomenal DACs such as the Topping E70 Velvet (the Velvet name appear to come from AKM's propensity to label their higher-end DACs as "velvet sound").
+Since 2020, there's been a new AKM DAC (AK4499EXEQ) that appeared that can deliver THD+N around -124 or so. This means a high-performance analog oscillator is mostly out-of-business anymore unless it is delivering numbers quite a bit better than that AND has the frequency agility to match. But there's still a need for a notch to permit the measurement of these super-DACs. The AKM DAC has been built into some phenomenal DACs such as the Topping E70 Velvet (the Velvet name appear to come from AKM's propensity to label their higher-end DACs as "velvet sound").
 
-## The QA455
+## The Upcoming QA455 ##
 As of July 2023, the QA455 isn't shipping yet, so everything below is subject to change. But some Automated Tests have been added to the 1.181 build to help with the evaluation of the QA455 prototypes and so the functionality and how it relates to the QA480 is hopefully instructive. The front-panel of the QA455 is shown below:
 
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/028498f6-d73e-47c8-bdb0-f607ff767e38)
@@ -15,10 +18,23 @@ And a block diagram of the QA455 is as follows:
 
 When using the QA480, you need to sweep and export a notch shape. This is because the QA480 used a passive notch, which had a fixed Q just above 1.0. This meant that the 2H was attenuated about 9 dB, and the 3H was attenuated about 5 dB. The QA455 uses a higher Q notch and the attenuation at 2H is almost non-existent. This makes for an easy shortcut. That is, we first measure the full scale output of the DAC, note that to the plugin, and then compute the N+D relative to the reference. 
 
-## The Plugin
+## The Plugin: DAC Measurements with Notch ##
+
+An Automated Test plug-in has been created to facilitate measurements with a notch. While the QA480 used a passive notch that had a significant contribution at 2H and 3H (which required compensation). This plug-in assumes an active notch with a high-enough Q that the impact at 2H and 3H is negligible. 
+
+The plug-in will sweep DAC levels, and plot THD, THD+N and SNR. These measurements can be confusing because what they are measuring is similar. But there are important distinctions to be aware of. 
+
+THD measures the content of all of the harmonics up to a certain limit (usually 20 kHz). This level is referenced to the level of the fundamental. This figure is usually negative when expressed in dB, because the fundamental is much larger than the harmonics. 
+
+THD+N measures the noise and harmonics, usually from 20 to 20 kHz, and references that to the level of the fundamental. This figure is usually negative when expressed in dB, because the fundamental is much larger than the harmonics and noise. 
+
+SNR measures the noise but NOT the harmonics, and reference that to the level of the fundamental. This figure is usually positive. This can seem a bit odd at first. But keep in mind that THD and THD+N are telling you the level of the distortion or distortion plus noise relative to a 0 dB reference. SNR, on the other hand, is telling you the level of the signal relative to noise which is defined as the 0 dB reference. 
+
+Most modern DACs today are limited by noise. That is, THD+N and SNR are fairly close in value (though opposite in magnitude). And the THD is far below the THD+N. We'll look at this in a graph below. 
 
 The plug-in parameters are shown below:
-![image](https://github.com/QuantAsylum/QA40x/assets/27789827/1d09ae4e-8b1b-4e05-a8c9-f0f64c286fc5)
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/ad33c5a5-760a-4070-9702-4a9d34c15f64)
 
 The checkbox "Force System Volume to Max" will ensure the system volume is set to maximum before testing. 
 
@@ -27,6 +43,13 @@ Next, we need to specify a measured Vrms and the associated output from the DAC,
 Next, you want to specify the parameters for the sweep. In the screen shot below, we'll start the sweep at -4 dBFS, and finish at 0 dBFS, with a 2 dB increment between steps. Our test frequency needn't be the exact notch center, because we've largely taken care of that with the 0 dBFS reference. But it should be close. It's easy to sweep a notch with FREQ generator and measure the notch center frequency.
 
 Finally, we need to specify the gain of the receiver. The gain here will ignore the notch gain--we want to note the gain across the spectrum so we can accurately reference the noise to the 0 dBFS reference we've declared above. In the case of the QA455, the final gain stage on the RX side is either 0 or 20 dB (user selectable with a button).
+
+The resulting plot is shown below. From this plot, we can see the THD+N and -SNR are similar. Remember, we're graphing SNR here as a negative quantity so that they all line up in the same region on the plot. But the fact that THD+N and SNR are so close tells us this DAC noise-limited up to about 0.5 dBFS--the harmonics are so low their contribution to the THD+N is negligible. 
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/953d9b54-9893-4e92-b514-1a67b5957e97)
+
+
+
 
 
 
