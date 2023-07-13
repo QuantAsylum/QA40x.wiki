@@ -6,7 +6,7 @@ In the plot below, we see the gain error. The gain error looks at the gain for e
 
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/3ccfab26-416d-44a9-b547-cd59035f03d3)
 
-*Input Range Consideration*
+## Input Range Consideration ## 
 
 A modern DAC can challenge the dynamic range of the QA40x audio analyzer. Prior to running your test, you need to ensure the full scale input will capture the sweep you have specified. For example, in the first plot above, we can see the maximum output of the DAC is just shy of 12 dBV. And so, we could pick +12 dBV as the full scale input, or we could pick +18 dBV for a bit more margin. If we went with a +24 dBV or higher full scale input, we run the risk of swamping out the DAC low-level performance with attenuator noise in the analyzer. 
 
