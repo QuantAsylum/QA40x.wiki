@@ -20,7 +20,7 @@
   * [Amp Crosstalk](https://github.com/QuantAsylum/QA40x/wiki/Amp-Crosstalk)
   * [IMD](https://github.com/QuantAsylum/QA40x/wiki/IMD-Measurements)
   * [RLC Measurements](https://github.com/QuantAsylum/QA40x/wiki/RLC-Measurements)
-  * [DAC THDN Test with the QA455](https://github.com/QuantAsylum/QA40x/wiki/DAC-THDN-Test-with-QA455)
+  * [DAC Measurements with a Notch](https://github.com/QuantAsylum/QA40x/wiki/DAC-Measurements-With-a-Notch)
   * [DAC Linearity](https://github.com/QuantAsylum/QA40x/wiki/DAC-Linearity)
   * [DAC Output Impedance](https://github.com/QuantAsylum/QA40x/wiki/DAC-Output-Impedance)
 * [Visualizers](https://github.com/QuantAsylum/QA402/wiki/Visualizers)
