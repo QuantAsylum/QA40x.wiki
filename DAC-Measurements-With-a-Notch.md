@@ -20,7 +20,7 @@ When using the QA480, you need to sweep and export a notch shape. This is becaus
 
 ## The Plugin: DAC Measurements with Notch ##
 
-An Automated Test plug-in has been created to facilitate measurements with a notch. While the QA480 used a passive notch that had a significant contribution at 2H and 3H (which required compensation). This plug-in assumes an active notch with a high-enough Q that the impact at 2H and 3H is negligible. 
+An Automated Test plug-in has been created to facilitate measurements with a notch. While the QA480 used a passive notch that had a significant contribution at 2H and 3H (which required compensation). This plug-in assumes an active notch with a high-enough Q that the impact at 2H and 3H is negligible. The deepest part of your notch (which you can learn by doing a frequency response sweep) should be entered as the Test Frequency in the plug-in settings.
 
 The plug-in will sweep DAC levels, and plot THD, THD+N and SNR. These measurements can be confusing because what they are measuring is similar. But there are important distinctions to be aware of. 
 
@@ -47,6 +47,11 @@ Finally, we need to specify the gain of the receiver. The gain here will ignore 
 The resulting plot is shown below. From this plot, we can see the THD+N and -SNR are similar. Remember, we're graphing SNR here as a negative quantity so that they all line up in the same region on the plot. But the fact that THD+N and SNR are so close tells us this DAC noise-limited up to about 0.5 dBFS--the harmonics are so low their contribution to the THD+N is negligible. 
 
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/953d9b54-9893-4e92-b514-1a67b5957e97)
+
+## Notes on Mirroring ##
+The QA40x analyzer drives the DAC via mirroring. This means the QA40x is generating the tones, sending them to your primary sound card, and that sound card is rendering the tones. There are implications here that can dramatically impact the quality of the tones the PC is generating. For example, Windows has your sound card set up as a 24-bit 44.1 kSps device, an the QA40x opens the sound card as a 48 kSps device, Windows will perform a transcoding that that will dramatically degrade the DAC audio quality. If you are seeing performance figures far below what you expect, suspect that Windows is transcoding.
+
+Additionally, while the QA403 knows the precise timing between it's input and output, that isn't known for Windows audio devices. As a result, when the QA40x changes the frequency or amplitude of the mirrored tone, you might need to wait a little longer for the mirrored tone to settle, depending on the Windows latency. This can be controlled using the Edit->Settings Freq/Amp Pause setting in the PC Mirroring section. What this setting does is delay any measurement for the specified time anytime a frequency or amplitude changes in the mirrored tone. And in the lower right of the QA40x application, you might see "Mirror Settling" from time to time. This is the main application pausing while waiting for the settling interval you specified to elapse. 
 
 
 
