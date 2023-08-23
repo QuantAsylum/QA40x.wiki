@@ -10,6 +10,7 @@
 * Advanced Measurements
   * [Triggered Sweeps](https://github.com/QuantAsylum/QA402/wiki/Triggered-Sweeps)
   * [Frequency Response with Right Channel as Reference](https://github.com/QuantAsylum/QA402/wiki/Frequency-Response-with-Right-Channel-as-Reference)
+  * [Measuring Frequency Response of a PC ADC](https://github.com/QuantAsylum/QA40x/wiki/Measuring-Frequency-Response-of-a-PC-ADC)
 * [Test Plugins](https://github.com/QuantAsylum/QA402/wiki/Test-Plugins)
   * [Speaker Chirp Compression](https://github.com/QuantAsylum/QA40x/wiki/SPKR-Chirp-Compression)
   * [Speaker Impedance Testing](https://github.com/QuantAsylum/QA402/wiki/Speaker-Impedance-Testing)
