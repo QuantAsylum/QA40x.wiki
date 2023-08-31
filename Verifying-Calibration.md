@@ -21,10 +21,10 @@ Above, the flat response shows that the output difference in the QA40x DAC outpu
 
 At this point, the output of the DAC is bursted, which is the normal measurement mode for the QA40x hardware. To switch to a continuous output, stop the measurement and press the IDLE button (the 'i' key on your keyboard also toggles IDLE tone generation). This will generate the tone you specified in the GEN1 settings continuously, which can be measured by your DVM.
 
-Using your DVM, measure the AC level at the 1 kHz and 60 Hz. Both should read very close to 1.00Vrms volts. The aim here is to understand how your DVM responds at 1 kHz versus 60 Hz. 
+Using your DVM, measure the AC level at the 1 kHz and 60 Hz. Both should read very close to 1.000Vrms volts (ideally +/- 0.002V). The aim here is to understand how your DVM responds at 1 kHz versus 60 Hz. 
 
 ### Step 3: Verify all QA40x output with DVM
-With the QA40x generating a continuous tone of either 1 kHz or 60 Hz, verify all the QA40x outputs (L+ and L-, and R+ and R-) are the same level, and very close to 1.00Vrms.
+With the QA40x generating a continuous tone of either 1 kHz or 60 Hz, verify all the QA40x outputs (L+ and L-, and R+ and R-) are the same level, and very close to 1.00Vrms (+/- 0.002V)
 
 ### Step 4: Verify Relay gain Ranges
 With the output levels confirmed as correct, we can move to verifying the input and output ranges on the QA40x. To do this, we'll perform a sweep. Connect the QA40x into single-ended loopback as shown above, do a File-New, increase the FFT size to 32K, and then from the Automated Tests menu, select the AMP Gain and Distortion versus Amplitude test. The setup will appear as shown:
