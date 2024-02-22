@@ -128,6 +128,7 @@ Where the comment /*USERCODE*/ is located is where the code you write will be su
 When you load the ```*.CS``` file, the contents of that file are merged into the ```UserWindowRuntimeEnvironment``` class, and then the class is compiled. And if successfully compiled, an instance is created, and that instance is used for the custom window processing. The process of compiling is fast, at about 100 mS. And once compiled an executed for the first time, the function runs as fast as the native methods for other window processing. In all, it's a very flexible mechanism. 
 
 ## Security Considerations
+You might notice the ```UserWindowRuntimeEnvironment``` provides Sine, Cosine and PI functions. This might seem odd if you are used to C#. However, the reason for this is because we don't want to run just any code from inside the class fragment we are loading. The QA40x application will not allow you to import ``System``` or ```Microsoft``` namespaces (and a few others), which means the User Window code isn't able to perform networking, thread operation, file operations, etc. It's not bulletproof, however. This means you should exercise caution when it comes to running a User Window someone might have given you. Open the ```*.cs``` file in a text editor. If it's using functions you aren't familiar with, don't run it. 
 
 
  
