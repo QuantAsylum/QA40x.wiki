@@ -7,6 +7,7 @@
 * [DAC Output Diagram](https://github.com/QuantAsylum/QA402/wiki/DAC-Output-Block-Diagram)
 * [Front Panel Expansion Connector](https://github.com/QuantAsylum/QA402/wiki/Front-Panel-Expansion-Connector)
 * [QA40x API](https://github.com/QuantAsylum/QA402/wiki/QA40x-API)
+* [User Windows](https://github.com/QuantAsylum/QA40x/wiki/User-Windows)
 * Advanced Measurements
   * [Triggered Sweeps](https://github.com/QuantAsylum/QA402/wiki/Triggered-Sweeps)
   * [Frequency Response with Right Channel as Reference](https://github.com/QuantAsylum/QA402/wiki/Frequency-Response-with-Right-Channel-as-Reference)
