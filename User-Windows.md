@@ -6,7 +6,7 @@ The QA40x software supports user-defined windows, allowing you to create arbitra
 
 ![image](https://github.com/QuantAsylum/QA40x/assets/27789827/cb45d3b1-4c65-4a99-b423-866a0ba6ce9a)
 
-The article explains that a Hamming Window can be had by setting the a-naught term to 0.54. 
+The article explains that a Hamming Window can be had by setting the $a_0$ term to 0.54. 
 
 ### Realizing this function in code
 Beginning with release 1.196, you have the ability to write your own windowing function. This is accomplished by creating a text file with the extension ```*.cs``` and providing three functions (or methods) inside that file. In the ```MyDocs\QuantAsylum\QA40x\UserWindows``` directory you'll find a file called ```Hamming.cs``` which implements the Hamming function shown above. The contents of that file are shown below:
@@ -61,7 +61,7 @@ public double[] ApplyWindowToTimeSeries(double[] timeSeries)
 }
 ```
 
-In the source, we've defined a variable name ```omega``` that captures the ```2*PI/N`` inside the ```Cos()``` term, where N is the length of the time series. Then we iterate over the time series, using the equation from Wiki with a-naught set to 0.54.
+In the source, we've defined a variable name ```omega``` that captures the ```2*PI/N``` inside the ```Cos()``` term, where N is the length of the time series. Then we iterate over the time series, using the equation from Wiki with $a_0$ set to 0.54.
 
 In the QA40x application, we can load this windowing function by right-clicking on the USER Window button. 
 
@@ -79,11 +79,6 @@ If there is an error in compilation, you'll see the first error message displaye
 The QA40x application is written in C#, and the C# runtime has the ability to compile C# code. Inside the QA40x application is a class that is specified as follows:
 
 ```
-
-//
-// NOTE! This class isn't compiled at design. It's stored as a text file in resources, and user code is merged
-// in at run time AND THEN the file is compiled
-//
 
 namespace QA40x.UserWindow
 {
@@ -112,7 +107,7 @@ namespace QA40x.UserWindow
 }
 ```
 
-Where the comment /*USERCODE*/ is located is where the code you write will be substituted. The class has ```IUserWindow``` as a base interface class. Being an interface, this means you are required to implement three functions. The ```IUserWindow``` is shown below:
+Where the comment /*USERCODE*/ is located is where the code you write will be substituted. The class has ```IUserWindow``` as its base interface class. Being an interface, this means you are required to implement the three specified functions. The ```IUserWindow``` is shown below:
 
 ```
  public interface IUserWindow
@@ -129,6 +124,64 @@ When you load the ```*.CS``` file, the contents of that file are merged into the
 
 ## Security Considerations
 You might notice the ```UserWindowRuntimeEnvironment``` provides Sine, Cosine and PI functions. This might seem odd if you are used to C#. However, the reason for this is because we don't want to run just any code from inside the class fragment we are loading. The QA40x application will not allow you to import ``System``` or ```Microsoft``` namespaces (and a few others), which means the User Window code isn't able to perform networking, thread operation, file operations, etc. It's not bulletproof, however. This means you should exercise caution when it comes to running a User Window someone might have given you. Open the ```*.cs``` file in a text editor. If it's using functions you aren't familiar with, don't run it. 
+
+## Determining Amplitude and Energy Corrections
+
+As discussed previously, windowing functions require corrections to subsequent calculations on the waveform because the windowing functions modify the waveform to reduce spectral leakage. Go back to the ```hamming.cs``` code and change the two functions related to these corrections as follows:
+
+```
+public double GetAmplitudeCorrection()
+{
+	//return 1.850;
+        return 1.0;
+}
+
+public double GetEnergyCorrection()
+{
+	//return 0.857;
+        return 1.0;
+}
+```
+
+In the code above, we've reverted to the factor ```1.0``` which won't give us any correction. We can now re-load the window using a sine in loopback set to 0 dBV. Make sure that your are using the "Round to eliminate leakage" option in the generator settings. This is because we want the generated sine to be in the middle of an FFT bin.
+
+The screen shot is as follows. Note that the RMS Volts and PkVrms readings are wrong when the USER (Hamming) window is being used. If we switch to other windows, such as FlatTop and Hann, the values are correct. Our task here is to determine the corrections required. 
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/616656f7-fd9c-4d4e-a451-e4c68399cb5f)
+
+From the plot above, we can see the measured peak is reported at 540.1 mVrms. The inverse of this is 1.85. So, restore that value in the ```GetAmplitudeCorrection()``` function:
+
+```
+public double GetAmplitudeCorrection()
+{
+	return 1.850;
+	//return 1.0;
+}
+```
+
+Reload the Window, and note how the Peak Vrms is now correct, and the displayed peak is also correct. But the RMS (energy) reading is not. It's at 1.166V, but it should be 1.000. This suggests a correction of $1/1.166$, or 0.857. 
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/61e9491d-918d-4bed-8851-130af11fed11)
+
+Restoring that value into the code yields the following.
+
+```
+public double GetEnergyCorrection()
+{
+	return 0.857;
+	//return 1.0;
+}
+```
+And a reload of the window with both corrections updated yields the following:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/938291e4-890b-487c-9b0a-d9a21aa55181)
+
+
+
+
+
+
+
 
 
  
