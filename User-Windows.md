@@ -42,5 +42,97 @@ These are both required because we are "shaping" the acquired waveform using the
 
 Below, we'll discuss how to empirically determine these correction factors for any window you might encounter.
 
+Let's re-visit the wiki-provided representation of a Hamming window, and compare that to the source code that implements the Hamming window.
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/cb45d3b1-4c65-4a99-b423-866a0ba6ce9a)
+
+```
+public double[] ApplyWindowToTimeSeries(double[] timeSeries)
+{
+	double[] r = new double[timeSeries.Length];
+	
+	double omega = 2.0 * PI / (timeSeries.Length);
+	for (int i = 0; i < timeSeries.Length; i++)
+	{
+		r[i] = (0.54 - (1 - 0.54) * Cos(omega * i)) * timeSeries[i];
+	}
+	
+	return r;
+}
+```
+
+In the source, we've defined a variable name ```omega``` that captures the ```2*PI/N`` inside the ```Cos()``` term, where N is the length of the time series. Then we iterate over the time series, using the equation from Wiki with a-naught set to 0.54.
+
+In the QA40x application, we can load this windowing function by right-clicking on the USER Window button. 
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/a64aa139-006c-475e-93ab-55f25c1a600f)
+
+This will open a dialog that allows us to selection a ```*.cs``` file. If the file is loaded and compiled successfully, we'll see the following:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/3d815afd-6348-4fc9-a71e-b49f869108a0)
+
+If there is an error in compilation, you'll see the first error message displayed in the dialog. For example, let's delete the semicolon after the ```return r``` statement in the ```ApplyWindowToTimeSeries()``` function. Note that we now have an error from the compiler indicating an semicolon was expected:
+
+![image](https://github.com/QuantAsylum/QA40x/assets/27789827/e7ef10ba-06a5-4d56-8cd0-ee281c1205fd)
+
+### Under the Hood
+The QA40x application is written in C#, and the C# runtime has the ability to compile C# code. Inside the QA40x application is a class that is specified as follows:
+
+```
+
+//
+// NOTE! This class isn't compiled at design. It's stored as a text file in resources, and user code is merged
+// in at run time AND THEN the file is compiled
+//
+
+namespace QA40x.UserWindow
+{
+    public class UserWindowRuntimeEnvironment : IUserWindow
+    {
+        double PI
+        {
+            get
+            {
+                return System.Math.PI;
+            }
+        }
+
+        double Sin(double x)
+        {
+            return System.Math.Sin(x);
+        }
+
+        double Cos(double x)
+        {
+            return System.Math.Cos(x);
+        }
+
+        /*USERCODE*/
+    }
+}
+```
+
+Where the comment /*USERCODE*/ is located is where the code you write will be substituted. The class has ```IUserWindow``` as a base interface class. Being an interface, this means you are required to implement three functions. The ```IUserWindow``` is shown below:
+
+```
+ public interface IUserWindow
+    {
+        double GetAmplitudeCorrection();
+
+        double GetEnergyCorrection();
+
+        double[] ApplyWindowToTimeSeries(double[] timeSeries);
+    }
+```
+
+When you load the ```*.CS``` file, the contents of that file are merged into the ```UserWindowRuntimeEnvironment``` class, and then the class is compiled. And if successfully compiled, an instance is created, and that instance is used for the custom window processing. The process of compiling is fast, at about 100 mS. And once compiled an executed for the first time, the function runs as fast as the native methods for other window processing. In all, it's a very flexible mechanism. 
+
+## Security Considerations
+
+
+ 
+
+
+
 
 
