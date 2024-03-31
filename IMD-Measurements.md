@@ -36,7 +36,7 @@ And you specify an order of 3, then that means you see the amplitudes of the fol
 1*F1 - 2*F2
 ```
 
-Now, in practice, as you move to higher orders, the amplitudes of the various products will often be down in the noise and specifying a higher-order IMD measurement will degrade your measurement and make it seem worse than it is. You need to consider the setting carefully.  
+Now, in practice, as you move to higher orders, the amplitudes of the various products will often be down in the noise and specifying a higher-order IMD measurement will degrade your measurement and make it seem worse than it is. You need to consider the setting carefully. 
 
 ### Running a SMPTE Test
 When the SMTPE test is run, you'll see a main display similar to the following. Note that we see a 60 Hz tone, and a 7 kHz tone that 12 dB below the level of the 60 Hz tone. This 4:1 ratio is fixed and prescribed by the specification. 
@@ -63,6 +63,9 @@ Order: 5  Freqs: 6760, 6820, 6880, 6940, 7060, 7120, 7180, 7240
 Order: 6  Freqs: 6700, 6760, 6820, 6880, 6940, 7060, 7120, 7180, 7240, 7300
 ```
 
+**NOTE!** Beginning with software release 1.198, the way the spurious frequencies are summed has changed to align with the various standards. Previously, the symmetric high/low components were treated separately and all were RMS summed. But beginning with release 1.198, the symmetric pairs are linearly summed, and the resulting pair combinations are RMS summed. So, let's say you had a 7 kHz tone at -32 dBV, and a symmetric tone pair at 6940 and 7060 Hz at -60 dBV. And another symmetric set of tones at 6880 and 7120 Hz at -60 dBV. The first pair of tones at -60 dBV would sum to -54 dBV, and the second pair of tones at -60 dBV would sum to -54 dBV also. The RMS sum of the two -54 dB linear sums would be -50.97 dBV. And the IMD would be -32 - -50.97 = -18.97 dBV.
+
+This means measurements made on SW 1.198 or later will be 3 dB or so more pessimistic than earlier versions of software.
 
 ### Running an ITU-R Test
 The ITU test uses a 19 kHz and 20 kHz tones set at equal levels. If you specify a 0 dBV output level, then each tone will be set to -3 dBV, which will give an RMS value of 0 dBV. Specifying an IMD order of five will result in the following frequencies being used for the RMS level calculation: 1000, 2000, 17000, 18000. Specifying an IMD order of 2 will result in just 1000 Hz being used. And an order of 3 will result in 1000, 2000 and 18000 being used. For the ITU-R test, the products are limited to those between 0 and 19 kHz (not inclusive).
