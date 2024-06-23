@@ -56,13 +56,13 @@ With the cabling sorted out, let's move on to your first connections.
 # Connecting the QA40x
 After you have installed the QA40x software (latest release is [here](https://github.com/QuantAsylum/QA402/releases/)), you can plug in the QA402 or QA403 hardware to your USB connection. The QA40x is a driverless install--Windows won't need to install a driver to "talk" to the hardware.  
 
-After connecting the QA40x, you'll want to check out the application to ensure it connected. This will be shown on the lower left side of the application. 
+After connecting the QA40x, you'll want to check out the application to ensure it connected. This will be shown on the lower left side of the application. Note that in the documents below, you might see mentions of a button, along with a small graphic. For example, if you see <kbd>Idle</kbd>, this indicates the button in the application that is labeled "Idle". In the screen shot below, the <kbd>Idle</kbd> button is in the "Run/Stop Front Panel" control group:
 
 ![image](https://user-images.githubusercontent.com/27789827/157277118-b6f71649-60cb-4847-91b8-f530e500d985.png)
 
 Before we get into making measurements, let's look the 4 regions of the application shown via callouts in the picture above. 
 
-Region 1 is the left side of the application. This is the control area. You can scroll the control area (if needed) my moving your mouse into the control area, clicking to give the control focus, and then using your mouse wheel to scroll up or down. If you are using a laptop with a trackpad, then a two-finger drag will usually emulate the mouse wheel. 
+Region 1 is the left side of the application. This is the control area. You can scroll the control area (if needed) my moving your mouse into the control area, clicking to give the control focus, and then using your mouse wheel to scroll up or down. If you are using a laptop with a trackpad, then a two-finger drag will usually emulate the mouse wheel. In release 1.202 and later, you can also use a finger to drag the control panel on a touch screen. This is accomplished by placing your finger in an area with buttons, and sliding up or down.
 
 Region 2 is the measurement area. You can bring up a dialog to pick which measurements you want by clicking in this area. You can also close measurements by clicking the 'X' on each tile, and you can re-order the measurements by clicking your mouse in the "triple stack" next to the 'X' and dragging. 
 
@@ -81,11 +81,11 @@ With the hardware configured, click in the control area on the left side of the 
 
 ![image](https://user-images.githubusercontent.com/27789827/157277898-7d904232-fb3a-4bd4-a1be-98e8bbf658c0.png)
 
-In the Run/Stop section, you have the option to select a sample rate and "RUN" to begin an acquisition. The Idle button determines the behavior of the analyzer when it's NOT acquiring data. If the Idle button is off, the the analyzer will be "silent" when not acquiring. That is, nothing will come out of the outputs. If the Idle button is on, then the analyzer will emit a tone at the Gen1 settings (level and frequency) IF Gen1 is enabled. 
+In the Run/Stop section, you have the option to select a sample rate and <kbd>RUN</kbd> to begin an acquisition. The <kbd>Idle</kbd> button determines the behavior of the analyzer when it's NOT acquiring data. If the <kbd>Idle</kbd> button is off, the the analyzer will be "silent" when not acquiring. That is, nothing will come out of the outputs. If the <kbd>Idle</kbd> button is on, then the analyzer will emit a tone at the Gen1 settings (level and frequency) IF Gen1 is enabled. 
 
-The I2S button controls whether or not the front-panel Expansion Connector is generating a tone as specified by Gen1. Currently, the front-panel I2S feature is under development. 
+The <kbd>I2S</kbd> button controls whether or not the front-panel Expansion Connector is generating a tone as specified by Gen1. Currently, the front-panel I2S feature is under development. 
 
-To get to a known starting point, select the File->New Settings menu option. Then, press the "RUN" button (item 1 in the screen below) and verify the Gen1 button (item 2) is enabled. You should see a yellow trace updating in the graph region (item 3).
+To get to a known starting point, select the File->New Settings menu option. Then, press the <kbd>RUN</kbd> button--aka the Run/Stop button--(item 1 in the screen below) and verify the <kbd>Gen1</kbd> button (item 2) is enabled. You should see a yellow trace updating in the graph region (item 3).
 
 ![image](https://user-images.githubusercontent.com/27789827/157279077-f3a1423e-b84a-4f93-8165-f602f7831a92.png)
 
@@ -97,11 +97,11 @@ The application screen should now appears as follows:
 
 ![image](https://user-images.githubusercontent.com/27789827/157280139-a8a26bad-df22-48a7-917b-7b590be03a4c.png)
 
-Now, notice our full scale input level is +42 dBV. Generally, we want to be about 5 to 20 dB below our full scale input for best performance. Since we're at -10 dB, +20 dB that would be +10 dBV. Let's pick +12 as that is closest. Click that button should result in an audible relay click and an improvement to the measurement noise floor. Also, turn off the right channel (if showing) by clicking the "RIGHT" button in the DISPLAY control group:
+Now, notice our full scale input level is +42 dBV. Generally, we want to be about 5 to 20 dB below our full scale input for best performance. Since we're at -10 dB, +20 dB that would be +10 dBV. Let's pick +12 dBV as that is closest. Click the <kbd>12</kdb> button, and that should result in an audible relay click (due to the attenuator relay changing state) and an improvement to the measurement noise floor. Also, turn off the right channel (if showing) by clicking the <kbd>RIGHT</kbd> button in the "DISPLAY" control group:
 
 ![image](https://user-images.githubusercontent.com/27789827/157280390-2e3d4069-548b-49f7-b6ad-a38ce172999b.png)
 
-Next, let's increase the size of the FFT. When we change the FFT size, note the FFT measurement tile is automatically added to the display. You can also click on peaks and add markers. Larger FFTs give you a more detailed measurement, but they take longer to complete. Generally, when you are rapidly adjusting settings, you want to be on a smaller FFT (32K), and then once you have the settings you like, increase the FFT to 64K or 128K. For some measurements (THD), this might improve the measurement. For others (THD+N) it generally won't. You can experiment to understand the tradeoffs. 
+Next, let's increase the size of the FFT. When we change the FFT size, note the FFT measurement tile is automatically added to the display. You can also click on peaks and add markers. Larger FFTs give you a more detailed measurement, but they take longer to complete. Generally, when you are rapidly adjusting settings, you want to be on a smaller FFT (32K), and then once you have the settings you like, increase the FFT to 64K or 128K. For some measurements (such as THD), this might improve the measurement. For others (THD+N) it generally won't. You can experiment to understand the tradeoffs. 
 
 ![image](https://user-images.githubusercontent.com/27789827/157280832-8c30f7e8-554e-43bf-8b53-342d0b228dcf.png)
 
@@ -110,17 +110,17 @@ Frequency Response is a common measurement to make with an audio analyzer. A use
 
 ![image](https://user-images.githubusercontent.com/27789827/118572072-6a07a380-b734-11eb-97ab-c3baec4d4a1b.png)
 
-Once you have reverted to known settings, click on the Expo Chirp button and press the space bar. The Expo Chirp button will enable the frequency response mode of operation, and the space bar will begin acquisitions. If you can't see the Expo Chirp button, then either enlarge the window so you can, use the mouse scroll wheel to scroll in the control area to expose it, use the page up/down buttons or, if in a laptop, drag the trackpad with two fingers.
+Once you have reverted to known settings, click on the <kbd>Freq Response</kbd> button and press the space bar. The <kbd>Freq Response</kbd> button will enable the frequency response mode of operation, and the space bar will begin acquisitions. If you can't see the <kbd>Freq Response</kbd> button, then either enlarge the window so you can, use the mouse scroll wheel to scroll in the control area to expose it, use the page up/down buttons or, if in a laptop, drag the trackpad with two fingers.
 
 ![image](https://user-images.githubusercontent.com/27789827/157284435-9ce5e481-b7ae-414d-830d-3eab4cf56e34.png)
 
-The device-under-test will be connected between the QA402 output and QA402 input. For the example below, a simple single-pole low-pass-filter was connected. Note that when the Expo Chirp button was pressed, we saw a measurement tile pop-up showing that we were using an expo chirp and it was at -12 dBV. Open the Expo Chirp context menu (right click on the Expo Chirp button, or control+click or click + hold) and adjust the amplitude to 0 dBV:
+The device-under-test will be connected between the QA402 output and QA402 input. For the example below, a simple single-pole low-pass-filter was connected. Note that when the <kbd>Freq Response</kbd> button was pressed, we saw a measurement tile pop-up showing that we were using an expo chirp and it was at -12 dBV. Open the Expo Chirp context menu (right click on the <kbd>Freq Response</kbd> button, or control+click or click + hold) and adjust the amplitude to 0 dBV:
 
 ![image](https://user-images.githubusercontent.com/27789827/157284616-20af92f4-eaf9-4a2b-b9eb-fd0ac0e2e26e.png)
 
-Finally, use the Y MIN and YMAX buttons to adjust the Y axis scale. You can also right click on the X LOG button in the Axis Settings control group to adjust the X axis from 100 to 10 kHz. Alternately, you can press the "+1 to -1" button in the Axis Settings control group to quick change the Y Axis, followed by some adjustments using the Y MIN and Y MAX controls.
+Finally, use the <kbd>Y MIN</kbd> and <kbd>YMAX</kbd> buttons to adjust the Y axis scale. You can also right click on the <kbd>X LOG</kbd> button in the Axis Settings control group to adjust the X axis from 100 to 10 kHz. Alternately, you can press the <kbd>1 to -1</kbd> button in the Axis Settings control group to quick change the Y Axis, followed by some adjustments using the Y MIN and Y MAX controls.
 
-We can then click on the C1 and C2 buttons to enable the cursors. Drag C1 well into the the passband and move C2 until the DY is shown to be -3 dB. This is the 3 dB point of the low-pass filter, and we can see that it is 1458 Hz. 
+We can then click on the <kbd>C1</kbd> and <kbd>C2</kbd> buttons to enable the cursors. Drag <kbd>C1</kbd> well into the the passband and move <kbd>C2</kbd> until the DY is shown to be -3 dB. This is the 3 dB point of the low-pass filter, and we can see that it is 1458 Hz. 
 
 ![image](https://user-images.githubusercontent.com/27789827/157284942-941e820a-e5f6-4f7d-98c1-54e10f81acbd.png)
 
@@ -140,7 +140,7 @@ The display should appear as follows:
 
 The self-noise of the QA402 would be reported as "-114.56 dBV (no weighting)."
 
-If we wanted to make an A-weighted noise measurement, we'd press the A-Weighting button:
+If we wanted to make an A-weighted noise measurement, we'd press the <kbd>A-Weighting</kbd> button:
 
 ![image](https://user-images.githubusercontent.com/27789827/129062597-35eec781-5305-4945-8e8d-10a1c00b402b.png)
 
@@ -161,7 +161,7 @@ To measure the THD or THD+N of the QA402 in loopback, do the following:
 5. Enable Gen1 (the default amplitude is -10 dBV)
 6. Select +18 dBV full scale input
 
-Begin running (press the run/stop button), and then press the THD measurement button (or, add the THD measurement by clicking at the top of the graph). You should see a display similar to what is shown below: 
+Begin running (press the run/stop button), and then press the <kbd>THD</kbd> measurement button (or, add the THD measurement by clicking at the top of the graph). You should see a display similar to what is shown below: 
 
 ![image](https://user-images.githubusercontent.com/27789827/129064456-12c8750e-0b14-4dce-bdff-81bd571602c9.png)
 
