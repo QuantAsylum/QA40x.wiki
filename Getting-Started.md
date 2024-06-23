@@ -75,7 +75,7 @@ For a first measurement, using a BNC cable and a shorting block, configure your 
 
 ![image](https://user-images.githubusercontent.com/27789827/116828229-3af90b80-ab52-11eb-9367-991085ec5d10.png)
 
-The configuration shown above is known as a single-ended loopback. And because we aren't using the L- input, it must be shorted to ensure it doesn't pick up extraneous noise.
+The configuration shown above is known as a single-ended loopback. And because we aren't using the L- input, it must be shorted to ensure it doesn't pick up extraneous noise. Shorting can be with a 0, 50 or 75Ω shorting block.
 
 With the hardware configured, click in the control area on the left side of the application, and use the mouse wheel (or two finger drag on the trackpad) and reveal lower portion of the control panel. Specifically, we want to see the "Generators", "Full Scale Inputs" and "Run/Stop" portions of the panel as highlighted below:
 
@@ -97,7 +97,7 @@ The application screen should now appears as follows:
 
 ![image](https://user-images.githubusercontent.com/27789827/157280139-a8a26bad-df22-48a7-917b-7b590be03a4c.png)
 
-Now, notice our full scale input level is +42 dBV. Generally, we want to be about 5 to 20 dB below our full scale input for best performance. Since we're at -10 dB, +20 dB that would be +10 dBV. Let's pick +12 dBV as that is closest. Click the <kbd>12</kdb> button, and that should result in an audible relay click (due to the attenuator relay changing state) and an improvement to the measurement noise floor. Also, turn off the right channel (if showing) by clicking the <kbd>RIGHT</kbd> button in the "DISPLAY" control group:
+Now, notice our full scale input level is +42 dBV. Generally, we want to be about 5 to 20 dB below our full scale input for best performance. Since we're at -10 dB, +20 dB that would be +10 dBV. Let's pick +12 dBV as that is closest. Click the <kbd>12</kbd> button, and that should result in an audible relay click (due to the attenuator relay changing state) and an improvement to the measurement noise floor. Also, turn off the right channel (if showing) by clicking the <kbd>RIGHT</kbd> button in the "DISPLAY" control group:
 
 ![image](https://user-images.githubusercontent.com/27789827/157280390-2e3d4069-548b-49f7-b6ad-a38ce172999b.png)
 
