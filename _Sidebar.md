@@ -9,6 +9,7 @@
 * [QA40x API](https://github.com/QuantAsylum/QA402/wiki/QA40x-API)
 * [User Windows](https://github.com/QuantAsylum/QA40x/wiki/User-Windows)
 * Advanced Measurements
+  * [Measuring Power Amp](https://github.com/QuantAsylum/QA40x/wiki/Measuring-Power-Amps)
   * [Triggered Sweeps](https://github.com/QuantAsylum/QA402/wiki/Triggered-Sweeps)
   * [Frequency Response with Right Channel as Reference](https://github.com/QuantAsylum/QA402/wiki/Frequency-Response-with-Right-Channel-as-Reference)
   * [Measuring Frequency Response of a PC ADC](https://github.com/QuantAsylum/QA40x/wiki/Measuring-Frequency-Response-of-a-PC-ADC)
