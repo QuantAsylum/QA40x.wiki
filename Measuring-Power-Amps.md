@@ -1,3 +1,4 @@
+## Introduction
 Power amps can pose a challenge, because their signals levels can readily exceed the max input of the analyzer. The QA403 and QA402 both allow up to 32 dBV = 40Vrms. And into 8 ohms, this would be 200W, and into 4 ohms this would be 400W. A few years ago, these would have been enormous amps. But with class D and the associated high efficiencies and advanced signal processing, it's not uncommon to find "prosumer" equipment advertising 1000W. 
 
 ## Amp Topologies
@@ -34,4 +35,15 @@ Item 1) is very common for solid state amps. Item 3 could be realized with an ou
 4. If DC on both terminals is zero, apply a test tone and measure the level from the positive to the negative terminal. Next, measure the positive output relative to ground. If it's equal in magnitude to the positive to negative terminal measurement, then the output is single ended. The negative terminal should then measure zero relative to ground. 
 5. If both positive and negative measurements relative to ground are near zero, then the output is probably a push-pull coupled through a transformer that is providing galvanic isolation.
 
-# 
+# Building a Load
+Most measurements will be made into a resistive load. You can measure into a speaker if you like, but most prefer measuring into a fixed resistive load. A good candidate for loads are planer resistors such as [these](https://www.mouser.com/ProductDetail/Ohmite/LPR100-8R-J). You can parallel and series in just about any combination to get the power handling and impedance you need. 
+
+# Building an attenuator
+While the QA403 and QA402 inputs can handle up to 40Vrms, it's generally a good idea to give yourself some headroom: 6-12 dB will ensure the THD of the analyzer isn't degraded by excessive inputs. 
+
+If, for example, you wanted to measure a 1000 watt amp into 2 ohms, we know 
+
+$$ P = V^2/R$$
+
+
+
