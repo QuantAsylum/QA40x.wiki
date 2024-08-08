@@ -1,3 +1,5 @@
+EDITS IS PROGRESS--NOT COMPLETE
+
 ## Introduction
 Power amps can pose a challenge, because their signals levels can readily exceed the max input of the analyzer. The QA403 and QA402 both allow up to 32 dBV = 40Vrms. And into 8 ohms, this would be 200W, and into 4 ohms this would be 400W. A few years ago, these would have been enormous amps. But with class D and the associated high efficiencies and advanced signal processing, it's not uncommon to find "prosumer" equipment advertising 1000W. 
 
@@ -45,5 +47,6 @@ If, for example, you wanted to measure a 1000 watt amp into 2 ohms, we know
 
 $$ P = V^2/R$$
 
+And so this suggests 45Vrms = 33 dBV. And if we wanted 12 dB of headroom from the max 32 dBV, that suggests a 20 dBV input target
 
 
