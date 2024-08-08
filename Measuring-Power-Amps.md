@@ -1,6 +1,37 @@
 Power amps can pose a challenge, because their signals levels can readily exceed the max input of the analyzer. The QA403 and QA402 both allow up to 32 dBV = 40Vrms. And into 8 ohms, this would be 200W, and into 4 ohms this would be 400W. A few years ago, these would have been enormous amps. But with class D and the associated high efficiencies and advanced signal processing, it's not uncommon to find "prosumer" equipment advertising 1000W. 
 
 ## Amp Topologies
-There are several types of amps topologies to be aware of. 
+There are several types of amps topologies to be aware of. Many of these topologies can be tracked to a period in time when a certain technology dominated. 
 
 ### Single Ended
+A single ended amp ties the negative output to chassis ground. The positive output will be driven. With your DVM, you can play a tone from the amp and measure the positive output relative to chassis ground. And then, check the negative output. If you the negative output is zero and much lower than the positive output, then you are dealing with a single-ended amp. This is typical for solid state amps from the 70's and later. 
+
+### Balanced/Push-Pull
+A balanced amp, also known as push-pull, will have the positive and negative terminals driving in equal but opposite directions. The may or may not be galvanically isolated from the input if an output transformer is used. An output transformer was in common through the 70's, and the amp will be heavy. 
+
+Push-pull amps can also exist without a transformer. In this case, complementary output stages will drive in equal but opposite directions. 
+
+### Balanced/Push-Pull with DC Offset
+This is a common approach for chipset-based class D amps running from a single supply voltage. In this case, the designer might provide a 50V DC supply rail, and the chipset will establish a pseudo-ground at half the supply rail. When the positive terminal is driven +5V to 30V, then negative terminal will be driven -5V to 20V. Generally, 60V is where the safety regulators start getting interested in safety, and so, these can readily be powered from 48V supplies safely. 
+
+So, we have the following topologies to consider (unlikely candidates are shown in strikethrough)
+
+1) Single-ended output, not isolated
+2) ~~Single-ended output, isolated~~
+3) Balanced output about zero, not isolated
+4) Balanced output about zero, isolated
+5) Balanced output at DC, not isolated
+6) ~~Balanced output at DC, isolated~~
+
+Item 1) is very common for solid state amps. Item 3 could be realized with an output transformer, where one side is tied to ground, or the transformer output is center-tapped and tied to ground. Item 4 could be realized with an output transformer where both legs float. Item 5 could be realized with a modern class D chipset with a single supply rail, such as TPA3255.
+
+
+## How to Check your Amp
+
+1. Determine a ground reference on the amp. Usually, this can be the RCA outer ring that is used for the signal input. 
+2. With the amp off, check for continuity between the ground and the positive and negative output terminals. If you see a dead short on the negative output, you probably are looking at a single-ended output.
+3. With the amp on and speakers connected, measure the DC (relative to ground) at the positive and negative outputs. If the DC is non-zero and equal in magnitude on both terminals, then it's probably a class D with DC Offset. 
+4. If DC on both terminals is zero, apply a test tone and measure the level from the positive to the negative terminal. Next, measure the positive output relative to ground. If it's equal in magnitude to the positive to negative terminal measurement, then the output is single ended. The negative terminal should then measure zero relative to ground. 
+5. If both positive and negative measurements relative to ground are near zero, then the output is probably a push-pull coupled through a transformer that is providing galvanic isolation.
+
+# 
