@@ -10,7 +10,7 @@ Connect the QA40x into single-ended loopback as shown:
 
 ![image](https://user-images.githubusercontent.com/27789827/153463930-286027c0-59ee-47db-a08a-7a9efb00d45f.png)
 
-In the QA40x application, do a File->New to set the analyzer to a known state. Press the Frequency Response button and RUN. You should see a frequency response trace. With some tweaking of the settings (set to 0 dBV max input, zoom settings, bump FFT to 32K, adding cursors) we can get a plot as follows. In this plot, notice the amplitude difference between 1 kHz and 60 Hz is 0.00 dB:
+In the QA40x application, do a File->New to set the analyzer to a known state. Press the Frequency Response button, adjust the FFT size to 32K, and then press RUN. You should see a frequency response trace. With some tweaking of the settings (set to 0 dBV max input, zoom settings, adding cursors) we can get a plot as follows. In this plot, notice the amplitude difference between 1 kHz and 60 Hz is 0.00 dB:
 
 ![image](https://user-images.githubusercontent.com/27789827/153464528-834b3a75-4a49-4e23-8824-8b94731e6111.png)
 
