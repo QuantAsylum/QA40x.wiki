@@ -77,8 +77,11 @@ Fortunately, we can tweak the circuit by shorting out the lower 5.11K resistor. 
 
 And with that change, we get the following. Notice now that VM3 is 5.85Vrms. That is, our 50Vrms signal has been knocked down to 5.85, giving us ```20*Log10(5.85/50) = 18.6 dB``` of attenuation. Of course, we can calculate that from the resistors directly: ```20*Log10(680/(680+5.11k))=18.60```.
 
+![image](https://github.com/user-attachments/assets/904fa656-cd4c-49c3-b583-2c4bd6c06d1a)
+
+
 # Summary
-It's important to understand the topology you are dealing with, as that has an impact on the attenuator you design.
+It's important to understand the topology you are dealing with, as that has an impact on the attenuator you design. For balanced amps, you will need a balanced attenuator. And for single-ended amps, you will want a single-ended attenuator. Of course, in a perfect world there is no difference. But mis-matching attenuator types can put a heavy burden on the analyzer and limit in your input options. 
 
 
 
