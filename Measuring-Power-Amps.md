@@ -65,9 +65,21 @@ Now let's add a ground to the lower leg to simulate a single-ended (unbalanced) 
 
 ![image](https://github.com/user-attachments/assets/102f1b46-bb20-48af-a29b-876cb17c76cd)
 
-And when we run the transient we get:
+And when we run the transient we get the following. Note that VM4 is now 50Vrms (because we grounded one leg). And we can see VM1 is 3.11Vrms. Half of what we saw in the circuit above. So, it appears this is working as expected. 
 
 ![image](https://github.com/user-attachments/assets/6a4d6104-6f4f-43b0-b0eb-03df15d62972)
+
+But wait! Note that VM2 and VM3 are huge AND also in-phase. VM2 is 23.4Vrms and VM3 is 26.48Vrms. In the balanced example above each leg was 3.11V and out of phase with each other. Here they are around 25Vrms and in phase with each other. While the result is correct, the "heavy lifting" of subtracting the sources now fall onto the audio analyzer and that requires large input range to cope.
+
+Fortunately, we can tweak the circuit by shorting out the lower 5.11K resistor. This convert the divider from a balanced divider into a single-ended ended divider:
+
+![image](https://github.com/user-attachments/assets/7288f43f-2da4-44f3-98bf-38f5c1e43444)
+
+And with that change, we get the following. Notice now that VM3 is 5.85Vrms. That is, our 50Vrms signal has been knocked down to 5.85, giving us 20*Log10(5.85/50) = 18.6 dB of attenuation. Of course, we can calculate that from the resistors directly: 20*Log10(680/(680+5.11k))=18.60.
+
+# Summary
+It's important to understand the topology you are dealing with, as that has an impact on the attenuator you design.
+
 
 
 
