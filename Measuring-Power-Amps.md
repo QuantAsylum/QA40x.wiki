@@ -55,7 +55,7 @@ Above we looked at different amp topologies. How we build the attenuator matters
 
 ![image](https://github.com/user-attachments/assets/5488e3b1-5451-4b70-8746-2139211c525f)
 
-If we run the transient analysis, we get the following. We can see that the balanced source (VM4) is 100Vrms. VM1 is 6.22V, and VM2 and VM3 are 3.11V. And this should make sense: We have used a balanced attenuator on a balanced sourced, and that gives us both legs being equal and opposite. And the sum of those 3.11Vrms sines are a 6.22V. And 20*Log10(6.22/100) = 24.1 dBV attenuation.
+If we run the transient analysis, we get the following. We can see that the balanced source (VM4) is 100Vrms. VM1 is 6.22V, and VM2 and VM3 are 3.11V. And this should make sense: We have used a balanced attenuator on a balanced sourced, and that gives us both legs being equal and opposite. And the sum of those 3.11Vrms sines are a 6.22V. And ```20*Log10(6.22/100) = 24.1 dB``` attenuation.
 
 ![image](https://github.com/user-attachments/assets/0ba2cb38-cd2d-40ad-9732-f652a226ddf2)
 
@@ -75,7 +75,7 @@ Fortunately, we can tweak the circuit by shorting out the lower 5.11K resistor. 
 
 ![image](https://github.com/user-attachments/assets/7288f43f-2da4-44f3-98bf-38f5c1e43444)
 
-And with that change, we get the following. Notice now that VM3 is 5.85Vrms. That is, our 50Vrms signal has been knocked down to 5.85, giving us ```20*Log10(5.85/50) = 18.6 dB``` of attenuation. Of course, we can calculate that from the resistors directly: 20*Log10(680/(680+5.11k))=18.60.
+And with that change, we get the following. Notice now that VM3 is 5.85Vrms. That is, our 50Vrms signal has been knocked down to 5.85, giving us ```20*Log10(5.85/50) = 18.6 dB``` of attenuation. Of course, we can calculate that from the resistors directly: ```20*Log10(680/(680+5.11k))=18.60```.
 
 # Summary
 It's important to understand the topology you are dealing with, as that has an impact on the attenuator you design.
