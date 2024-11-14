@@ -55,7 +55,7 @@ Above we looked at different amp topologies. How we build the attenuator matters
 
 ![image](https://github.com/user-attachments/assets/5488e3b1-5451-4b70-8746-2139211c525f)
 
-If we run the transient analysis, we get the following. We can see that the balanced source (VM4) is 100Vrms. VM1 is 6.22V, and VM2 and VM3 are 3.11V. And this should make sense: We have used a balanced attenuator on a balanced sourced, and that gives us both legs being equal and opposite. And the sum of those 3.11Vrms sines are a 6.22V. And ```20*Log10(6.22/100) = 24.1 dB``` attenuation.
+If we run the transient analysis, we get the following. We can see that the balanced source (VM4) is 100Vrms. VM1 is 6.22V, and VM2 and VM3 are 3.11V. And this should make sense: We have used a balanced attenuator on a balanced source, and that gives us both legs being equal and opposite. And the sum of those 3.11Vrms sines are a 6.22V. And ```20*Log10(6.22/100) = 24.1 dB``` attenuation.
 
 ![image](https://github.com/user-attachments/assets/0ba2cb38-cd2d-40ad-9732-f652a226ddf2)
 
