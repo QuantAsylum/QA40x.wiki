@@ -51,7 +51,7 @@ And so this suggests 63Vrms = 36 dBV. And if we wanted to use the 18 dBV input (
 
 # Balanced versus Unbalanced (single-ended)
 
-Above we looked at different amp topologies. How we build the attenuator matters for the amp topology. Let's take a look at this in SPICE. Below, we have a 100Vrms source called VG1. There are two voltage-controlled voltage sources. Note that one of the sources has a gain of 500m, and the other source has a gain of -500m. This is TI's preferred way of generating balanced sources in TI-TINA. We then take that balanced source and drive into an attenuator made up up 5.11K and 680 ohm resistors. This should provided 20*Log10(680/(5.11k*2+680))=24.1 dB
+Above we looked at different amp topologies. How we build the attenuator matters for the amp topology. Let's take a look at this in SPICE. Below, we have a 100Vrms source called VG1. There are two voltage-controlled voltage sources. Note that one of the sources has a gain of 500m, and the other source has a gain of -500m. This is TI's preferred way of generating balanced sources in TI-TINA. We then take that balanced source and drive into an attenuator made up up 5.11K and 680 ohm resistors. This should provide ```20*Log10(680/(5.11k*2+680))=24.1 dB```
 
 ![image](https://github.com/user-attachments/assets/5488e3b1-5451-4b70-8746-2139211c525f)
 
@@ -75,7 +75,7 @@ Fortunately, we can tweak the circuit by shorting out the lower 5.11K resistor. 
 
 ![image](https://github.com/user-attachments/assets/7288f43f-2da4-44f3-98bf-38f5c1e43444)
 
-And with that change, we get the following. Notice now that VM3 is 5.85Vrms. That is, our 50Vrms signal has been knocked down to 5.85, giving us 20*Log10(5.85/50) = 18.6 dB of attenuation. Of course, we can calculate that from the resistors directly: 20*Log10(680/(680+5.11k))=18.60.
+And with that change, we get the following. Notice now that VM3 is 5.85Vrms. That is, our 50Vrms signal has been knocked down to 5.85, giving us ```20*Log10(5.85/50) = 18.6 dB``` of attenuation. Of course, we can calculate that from the resistors directly: 20*Log10(680/(680+5.11k))=18.60.
 
 # Summary
 It's important to understand the topology you are dealing with, as that has an impact on the attenuator you design.
