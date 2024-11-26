@@ -9,10 +9,16 @@ There are several amp topologies to be aware of. Many of these topologies can be
 ### Single Ended
 A single ended amp ties the negative output of the amplifier to chassis ground. The positive output will be driven. With your DVM, you can play a tone from the amp and measure the positive output relative to chassis ground. And then, check the negative output. If you the negative output is essentially zero, then you are dealing with a single-ended amp. This is typical for solid state amps from the 70's and later. 
 
-### Balanced/Push-Pull
-A balanced amp, also known as push-pull, will have the positive and negative terminals driving in equal but opposite directions. The may or may not be galvanically isolated from the input if an output transformer is used. An output transformer was in common through the 70's (and can still be found in guitar amps today), and the amp will be heavy. 
+![image](https://github.com/user-attachments/assets/c40105fd-335e-4d65-ae7d-02a5880b0993)
+
+
+### Bridged or Bridge Tied Load (BTL)
+A bridged amp will have the positive and negative terminals driving in equal but opposite directions. The may or may not be galvanically isolated from the input if an output transformer is used. An output transformer was in common through the 70's (and can still be found in guitar amps today), and the amp will be heavy. 
 
 Push-pull amps can also exist without a transformer. In this case, complementary output stages will drive in equal but opposite directions. 
+
+![image](https://github.com/user-attachments/assets/b84bc524-54ad-4cde-aea8-5e192f4a81a9)
+
 
 ### Balanced/Push-Pull with DC Offset
 This is a common approach for chipset-based class D amps running from a single supply voltage. In this case, the designer might provide a 50V DC supply rail, and the chipset will establish a pseudo-ground at half the supply rail, or 25V. When the positive terminal is driven +5V to 30V, then negative terminal will be driven -5V to 20V. Generally, not until 50-60V do the various safety agencies start getting interested, and so, Class D amps can readily be powered from 48V supplies without any concern for the voltages presented to the user. 
