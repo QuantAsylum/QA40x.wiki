@@ -111,6 +111,33 @@ The attenuator settings are shown below. The attenuation you get depends on if t
 
 The resistors are rated for operation at 250C. However, that resistor is so large that it is much too hot to contemplate on a desktop. So, they max resistor temperature for safe operation has been limited to 70C. This is in line with temperatures consumers can experience around space heaters. There is a stick-on temp sensor on the upper resistor to help you keep tabs on temperatures. But it's up to the user to limit the temperature. 
 
+# Measurements
+Actual attenuator measurements were made and are recorded below:
+
+|       Position       |  BAL GAIN |  UNBAL GAIN  |
+|-----------------------|------------|--------------|
+| POS A                |   0 dB     |      dB     |
+| POS B                | -17.65 dB   |   dB    |
+| POS C                | -23.70 dB   |   dB    |
+
+Using the NX3000D in bridged mode, with the load in Position C (gain = -23.70 dB), the NX3000D measured 1.34 kW of output power. The RMS voltage out of the amp was 73.35 Vrms (37.31 dBV) with the channel A gain at max. The atten knocked the 37.31 dBV down to 37.31-23.70=13.6 dBV, allow us to the use the +18 dBV input range. This gain was measured as 47.31 dB, which squares with the GEN1 output at -10 + 47.31 = 37.31 dBV.
+
+![image](https://github.com/user-attachments/assets/f1217ae6-d186-4658-aa7c-09ed6d33a8fb)
+
+If we back off 1 dB on the input level, the distortion drops an order of magnitude:
+
+![image](https://github.com/user-attachments/assets/2a553f90-ae23-4f64-8e43-2743a540e0ca)
+
+Reading some forums, it seems Behringer likes to quote peak power when they speak of power. So, take the reported average power and multiply by 1.41, which would take 1.34 kw to 1.89 kw. 
+
+Their manual also doesn't list a distortion we could expect at the peak. There are 3 LEDs for each channel. The first indicates -40 dB (signal present), the next is -6 dBV, then -3 then 0 dBV. At -8 dBV in the 0 dB LED will illuminate. This is showing 1.7 kW with 9.2% distortion.
+
+![image](https://github.com/user-attachments/assets/5908d5fa-829b-415c-a14d-aa2f6b66933b)
+
+Thermal Performance of Load
+The input to the NX3000D was adjusted to give 194W of power. The FFT size was set to 64k, yielding a 1.3 second burst. After about 1 minute, the adhesive thermometer was reporting 
+
+
 # Summary
 It's important to understand the amp topology you are dealing with, as that has an impact on the attenuator you design. For balanced amps, you will need a balanced attenuator. And for single-ended amps, you will want a single-ended attenuator. Of course, in a perfect world there is no difference. But mis-matching attenuator types can put a heavy burden on the analyzer and limit in your input options. 
 
