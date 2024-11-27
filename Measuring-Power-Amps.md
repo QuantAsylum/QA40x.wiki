@@ -116,9 +116,9 @@ Actual attenuator measurements were made and are recorded below:
 
 |       Position       |  BAL GAIN |  UNBAL GAIN  |
 |-----------------------|------------|--------------|
-| POS A                |   0 dB     |      dB     |
-| POS B                | -17.65 dB   |   dB    |
-| POS C                | -23.70 dB   |   dB    |
+| POS A                |   0 dB     |     0 dB     |
+| POS B                | -17.65 dB   |   -12.69 dB    |
+| POS C                | -23.70 dB   |   -18.24 dB    |
 
 Using the NX3000D in bridged mode, with the load in Position C (gain = -23.70 dB), the NX3000D measured 1.34 kW of output power. The RMS voltage out of the amp was 73.35 Vrms (37.31 dBV) with the channel A gain at max. The atten knocked the 37.31 dBV down to 37.31-23.70=13.6 dBV, allow us to the use the +18 dBV input range. This gain was measured as 47.31 dB, which squares with the GEN1 output at -10 + 47.31 = 37.31 dBV.
 
@@ -134,8 +134,13 @@ Their manual also doesn't list a distortion we could expect at the peak. There a
 
 ![image](https://github.com/user-attachments/assets/5908d5fa-829b-415c-a14d-aa2f6b66933b)
 
-Thermal Performance of Load
-The input to the NX3000D was adjusted to give 194W of power. The FFT size was set to 64k, yielding a 1.3 second burst. After about 1 minute, the adhesive thermometer was reporting 
+### Thermal Performance of Load
+The input to the NX3000D was adjusted to give 194W of power. The FFT size was set to 64k, yielding a 1.3 second burst with the default processing delay between bursts (around 200mS). The 70C temperature was indicated at 90 seconds, and 90C was indicated at 140 seconds. 
+
+### Load 
+
+## Load Ruggedness
+The Arcol planar resistors 
 
 
 # Summary
