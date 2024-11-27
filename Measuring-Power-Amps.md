@@ -87,9 +87,32 @@ And with that change, we get the following. Notice now that VM3 is 5.85Vrms. Tha
 
 ![image](https://github.com/user-attachments/assets/904fa656-cd4c-49c3-b583-2c4bd6c06d1a)
 
+## Putting the Pieces Together
+A small control board was built to allow 3 attenuator settings, and another jumper to select Balanced or Unbalanced operation:
+
+![image](https://github.com/user-attachments/assets/9870948f-36f6-4861-81bd-402c988eb082)
+
+The finished board is shown below. There is an 8 ohm load on the top and also bottom. These are paralleled to form 4 ohms. You can see there are screw terminals (marked LOAD+ and LOAD-) on the right side for connecting to an amp. The terminals are [HERE](https://www.digikey.com/short/jd5v0phv) and can handle up to 12AWG wire and 16A. There is an 8A fuse in a 1206 package. The fuse handle 256W indefinitely, and will pass 16A for a few seconds without opening. The resistors are rated at 500W each for 5 seconds, so this means 1000W, which is 15.8A. If you are going to be routinely testing at 1000W bursts, it might make sense to change from the 8A fuses [C1F8](https://www.digikey.com/short/51mj5z3n) to a 12A fuse that can handle the repeated bursts at 16A. For example, [here's a fuse](https://www.digikey.com/short/5h87rz5q) with a 125VAC 15A continuous rating that can avoid errant trips.
+
+Remember, too: Tripping a fuse in the speaker cable isn't something to be taken lightly. When a fuse trips, the di/dt becomes huge, and combined with the cabling stray inductance a massive voltage can be induced across the amp's output stage. This can easily kill the output MOSFETs unless the they avalanche rated and the amp designers contemplated something like this. 
+
+![image](https://github.com/user-attachments/assets/bbd689dd-eca8-4425-b0ef-e49fb28541bc)
+
+### Attenuator Settings
+The attenuator settings are shown below. The attenuation you get depends on if the attentuator is operating in Unbalanced or Balanced mode.
+
+|       Position       |  BAL GAIN |  UNBAL GAIN  |
+|-----------------------|------------|--------------|
+| POS A                |   0 dB     |     0 dB     |
+| POS B                | -18.0 dB   |  -13.0 dB    |
+| POS C                | -24.1 dB   |  -18.6 dB    |
+
+### Load Temperature Considerations
+
+The resistors are rated for operation at 250C. However, that resistor is so large that it is much too hot to contemplate on a desktop. So, they max resistor temperature for safe operation has been limited to 70C. This is in line with temperatures consumers can experience around space heaters. There is a stick-on temp sensor on the upper resistor to help you keep tabs on temperatures. But it's up to the user to limit the temperature. 
 
 # Summary
-It's important to understand the topology you are dealing with, as that has an impact on the attenuator you design. For balanced amps, you will need a balanced attenuator. And for single-ended amps, you will want a single-ended attenuator. Of course, in a perfect world there is no difference. But mis-matching attenuator types can put a heavy burden on the analyzer and limit in your input options. 
+It's important to understand the amp topology you are dealing with, as that has an impact on the attenuator you design. For balanced amps, you will need a balanced attenuator. And for single-ended amps, you will want a single-ended attenuator. Of course, in a perfect world there is no difference. But mis-matching attenuator types can put a heavy burden on the analyzer and limit in your input options. 
 
 
 
