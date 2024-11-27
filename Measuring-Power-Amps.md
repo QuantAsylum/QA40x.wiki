@@ -17,8 +17,6 @@ Below, we'll delve into the different topologies in more detail.
 
 A single ended amp ties the negative output of the amplifier to chassis ground. The positive output will be driven. With your DVM, you can play a tone from the amp and measure the positive output relative to chassis ground. And then, check the negative output. If you the negative output is essentially zero, then you are dealing with a single-ended amp. This is typical for solid state amps from the 70's and later. Modern chipset amps like the LM3886 fit into this category.
 
-![image](https://github.com/user-attachments/assets/c40105fd-335e-4d65-ae7d-02a5880b0993)
-
 ### Single Ended Transformer Coupled
 ![image](https://github.com/user-attachments/assets/5a1475ec-7e70-44db-9095-b709fe35502a)
 
@@ -37,30 +35,18 @@ A bridged amp will have the positive and negative terminals driving in equal but
 ### Bridge Tied Load with DC Bias
 ![image](https://github.com/user-attachments/assets/4a4cf835-0f07-4586-a773-91268bcbb39a)
 
-The TPA3255 mentioned above has another tweak to the topology that allows it to run from a single DC rail. 
+The TPA3255 mentioned above has another tweak to the topology that allows it to run from a single DC rail. For example, if you are running the amp from a 50V DC supply, then the + and - outputs idle at 25V. As the + rides up to 26V, the - rides down to 24V. 
 
-So, we have the following topologies to consider (unlikely candidates are shown in strikethrough)
-
-1) Single-ended output, not isolated
-2) ~~Single-ended output, isolated~~
-3) Balanced output about zero, not isolated
-4) Balanced output about zero, isolated
-5) Balanced output at DC, not isolated
-6) ~~Balanced output at DC, isolated~~
-
-Item 1) is very common for solid state amps. Item 3 could be realized with an output transformer, where one side is tied to ground, or the transformer output is center-tapped and tied to ground. Item 4 could be realized with an output transformer where both legs float. Item 5 could be realized with a modern class D chipset with a single supply rail, such as TPA3255.
-
-
-## How to Check your Amp
+## Determining Amp Type
 
 1. Determine a ground reference on the amp. Usually, this can be the RCA outer ring that is used for the signal input. 
-2. With the amp off, check for continuity between the ground and the positive and negative output terminals. If you see a dead short on the negative output, you probably are looking at a single-ended output.
-3. With the amp on and speakers connected, measure the DC at the positive and negative outputs. If the DC is non-zero and equal in magnitude on both terminals, then it's probably a class D with DC Offset. 
-4. If DC on both terminals is zero, apply a test tone and measure the level from the positive to the negative terminal. Next, measure the positive output relative to ground. If it's equal in magnitude to the positive to negative terminal measurement, then the output is single ended. The negative terminal should then measure zero relative to ground. 
-5. If both positive and negative measurements relative to ground are near zero, then the output is probably a push-pull coupled through a transformer that is providing galvanic isolation.
+2. With the amp off, check for continuity between the ground and the positive and negative output terminals. If you see a dead short on the negative output, you probably are looking at a single-ended output which is the left side of the chart above (unbalanced).
+3. With the amp on and speaker connected, measure the DC at the positive and negative outputs relative to the ground established in step 1. If the DC is non-zero and equal in magnitude on both terminals, then it's probably a Bridge Tied Load with DC Offset. This will be common in more modern amps and home theater.
+4. If DC on both terminals is zero, apply a test tone such that you get 1-2Vrms across the speaker terminals. Next, measure the + output relative to ground, and the - output relative to ground. If they are equal in amplitude, you are dealing with a balanced amp. If the negative terminal (relative to ground) is much less than the positive terminal (relative to ground) then it's an unbalanced output. 
+
 
 # Building a Load
-Most measurements will be made into a resistive load. You can measure into a speaker if you like, but most prefer measuring into a fixed resistive load. A good candidate for loads are planer resistors such as [these](https://www.mouser.com/ProductDetail/Ohmite/LPR100-8R-J). You can parallel and series in just about any combination to get the power handling and impedance you need. 
+Most measurements will be made into a resistive load. You can measure into a speaker if you like, but most prefer measuring into a fixed resistive load. A good candidate for loads are planar resistors such as [these](https://mou.sr/3CHBVKk). You can parallel and series in just about any combination to get the power handling and impedance you need. These planar resistors can handle 100W continuous, and 500W peak. 
 
 # Building an attenuator
 While the QA403 and QA402 inputs can handle up to 40Vrms, it's generally a good idea to give yourself some headroom: 6-12 dB will ensure the THD of the analyzer isn't degraded by excessive inputs. It's also a good idea, from a noise perspective, to target an input range where the attenuator is off. That is, 18 dBV and below.
