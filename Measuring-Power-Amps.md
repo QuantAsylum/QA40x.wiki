@@ -1,27 +1,43 @@
 EDITS IS PROGRESS--NOT COMPLETE
 
 ## Introduction
-Measuring power amps can pose a challenge, because their signals levels can readily exceed the maximum input of the analyzer. The QA403 and QA402 both allow inputs up to 32 dBV = 40Vrms. And into 8 ohms, this would be 200W, and into 4 ohms this would be 400W. A few years ago, these would have been enormous amps. But with class D and the associated high efficiencies and advanced signal processing, it's not uncommon to find "prosumer" equipment advertising 1000W. 
+Measuring power amps can pose a challenge, because their signals levels can readily exceed the maximum input of the analyzer. The QA403 and QA402 both allow inputs up to 32 dBV = 40Vrms. And into 8 ohms, this would be 200W, and into 4 ohms this would be 400W. A few years ago, these would have been enormous amps. But with class D and the associated high efficiencies and advanced signal processing, it's not uncommon to find "prosumer" equipment advertising 1000W. A bargain amp used in clubs is a [Behringer NX3000D](https://www.amazon.com/Behringer-Monitor-Speaker-Subwoofer-NX3000D/dp/B07GSB6CRC), advertising 3000W bridged into 4 ohms. 
 
 ## Amp Topologies
-There are several amp topologies to be aware of. Many of these topologies can be tracked to a period in time when a certain technology dominated. 
+There are several amp topologies to be aware of. Many of these topologies can be tracked to a period in time when a certain technology dominated. Below is a summary of the different topologies, divided into two groups: Unbalanced and Balanced. Unbalanced here means the negative terminal of the amp is ground. Balanced means the positive and negative terminals are equal in amplitude but opposite in polarity. Commonly, this is called "bridged" mode. But as the "Floating Transformer Coupled" example shows, you don't need to be bridged to get this behavior. 
+
+![image](https://github.com/user-attachments/assets/8c81f068-6358-4588-b27a-ebd4ed119442)
+
+The reason the Unbalanced versus Balanced dichotomy matters is because it determines the type of attenuator we need.
+
+Below, we'll delve into the different topologies in more detail.
 
 ### Single Ended
-A single ended amp ties the negative output of the amplifier to chassis ground. The positive output will be driven. With your DVM, you can play a tone from the amp and measure the positive output relative to chassis ground. And then, check the negative output. If you the negative output is essentially zero, then you are dealing with a single-ended amp. This is typical for solid state amps from the 70's and later. 
+![image](https://github.com/user-attachments/assets/9a7613a2-763f-4169-ac4d-e05d342b7570)
+
+A single ended amp ties the negative output of the amplifier to chassis ground. The positive output will be driven. With your DVM, you can play a tone from the amp and measure the positive output relative to chassis ground. And then, check the negative output. If you the negative output is essentially zero, then you are dealing with a single-ended amp. This is typical for solid state amps from the 70's and later. Modern chipset amps like the LM3886 fit into this category.
 
 ![image](https://github.com/user-attachments/assets/c40105fd-335e-4d65-ae7d-02a5880b0993)
 
+### Single Ended Transformer Coupled
+![image](https://github.com/user-attachments/assets/5a1475ec-7e70-44db-9095-b709fe35502a)
+
+Amps using tubes (including guitar amps) will have a transformer output stage to translate the higher impedance outputs of the tube power stage to the lower impedance needed by the speaker. When one side of the output transformer is grounded, we can consider this an single-ended or unbalanced output stage. 
+
+### Floating Transformer-Coupled
+![image](https://github.com/user-attachments/assets/21dac875-aa3d-4154-b69f-c27412d8492c)
+
+If the amp uses an output transformer and neither side is grounded, then we can consider the output "balanced" in the sense that the speaker is driven by two equal but opposite signals. 
 
 ### Bridged or Bridge Tied Load (BTL)
-A bridged amp will have the positive and negative terminals driving in equal but opposite directions. The may or may not be galvanically isolated from the input if an output transformer is used. An output transformer was in common through the 70's (and can still be found in guitar amps today), and the amp will be heavy. 
+![image](https://github.com/user-attachments/assets/096ccee6-c076-42f5-89fa-bcdff3fc0ab0)
 
-Push-pull amps can also exist without a transformer. In this case, complementary output stages will drive in equal but opposite directions. 
+A bridged amp will have the positive and negative terminals driving in equal but opposite directions. This is very common on modern chipset class D amps like the TPA3255. The Behringer NX3000 normally has a left and right output, but can be put into "bridged" mode. In this mode, the right channel is inverted. The right channel then drives the same speaker as the left channel, doubling the power to the load. That is, in stereo mode, you get 2x900 watts into 4 ohms (sqrt(900 * 4) = 60Vrms). In bridged mode you get 1x3000W into 4 ohms (sqrt(3000*4)=109Vrms). The bridging allows you to double the drive voltage level to the speaker (60->109Vrms).
 
-![image](https://github.com/user-attachments/assets/b84bc524-54ad-4cde-aea8-5e192f4a81a9)
+### Bridge Tied Load with DC Bias
+![image](https://github.com/user-attachments/assets/4a4cf835-0f07-4586-a773-91268bcbb39a)
 
-
-### Balanced/Push-Pull with DC Offset
-This is a common approach for chipset-based class D amps running from a single supply voltage. In this case, the designer might provide a 50V DC supply rail, and the chipset will establish a pseudo-ground at half the supply rail, or 25V. When the positive terminal is driven +5V to 30V, then negative terminal will be driven -5V to 20V. Generally, not until 50-60V do the various safety agencies start getting interested, and so, Class D amps can readily be powered from 48V supplies without any concern for the voltages presented to the user. 
+The TPA3255 mentioned above has another tweak to the topology that allows it to run from a single DC rail. 
 
 So, we have the following topologies to consider (unlikely candidates are shown in strikethrough)
 
