@@ -46,7 +46,11 @@ The TPA3255 mentioned above has another tweak to the topology that allows it to 
 
 
 # Building a Load
-Most measurements will be made into a resistive load. You can measure into a speaker if you like, but most prefer measuring into a fixed resistive load. A good candidate for loads are planar resistors such as [these](https://mou.sr/3CHBVKk). You can parallel and series in just about any combination to get the power handling and impedance you need. These planar resistors can handle 100W continuous, and 500W peak. 
+Most measurements will be made into a resistive load. You can measure into a speaker if you like, but most prefer measuring into a fixed resistive load. A good candidate for loads are planar resistors such as [these](https://mou.sr/3CHBVKk). You can parallel and series in just about any combination to get the power handling and impedance you need. These planar resistors can handle 100W continuous, and 500W peak. For 4 ohms, we'll use two in parallel which pushes power handling up to 1 kW.
+
+The resistors are +/-5% tolerance, which is a bit looser than we might like. The resistors are wirewound, but there's not much else about their construction details. We can measure the inductance around 20 uH or so:
+
+![image](https://github.com/user-attachments/assets/b8ab3f24-4653-4ae4-b50f-a4a877f382fd)
 
 # Building an attenuator
 While the QA403 and QA402 inputs can handle up to 40Vrms, it's generally a good idea to give yourself some headroom: 6-12 dB will ensure the THD of the analyzer isn't degraded by excessive inputs. It's also a good idea, from a noise perspective, to target an input range where the attenuator is off. That is, 18 dBV and below.
