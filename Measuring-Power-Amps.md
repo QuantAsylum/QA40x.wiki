@@ -1,7 +1,5 @@
-EDITS IS PROGRESS--NOT COMPLETE
-
 ## Introduction
-Measuring power amps can pose a challenge, because their signals levels can readily exceed the maximum input of the analyzer. The QA403 and QA402 both allow inputs up to 32 dBV = 40Vrms. And into 8 ohms, this would be 200W, and into 4 ohms this would be 400W. A few years ago, these would have been enormous amps. But with class D and the associated high efficiencies and advanced signal processing, it's not uncommon to find "prosumer" equipment advertising 1000W. A bargain amp used in clubs is a [Behringer NX3000D](https://www.amazon.com/Behringer-Monitor-Speaker-Subwoofer-NX3000D/dp/B07GSB6CRC), advertising 3000W bridged into 4 ohms. 
+Measuring power amps can pose a challenge, because their signals level can readily exceed the maximum input of the analyzer. The QA403 and QA402 both allow inputs up to 32 dBV = 40Vrms. And into 8 ohms, this would be 200W, and into 4 ohms this would be 400W. A few years ago, these would have been enormous amps. But with class D and the associated high efficiencies and advanced signal processing, it's not uncommon to find "prosumer" equipment advertising 1000W. A bargain amp used in clubs is a [Behringer NX3000D](https://www.amazon.com/Behringer-Monitor-Speaker-Subwoofer-NX3000D/dp/B07GSB6CRC), advertising 3,000 W bridged into 4 ohms. 
 
 ## Amp Topologies
 There are several amp topologies to be aware of. Many of these topologies can be tracked to a period in time when a certain technology dominated. Below is a summary of the different topologies, divided into two groups: Unbalanced and Balanced. Unbalanced here means the negative terminal of the amp is ground. Balanced means the positive and negative terminals are equal in amplitude but opposite in polarity. Commonly, this is called "bridged" mode. But as the "Floating Transformer Coupled" example shows, you don't need to be bridged to get this behavior. 
@@ -15,12 +13,12 @@ Below, we'll delve into the different topologies in more detail.
 ### Single Ended
 ![image](https://github.com/user-attachments/assets/9a7613a2-763f-4169-ac4d-e05d342b7570)
 
-A single ended amp ties the negative output of the amplifier to chassis ground. The positive output will be driven. With your DVM, you can play a tone from the amp and measure the positive output relative to chassis ground. And then, check the negative output. If you the negative output is essentially zero, then you are dealing with a single-ended amp. This is typical for solid state amps from the 70's and later. Modern chipset amps like the LM3886 fit into this category.
+A single ended amp generally ties the negative output of the amplifier to chassis ground. The positive output is then driven. With your DVM, you can play a tone from the amp and measure the positive output relative to chassis ground. And then, check the negative output. If the negative output is essentially zero relative to chassis ground, then you are probably dealing with a single-ended amp (although the output could be floating--see below). This is typical for solid state amps from the 70's and later. Modern chipset amps like the LM3886 fit into this category.
 
 ### Single Ended Transformer Coupled
 ![image](https://github.com/user-attachments/assets/5a1475ec-7e70-44db-9095-b709fe35502a)
 
-Amps using tubes (including guitar amps) will have a transformer output stage to translate the higher impedance outputs of the tube power stage to the lower impedance needed by the speaker. When one side of the output transformer is grounded, we can consider this an single-ended or unbalanced output stage. 
+Amps using tubes (including guitar amps) will have a transformer output stage to translate the higher impedance outputs of the tube power stage to the lower impedance needed by the speaker. When one side of the output transformer is grounded, we can consider this an single-ended or unbalanced output stage. If you don't see any continuity between the speaker outputs and ground, the outputs might be floating--see below. 
 
 ### Floating Transformer-Coupled
 ![image](https://github.com/user-attachments/assets/21dac875-aa3d-4154-b69f-c27412d8492c)
@@ -30,36 +28,36 @@ If the amp uses an output transformer and neither side is grounded, then we can 
 ### Bridged or Bridge Tied Load (BTL)
 ![image](https://github.com/user-attachments/assets/096ccee6-c076-42f5-89fa-bcdff3fc0ab0)
 
-A bridged amp will have the positive and negative terminals driving in equal but opposite directions. This is very common on modern chipset class D amps like the TPA3255. The Behringer NX3000 normally has a left and right output, but can be put into "bridged" mode. In this mode, the right channel is inverted. The right channel then drives the same speaker as the left channel, doubling the power to the load. That is, in stereo mode, you get 2x900 watts into 4 ohms (sqrt(900 * 4) = 60Vrms). In bridged mode you get 1x3000W into 4 ohms (sqrt(3000*4)=109Vrms). The bridging allows you to double the drive voltage level to the speaker (60->109Vrms).
+A bridged amp will have the positive and negative terminals driving in equal but opposite directions. This is very common on modern chipset class D amps like the TPA3255. The Behringer NX3000 normally has a left and right output, but can be put into "bridged" mode. In this mode, the right channel is inverted. The right channel then drives the same speaker as the left channel, doubling the power to the load. That is, in stereo mode, you get 2 x 900 W into 4 Ω (sqrt(900 * 4) = 60Vrms). In bridged mode you get 1x3000W into 4 ohms (sqrt(3000*4)=109Vrms). The bridging allows you to double the drive voltage level to the speaker (60 → 109Vrms).
 
 ### Bridge Tied Load with DC Bias
 ![image](https://github.com/user-attachments/assets/4a4cf835-0f07-4586-a773-91268bcbb39a)
 
-The TPA3255 mentioned above has another tweak to the topology that allows it to run from a single DC rail. For example, if you are running the amp from a 50V DC supply, then the + and - outputs idle at 25V. As the + rides up to 26V, the - rides down to 24V. 
+The TPA3255 mentioned above has another tweak to the topology that allows it to run from a single DC rail. For example, if you are running the amp from a 50 V DC supply, then the + and - outputs idle at 25 V. As the + rides up to 26 V, the - rides down to 24 V. 
 
 ## Determining Amp Type
 
 1. Determine a ground reference on the amp. Usually, this can be the RCA outer ring that is used for the signal input. 
 2. With the amp off, check for continuity between the ground and the positive and negative output terminals. If you see a dead short on the negative output, you probably are looking at a single-ended output which is the left side of the chart above (unbalanced).
-3. With the amp on and speaker connected, measure the DC at the positive and negative outputs relative to the ground established in step 1. If the DC is non-zero and equal in magnitude on both terminals, then it's probably a Bridge Tied Load with DC Offset. This will be common in more modern amps and home theater.
+3. With the amp on and speaker connected, measure the DC at the positive and negative outputs relative to the ground established in step 1. If the DC is non-zero and equal in magnitude on both terminals with the input shorted, then it's probably a Bridge-Tied Load with DC Offset. This will be common in more modern amps and home theater.
 4. If DC on both terminals is zero, apply a test tone such that you get 1-2Vrms across the speaker terminals. Next, measure the + output relative to ground, and the - output relative to ground. If they are equal in amplitude, you are dealing with a balanced amp. If the negative terminal (relative to ground) is much less than the positive terminal (relative to ground) then it's an unbalanced output. 
 
 
 # Building a Load
-Most measurements will be made into a resistive load. You can measure into a speaker if you like, but most prefer measuring into a fixed resistive load. A good candidate for loads are planar resistors such as [these](https://mou.sr/3CHBVKk). You can parallel and series in just about any combination to get the power handling and impedance you need. These planar resistors can handle 100W continuous, and 500W peak. For 4 ohms, we'll use two in parallel which pushes power handling up to 1 kW.
+Most measurements will be made into a resistive load. You can measure into a speaker if you like, but most prefer measuring into a fixed resistive load. A good candidate for loads are planar resistors such as [these](https://mou.sr/3CHBVKk). You can parallel and series in just about any combination to get the power handling and impedance you need. These planar resistors can handle 100 W continuous, and 500 W peak. For 4 Ω, we'll use two in parallel which pushes power handling up to 1 kW.
 
-The resistors are +/-5% tolerance, which is a bit looser than we might like. The resistors are wirewound, but there's not much else about their construction details. We can measure the inductance around 20 uH or so:
+The resistors are +/-5% tolerance, which is a bit looser than we might like. The resistors are wirewound, but there's not much else the manufacturer publishes about their construction. We can measure the inductance around 20 µH or so:
 
 ![image](https://github.com/user-attachments/assets/b8ab3f24-4653-4ae4-b50f-a4a877f382fd)
 
 # Building an attenuator
-While the QA403 and QA402 inputs can handle up to 40Vrms, it's generally a good idea to give yourself some headroom: 6-12 dB will ensure the THD of the analyzer isn't degraded by excessive inputs. It's also a good idea, from a noise perspective, to target an input range where the attenuator is off. That is, 18 dBV and below.
+While the QA403 and QA402 inputs can handle up to 40 Vrms, it's generally a good idea to give yourself some headroom: 6-12 dB will ensure the THD of the analyzer isn't degraded by excessive inputs. It's also a good idea, from a noise perspective, to target an input range where the attenuator is off. That is, 18 dBV and below.
 
 If, for example, you wanted to measure a 1000 watt amp into 4 ohms, we know 
 
 $$ P = V^2/R$$
 
-And so this suggests 63Vrms = 36 dBV. And if we wanted to use the 18 dBV input (for noise) with a bit of margin, that suggests around 24 dB of attenuation.
+And so this suggests 63 Vrms = 36 dBV. And if we wanted to use the 18 dBV input (for noise) with a bit of margin, that suggests around 24 dB of attenuation.
 
 # Balanced versus Unbalanced (single-ended)
 
@@ -77,11 +75,11 @@ Now let's add a ground to the lower leg to simulate a single-ended (unbalanced) 
 
 ![image](https://github.com/user-attachments/assets/102f1b46-bb20-48af-a29b-876cb17c76cd)
 
-And when we run the transient we get the following. Note that VM4 is now 50Vrms (because we grounded one leg). And we can see VM1 is 3.11Vrms. Half of what we saw in the circuit above. So, it appears this is working as expected. 
+And when we run the transient we get the following. Note that VM4 is now 50 Vrms (because we grounded one leg). And we can see VM1 is 3.11 Vrms. Half of what we saw in the circuit above. So, it appears this is working as expected. 
 
 ![image](https://github.com/user-attachments/assets/6a4d6104-6f4f-43b0-b0eb-03df15d62972)
 
-But wait! Note that VM2 and VM3 are huge AND also in-phase. VM2 is 23.4Vrms and VM3 is 26.48Vrms. In the balanced example above each leg was 3.11V and out of phase with each other. Here they are around 25Vrms and in phase with each other. While the result is correct, the "heavy lifting" of subtracting the sources now fall onto the audio analyzer and that requires large input range to cope.
+But wait! Note that VM2 and VM3 are huge AND also in-phase. VM2 is 23.4Vrms and VM3 is 26.48Vrms. In the balanced example above each leg was 3.11V and out of phase with each other. Here they are around 25Vrms and in phase with each other. While the result is correct, the "heavy lifting" of subtracting the sources now falls onto the audio analyzer and that requires large input range to cope.
 
 Fortunately, we can tweak the circuit by shorting out the lower 5.11K resistor. This convert the divider from a balanced divider into a single-ended ended divider:
 
@@ -96,7 +94,7 @@ A small control board was built to allow 3 attenuator settings, and another jump
 
 ![image](https://github.com/user-attachments/assets/9870948f-36f6-4861-81bd-402c988eb082)
 
-The finished board is shown below. There is an 8 ohm load on the top and also bottom. These are paralleled to form 4 ohms. You can see there are screw terminals (marked LOAD+ and LOAD-) on the right side for connecting to an amp. The terminals are [HERE](https://www.digikey.com/short/jd5v0phv) and can handle up to 12AWG wire and 16A. There is an 8A fuse in a 1206 package. The fuse handle 256W indefinitely, and will pass 16A for a few seconds without opening. The resistors are rated at 500W each for 5 seconds, so this means 1000W, which is 15.8A. If you are going to be routinely testing at 1000W bursts, it might make sense to change from the 8A fuses [C1F8](https://www.digikey.com/short/51mj5z3n) to a 12A fuse that can handle the repeated bursts at 16A. For example, [here's a fuse](https://www.digikey.com/short/5h87rz5q) with a 125VAC 15A continuous rating that can avoid errant trips.
+The finished board is shown below. There is an 8 Ω load on the top and also bottom of the mounting plate. These are paralleled to form 4 Ω. You can see there are screw terminals (marked LOAD+ and LOAD-) on the right side for connecting to an amp. The terminals are [HERE](https://www.digikey.com/short/jd5v0phv) and can handle up to 12AWG wire and 16A. There is an 8A fuse in a 1206 package. The fuse handle 256W indefinitely, and will pass 16A for a few seconds without opening. The resistors are rated at 500W each for 5 seconds, so this means 1000W, which is 15.8A. If you are going to be routinely testing at 1000W bursts, it might make sense to change from the 8A fuses [C1F8](https://www.digikey.com/short/51mj5z3n) to a 12A fuse that can handle the repeated bursts at 16A. For example, [here's a fuse](https://www.digikey.com/short/5h87rz5q) with a 125VAC 15A continuous rating that can avoid errant trips.
 
 Remember, too: Tripping a fuse in the speaker cable isn't something to be taken lightly. When a fuse trips, the di/dt becomes huge, and combined with the cabling stray inductance a massive voltage can be induced across the amp's output stage. This can easily kill the output MOSFETs unless the they avalanche rated and the amp designers contemplated something like this. 
 
@@ -105,7 +103,7 @@ Remember, too: Tripping a fuse in the speaker cable isn't something to be taken 
 ### Attenuator Settings
 The attenuator settings are shown below. The attenuation you get depends on if the attentuator is operating in Unbalanced or Balanced mode.
 
-|       Position       |  BAL GAIN |  UNBAL GAIN  |
+|       Position       |  BALANCED GAIN |  UNBALANCED GAIN  |
 |-----------------------|------------|--------------|
 | POS A                |   0 dB     |     0 dB     |
 | POS B                | -18.0 dB   |  -13.0 dB    |
@@ -139,16 +137,14 @@ Their manual also doesn't list a distortion we could expect at the peak. There a
 ![image](https://github.com/user-attachments/assets/5908d5fa-829b-415c-a14d-aa2f6b66933b)
 
 ### Thermal Performance of Load
-The input to the NX3000D was adjusted to give 194W of power. The FFT size was set to 64k, yielding a 1.3 second burst with the default processing delay between bursts (around 200mS). The 70C temperature was indicated at 90 seconds, and 90C was indicated at 140 seconds. 
-
-### Load 
+The input to the NX3000D was adjusted to give 194W of power. The FFT size was set to 64 k and 48 ksps, yielding a 1.3 second burst with the default processing delay between bursts (around 200mS). The 70C temperature was indicated at 90 seconds, and 90C was indicated at 140 seconds. 
 
 ## Load Ruggedness
-The Arcol planar resistors 
+The Arcol planar resistors are rated for 500 W each, and so two in parallel should allow momentary operation up to 1000 W. During testing of the NC3000D the levels went up to almost 2 kW, or 1000 W per resistor. It's not recommended to exceed the manufacturer's recommendation, of course. And in order to hit these power levels, the fuse will need to be upgraded. 
 
 
 # Summary
-It's important to understand the amp topology you are dealing with, as that has an impact on the attenuator you design. For balanced amps, you will need a balanced attenuator. And for single-ended amps, you will want a single-ended attenuator. Of course, in a perfect world there is no difference. But mis-matching attenuator types can put a heavy burden on the analyzer and limit in your input options. 
+It's important to understand the amp topology you are dealing with, as that has an impact on the attenuator you design. For balanced amps, you will need a balanced attenuator. And for single-ended amps, you will want a single-ended attenuator. Of course, in a perfect world there is no difference. But mismatching attenuator types can put a heavy burden on the analyzer and limit in your input options. 
 
 
 
