@@ -114,7 +114,7 @@ The attenuator settings are shown below. The attenuation you get depends on if t
 The resistors are rated for operation at 250C. However, that resistor is so large that it is much too hot to contemplate on a desktop. So, they max resistor temperature for safe operation has been limited to 70C. This is in line with temperatures consumers can experience around space heaters. There is a stick-on temp sensor on the upper resistor to help you keep tabs on temperatures. But it's up to the user to limit the temperature. 
 
 # Measurements
-Actual attenuator measurements were made and are recorded below:
+Actual attenuator measurements were made and are recorded below. Even though the attenuator board was built with 0.1% resistors, the measurements below factor reflect the 100 k input impedance of the analyzer.
 
 |       Position       |  BAL GAIN |  UNBAL GAIN  |
 |-----------------------|------------|--------------|
