@@ -38,20 +38,16 @@ And you specify an order of 3, then that means you see the amplitudes of the fol
 
 Now, in practice, as you move to higher orders, the amplitudes of the various products will often be down in the noise and specifying a higher-order IMD measurement will degrade your measurement and make it seem worse than it is. You need to consider the setting carefully. 
 
-### Running a SMPTE Test
-When the SMTPE test is run, you'll see a main display similar to the following. Note that we see a 60 Hz tone, and a 7 kHz tone that 12 dB below the level of the 60 Hz tone. This 4:1 ratio is fixed and prescribed by the specification. 
+### Adding Correlated and Uncorrelated Tones
+An important concept in IMD measurements is how we add related and unrelated tones. If we have two independent sines (that is, sines with random phases or frequencies), they are said to be uncorrelated and they combined as the square root of the sum of squares. For example, consider a 19 kHz sine and a 20 kHz sine. If they are both 0 dBV in amplitude, what is the RMS of these sines? The 0 dBV means an amplitude of 1V for each tone, and thus the combination of these two tones is ```Sqrt(1^2 + 1^2) = Sqrt(2) = 1.41 = 3.01 dBV```.
 
-![image](https://user-images.githubusercontent.com/27789827/194404726-293c2e5e-2ea3-4dd3-bf34-3dcdbe5d5268.png)
+So, equal amplitude uncorrelated tones means the combined amplitude is 3.01 dB greater than the amplitude of either tone. That is, the powers add linearly. 
 
-If we zoom in on the 7 kHz tone, we can see the mixing products clearly shown. Marker 0 is our 7 kHz tone, and markers 1 and 2 and 3 are the mixing products (along with the unmarked tones on the other side of the 7 kHz). Because we specified 5th order IMD measurement, the following frequencies are being considered: 6760, 6820, 6880, 6940, 7060, 7120, 7180, 7240 (frequencies below 6 kHz and above 8 kHz are always ignored for this measurement, regardless of the IMD Order setting. 
+For correlated tones, we can simply add the amplitudes together. That is, for two 0 dBV tones, the combination of these tones is 1+1 = 2Vrms = 6.02 dBV.
 
-![image](https://user-images.githubusercontent.com/27789827/194406139-fb35b36d-b889-416d-a72a-fa540951c5cd.png)
+What is important to understand in IMD measurements is that the products need to be treated as correlated tones since they are generated from nonlinear interactions.
 
-The run above was with a 256K FFT. If you specify an FFT that is too small, the measurement won't be able to discern the various mixing products. Make sure your system resolution (Add Measurements-> Sys:Resolution) is at least low single digit Hz. At a 48K sample rate, the 256K FFT yields a bin size of 0.18 Hz. 
-
-The resultant graph of the sweep is below. The plot above was the last measurement made, which is about -123 dBC. We know the harmonic that dominated the measurement was marker 1 (7.120 kHz), which is -115 dB below the 7 kHz reference. And we know the 7 kHz reference is 12 dB below the 60 Hz. So, the 7.120 kHz product is -115 -12 = 127 dB below the 60 Hz. And there are two of these mixing products: One at 7.120 kHz and another at 6880. When combined, that would bring the -127 figure to -124. 
-
-![image](https://user-images.githubusercontent.com/27789827/194407241-7f3cd6f9-84c4-480e-9086-ba343d496b4c.png)
+## Mixing Products
 
 For a SMPTE test, the following frequencies are considered for the given order:
 ```
@@ -63,21 +59,6 @@ Order: 5  Freqs: 6760, 6820, 6880, 6940, 7060, 7120, 7180, 7240
 Order: 6  Freqs: 6700, 6760, 6820, 6880, 6940, 7060, 7120, 7180, 7240, 7300
 ```
 
-**NOTE!** Beginning with software release 1.198, the way the spurious frequencies are summed has changed to align with the various standards. Previously, the symmetric high/low components were treated separately and all were RMS summed. But beginning with release 1.198, the symmetric pairs are linearly summed, and the resulting pair combinations are RMS summed. So, let's say you had a 7 kHz tone at -32 dBV, and a symmetric tone pair at 6940 and 7060 Hz at -60 dBV. And another symmetric set of tones at 6880 and 7120 Hz at -60 dBV. The first pair of tones at -60 dBV would sum to -54 dBV, and the second pair of tones at -60 dBV would sum to -54 dBV also. The RMS sum of the two -54 dB linear sums would be -50.97 dBV. And the IMD would be -32 - -50.97 = -18.97 dBV.
-
-This means measurements made on SW 1.198 or later will be 3 dB or so more pessimistic than earlier versions of software.
-
-### Running an ITU-R Test
-The ITU test uses a 19 kHz and 20 kHz tones set at equal levels. If you specify a 0 dBV output level, then each tone will be set to -3 dBV, which will give an RMS value of 0 dBV. Specifying an IMD order of five will result in the following frequencies being used for the RMS level calculation: 1000, 2000, 17000, 18000. Specifying an IMD order of 2 will result in just 1000 Hz being used. And an order of 3 will result in 1000, 2000 and 18000 being used. For the ITU-R test, the products are limited to those between 0 and 19 kHz (not inclusive).
-
-A graph of the ITU-R run is shown below. This was a run specified for -10 dBV, and as a result, each tone was set to -13 dBV. The product at 1 kHz is non-existent, and product at 18 kHz is -126 below the 19 kHz, or -129 below the RMS sum of the 19 and 20 kHz. 
-
-![image](https://user-images.githubusercontent.com/27789827/194415192-3506e819-a559-48de-8a49-be4e4f78e1df.png)
-
-The resultant plot is below:
-
-![image](https://user-images.githubusercontent.com/27789827/194415632-6c3d4613-de57-448e-a37d-fd48b5f5a494.png)
-
 For an ITU test, the following frequencies are considered for the given order:
 ```
 ITU
@@ -87,6 +68,44 @@ Order: 4  Freqs: 1000, 2000, 18000
 Order: 5  Freqs: 1000, 2000, 17000, 18000
 Order: 6  Freqs: 1000, 2000, 3000, 17000, 18000
 ```
+
+**NOTE!** Beginning with software release 1.198, the way the spurious frequencies are summed has changed to align with the various standards. Previously, the symmetric high/low components were treated separately and all were RMS summed. But beginning with release 1.198, the symmetric pairs are linearly summed, and the resulting pair combinations are RMS summed. So, let's say you had a 7 kHz tone at -32 dBV, and a symmetric tone pair at 6940 and 7060 Hz at -60 dBV. And another symmetric set of tones at 6880 and 7120 Hz at -60 dBV. The first pair of tones at -60 dBV would sum to -54 dBV, and the second pair of tones at -60 dBV would sum to -54 dBV also. The RMS sum of the two -54 dB linear sums would be -50.97 dBV. And the IMD would be -32 - -50.97 = -18.97 dBV.
+
+In short, harmonics in the same order are linearly summed, and harmonics across orders are RMS summed.
+
+This means measurements made on SW 1.198 or later will be 3 dB or so more pessimistic than earlier versions of software.
+
+## Verifying Performance.
+
+### ITU
+We can manually check the math of the measurements, which can be helpful to understanding what you are seeing.
+
+First, let's use the PWR IMD plug-in with the QA40x in single-ended loopback. First, we use ITU-R with an ending amplitude of 0 dBV and focus just on 2nd order products. The setup options are:
+
+![image](https://github.com/user-attachments/assets/802c7b6e-2ad4-4e41-a7c0-218ab60f06c6)
+
+And the resulting display is below. Note that our ending level is 0 dBV, and the software has set both the 19 and 20 kHz tones at -3.01 dBV. These sum to give us 0 dBV. Since we're only looking for second order products, the 1 kHz is our sole interest. Some debug code has been added to generate a 3rd sine at 1 kHz and -60 dBV. From the display below, we know the reference level is the sum of the 19 + 20 kHz tones (and that is 0 dBV) and the sole product is at -60 dBV. And so the IMD should be reported as -60 dBC.
+
+![image](https://github.com/user-attachments/assets/f2e9d369-518d-49cf-9293-b6e97046e748)
+
+The plot below shows the final point at -60 dB, which is correct. Additionally, the 0 dBV = 1Vrms and 8 ohm load equates to 125 mW, which is correct.
+
+![image](https://github.com/user-attachments/assets/3acbca5e-b723-4c42-b0f7-df24f11607f8)
+
+Now let's repeat the experiment for 3rd order IMD products. From above, this means we'll look at the sum of the 1k and 18k mixing products. These are of different orders, and so these will be RMS summed. We've again synthesized the additional tones and the plot is as follows. Note that we have both 1k and 18k tones at -60, and the RMS sum of these will be -60 + 3.01 = 056.99 dBV.
+
+![image](https://github.com/user-attachments/assets/785faae0-f6ed-43bc-9ad4-e37d1116e78b)
+
+And we know our reference level is 0 dBV and the amplitude of the mixing products is -57. And so we expect the reported IMD level to be -57 dBC. That is confirmed by the plot below:
+
+![image](https://github.com/user-attachments/assets/8d66ac53-3df4-4c01-9fea-d5be7403d54e)
+
+### SMPTE
+For 
+
+
+
+
 
 ## IMD with a Class D Amp
 
