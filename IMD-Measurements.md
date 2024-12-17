@@ -1,8 +1,8 @@
-IMD measurements are a means for teasing out non-linearities in amplifiers at frequencies beyond what THD can measure. Consider that with a 48 kHz sampling rate, measuring the linearity of an amplifier using a 10 kHz tone isn't that effective because you can only capture a single harmonic at 20 kHz. The third harmonic and beyond are beyond the Nyquist frequency.
+IMD measurements are a means for teasing out non-linearities in amplifiers, often at frequencies beyond what THD can measure. Consider that with a 48 kHz sampling rate, measuring the linearity of an amplifier using a 10 kHz tone isn't that effective because you can only capture a single harmonic at 20 kHz. The third harmonic and beyond are beyond the Nyquist frequency.
 
 There are generally two types of IMD measurements to consider. The first involves a very low frequency tone and a somewhat high frequency tone. This is commonly known as the SMTPE IMD measurement (often pronounced "sim-tee", but the full acronym stands for the Society of Motion Picture and Television Engineers). The second involves two higher frequency tones. This is commonly known as the ITU method. 
 
-**SMPTE** This method has been around since the late 1930’s. This test involves subjecting the device under test (DUT) to a low frequency tone (usually 60 Hz) and a mid-high tone (usually 7 KHz) and looking at the output. The ratio is also important, and the lower frequency tone is usually the stronger stimulus signal, and is usually 12 dB higher than the higher frequency tone (a 4:1 ratio).
+**SMPTE** This method has been around since the late 1930’s. This test involves subjecting the device under test (DUT) to a low frequency tone (usually 60 Hz) and a mid-high tone (usually 7 KHz) and looking at the output. The ratio is also important, and the lower frequency tone is usually the stronger stimulus signal, and is usually 12 dB higher than the higher frequency tone (a 4:1 ratio). The amplitude of the 7 kHz tone is considered the reference for which the mixing products are compared.
 
 **ITU-R** The ITU method might be even older than the SMPTE measurement, though it was originally known as the CCIF method. While the SMPTE was created by motion picture engineers, the CCIF/ITU test was created by communication engineers. In this test, two tones are generated 1 KHz apart and at the same amplitude. Usually, this is 19 KHz and 20 KHz, and then the resulting 1 kHz tone level is measured and referenced to the combined amplitude of the 19 and 20 KHz tones. You can also consider higher-order products, but usually 1 kHz is the most interesting. 
 
@@ -12,12 +12,11 @@ The IMD Automated Test on the QA40x software is the same for both the SMPTE and 
 
 For both tests, you specify the start and stop amplitudes. The test will sweep from the lower to the higher level, measuring IMD at each step. You can also specify the IMD order that you want to consider. 
 
-
 The IMD order determines the products that will be considered when computing the RMS of the harmonics. The "order" of products refers to the sum of the coefficients. For example, in an ideal amplifier, if you input frequencies F1 and F2, then the output will consist purely of those frequencies. But in an actual amplifier with non-linearities, you'll see mixing products. That is, you will see frequencies at 3*F1 - 2*F2. Or 2*F1 + 2*F2. Generalizing, you will see products at the following frequencies:
 
 ```M*F1 +/- N*F2, where M and N = 0..order-1```
 
-So, if you specify an order of 2 (the minimum), then that means you see the amplitudes of the following products considered (note the M and N coeffs sum to 2 or less):
+So, if you specify an order of 2 (the minimum allowed by the Automated Test plug-ins), then that means you see the amplitudes of the following products considered (note the M and N coeffs sum to 2 or less):
 
 ```
 0*F1 + 2*F2
@@ -38,14 +37,14 @@ And you specify an order of 3, then that means you see the amplitudes of the fol
 
 Now, in practice, as you move to higher orders, the amplitudes of the various products will often be down in the noise and specifying a higher-order IMD measurement will degrade your measurement and make it seem worse than it is. You need to consider the setting carefully. 
 
-### Adding Correlated and Uncorrelated Tones
-An important concept in IMD measurements is how we add related and unrelated tones. If we have two independent sines (that is, sines with random phases or frequencies), they are said to be uncorrelated and they combined as the square root of the sum of squares. For example, consider a 19 kHz sine and a 20 kHz sine. If they are both 0 dBV in amplitude, what is the RMS of these sines? The 0 dBV means an amplitude of 1V for each tone, and thus the combination of these two tones is ```Sqrt(1^2 + 1^2) = Sqrt(2) = 1.41 = 3.01 dBV```.
+## Adding Correlated and Uncorrelated Tones
+An important concept in IMD measurements is how we add related and unrelated tones. If we have two independent sines (that is, sines with random phases or frequencies), they are said to be uncorrelated and they combined as the square root of the sum of squares. For example, consider a 19 kHz sine and a 20 kHz sine. If they are both 0 dBV in amplitude, what is the RMS of these sines? The 0 dBV translates to an amplitude of 1V for each tone, and thus the combination of these two tones is ```Sqrt(1^2 + 1^2) = Sqrt(2) = 1.41 = 3.01 dBV```.
 
-So, equal amplitude uncorrelated tones means the combined amplitude is 3.01 dB greater than the amplitude of either tone. That is, the powers add linearly. 
+So, with equal-amplitude uncorrelated tones, the combined amplitude is 3.01 dB greater than the amplitude of either tone. That is, the powers add linearly, but the amplitudes add by RMS.
 
 For correlated tones, we can simply add the amplitudes together. That is, for two 0 dBV tones, the combination of these tones is 1+1 = 2Vrms = 6.02 dBV.
 
-What is important to understand in IMD measurements is that the products need to be treated as correlated tones since they are generated from nonlinear interactions.
+What is important to understand in IMD measurements is that the products from same-order interactions need to be treated as correlated tones since they are generated from the same nonlinear interactions. But products from different order interactions must be treated as uncorrelated tones.
 
 ## Mixing Products
 
@@ -92,7 +91,7 @@ The plot below shows the final point at -60 dB, which is correct. Additionally, 
 
 ![image](https://github.com/user-attachments/assets/3acbca5e-b723-4c42-b0f7-df24f11607f8)
 
-Now let's repeat the experiment for 3rd order IMD products. From above, this means we'll look at the sum of the 1k and 18k mixing products. These are of different orders, and so these will be RMS summed. We've again synthesized the additional tones and the plot is as follows. Note that we have both 1k and 18k tones at -60, and the RMS sum of these will be -60 + 3.01 = 056.99 dBV.
+Now let's repeat the experiment for 3rd order IMD products. From above, this means we'll look at the sum of the 1k and 18k mixing products. These are of different orders, and so these will be RMS summed. We've again synthesized the additional tones and the plot is as follows. Note that we have both 1k and 18k tones at -60, and the RMS sum of these will be -60 + 3.01 = 56.99 dBV.
 
 ![image](https://github.com/user-attachments/assets/785faae0-f6ed-43bc-9ad4-e37d1116e78b)
 
@@ -115,7 +114,7 @@ The graph confirms the math:
 
 ![image](https://github.com/user-attachments/assets/5e908221-a50b-4588-9099-0d55fd6ce071)
 
-Now, let's repeat looking at 3rd order products. Those will be 6880, 6940, 7060 and 7120 Hz. We'll linearly sum the 6880 and 7210 levels, and then linearly sum the 6940 and 7060 levels, and the RMS sum those two products. The plot is below. Again, the reference level is -10. The first products sum to -54, and the second products sum to -54. And the RMS sum of -54 dB and -54 dB will be -51. 
+Now, let's repeat looking at 3rd order products. Those will be 6880, 6940, 7060 and 7120 Hz. We'll linearly sum the 6880 and 7210 levels, and then linearly sum the 6940 and 7060 levels, and then RMS sum those two results. The plot is below. Again, the reference level is -10. The first products sum to -54, and the second products sum to -54. And the RMS sum of -54 dB and -54 dB will be -51 (all round numbers).
 
 ![image](https://github.com/user-attachments/assets/312d1f4d-1cf9-4d24-a7ac-3076da78f7c6)
 
@@ -123,8 +122,7 @@ And relative to the -10 reference level, that is -41 dBc which is confirmed by t
 
 ![image](https://github.com/user-attachments/assets/a2b1100f-8481-4d5f-8df5-44af96f02f73)
 
-Now, we haven't yet validated the power. We know the 7 kHz tone is at -10, which means the 60 Hz tone is at 2 dBV. The total RMS across the 20 kHz measurement is reported at 2.26 dBV = 1.297V, and ```1.297^2 / 8 = 210 mW``` which is also confirmed on the graph above.
-
+Finally, we validate power. We know the 7 kHz tone is at -10, which according to the spec means the 60 Hz tone is at 2 dBV. The total RMS across the 20 kHz measurement is reported at 2.26 dBV = 1.297V, and ```1.297^2 / 8 = 210 mW``` which is also confirmed on the graph above.
 
 ## IMD with a Class D Amp
 
