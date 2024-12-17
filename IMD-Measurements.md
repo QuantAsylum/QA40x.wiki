@@ -6,7 +6,7 @@ There are generally two types of IMD measurements to consider. The first involve
 
 **ITU-R** The ITU method might be even older than the SMPTE measurement, though it was originally known as the CCIF method. While the SMPTE was created by motion picture engineers, the CCIF/ITU test was created by communication engineers. In this test, two tones are generated 1 KHz apart and at the same amplitude. Usually, this is 19 KHz and 20 KHz, and then the resulting 1 kHz tone level is measured and referenced to the combined amplitude of the 19 and 20 KHz tones. You can also consider higher-order products, but usually 1 kHz is the most interesting. 
 
-The IMD Automated Test on the QA40x software is the same for both the SMPTE and ITU. The test type is specified by selecting either ITU or SMTPTE.
+The IMD Automated Test on the QA40x software is the same for both the SMPTE and ITU. The test type is specified by selecting either ITU or SMPTE.
 
 ![image](https://user-images.githubusercontent.com/27789827/194718311-7a180034-0815-4645-9d58-47d151b85ff7.png)
 
@@ -38,7 +38,7 @@ And you specify an order of 3, then that means you see the amplitudes of the fol
 Now, in practice, as you move to higher orders, the amplitudes of the various products will often be down in the noise and specifying a higher-order IMD measurement will degrade your measurement and make it seem worse than it is. You need to consider the setting carefully. 
 
 ## Adding Correlated and Uncorrelated Tones
-An important concept in IMD measurements is how we add related and unrelated tones. If we have two independent sines (that is, sines with random phases or frequencies), they are said to be uncorrelated and they combined as the square root of the sum of squares. For example, consider a 19 kHz sine and a 20 kHz sine. If they are both 0 dBV in amplitude, what is the RMS of these sines? The 0 dBV translates to an amplitude of 1V for each tone, and thus the combination of these two tones is ```Sqrt(1^2 + 1^2) = Sqrt(2) = 1.41 = 3.01 dBV```.
+An important concept in IMD measurements is how we add related and unrelated tones. If we have two independent sines (that is, sines with random phases or frequencies), they are said to be uncorrelated and they are combined using the square root of the sum of the squares. For example, consider a 19 kHz sine and a 20 kHz sine. If they are both 0 dBV in amplitude, what is the RMS of these sines? The 0 dBV translates to an amplitude of 1V for each tone, and thus the combination of these two tones is ```Sqrt(1^2 + 1^2) = Sqrt(2) = 1.41 = 3.01 dBV```.
 
 So, with equal-amplitude uncorrelated tones, the combined amplitude is 3.01 dB greater than the amplitude of either tone. That is, the powers add linearly, but the amplitudes add by RMS.
 
@@ -114,7 +114,7 @@ The graph confirms the math:
 
 ![image](https://github.com/user-attachments/assets/5e908221-a50b-4588-9099-0d55fd6ce071)
 
-Now, let's repeat looking at 3rd order products. Those will be 6880, 6940, 7060 and 7120 Hz. We'll linearly sum the 6880 and 7210 levels, and then linearly sum the 6940 and 7060 levels, and then RMS sum those two results. The plot is below. Again, the reference level is -10. The first products sum to -54, and the second products sum to -54. And the RMS sum of -54 dB and -54 dB will be -51 (all round numbers).
+Now, let's repeat looking at 3rd order products. Those will be 6880, 6940, 7060 and 7120 Hz. We'll linearly sum the 6880 and 7120 levels, and then linearly sum the 6940 and 7060 levels, and then RMS sum those two results. The plot is below. Again, the reference level is -10. The first products sum to -54, and the second products sum to -54. And the RMS sum of -54 dB and -54 dB will be -51 (all round numbers).
 
 ![image](https://github.com/user-attachments/assets/312d1f4d-1cf9-4d24-a7ac-3076da78f7c6)
 
