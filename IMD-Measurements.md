@@ -101,10 +101,29 @@ And we know our reference level is 0 dBV and the amplitude of the mixing product
 ![image](https://github.com/user-attachments/assets/8d66ac53-3df4-4c01-9fea-d5be7403d54e)
 
 ### SMPTE
-For 
+SMPTE is a bit more interesting, because we have pairs of harmonics in-band. Let's first just look at 2nd order harmonics. For SMPTE, that means 6940 and 7060 Hz.
 
+For this, we use the following options. Note we've selected SMPTE, and we've opted for a 2 dBV level. 
 
+![image](https://github.com/user-attachments/assets/560e6410-be5c-42a0-a082-81dc2b95c59d)
 
+The resulting plot is as follows. Since the 7 kHz is specified at 12 dB below the specified level, we'd expect the 7 kHz to be at -10 (which it is). We can see the generated products at +/- 60 Hz off the 7 kHz, and we've set each to -60. We can manually compute the IMD. First, we know the IMD reference is the 7 kHz amplitude, which is in this case is -10. Our mixing products can be linearly summed, giving us -54 dBV. And relative to the -10, that gives us a IMD performance of -44 dBc
+
+![image](https://github.com/user-attachments/assets/a34bf75b-b3a0-4f29-bfaa-6f312975e04c)
+
+The graph confirms the math:
+
+![image](https://github.com/user-attachments/assets/5e908221-a50b-4588-9099-0d55fd6ce071)
+
+Now, let's repeat looking at 3rd order products. Those will be 6880, 6940, 7060 and 7120 Hz. We'll linearly sum the 6880 and 7210 levels, and then linearly sum the 6940 and 7060 levels, and the RMS sum those two products. The plot is below. Again, the reference level is -10. The first products sum to -54, and the second products sum to -54. And the RMS sum of -54 dB and -54 dB will be -51. 
+
+![image](https://github.com/user-attachments/assets/312d1f4d-1cf9-4d24-a7ac-3076da78f7c6)
+
+And relative to the -10 reference level, that is -41 dBc which is confirmed by the graph:
+
+![image](https://github.com/user-attachments/assets/a2b1100f-8481-4d5f-8df5-44af96f02f73)
+
+Now, we haven't yet validated the power. We know the 7 kHz tone is at -10, which means the 60 Hz tone is at 2 dBV. The total RMS across the 20 kHz measurement is reported at 2.26 dBV = 1.297V, and ```1.297^2 / 8 = 210 mW``` which is also confirmed on the graph above.
 
 
 ## IMD with a Class D Amp
