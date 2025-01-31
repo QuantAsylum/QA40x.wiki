@@ -20,6 +20,7 @@
   * [SPKR THD versus Frequency](https://github.com/QuantAsylum/QA40x/wiki/SPKR-THD-versus-Frequency)
   * [SPKR Rub and Buzz](https://github.com/QuantAsylum/QA40x/wiki/Rub-and-Buzz)
   * [MISC Input Impedance](https://github.com/QuantAsylum/QA40x/wiki/MISC-Input-Impedance)
+  * [MISC RLC](https://github.com/QuantAsylum/QA40x/wiki/MISC-RLC-Measurements)
   * [Path Delay](https://github.com/QuantAsylum/QA402/wiki/Path-Delay)
   * [Amp Frequency (and Phase) Chirp](https://github.com/QuantAsylum/QA40x/wiki/Amp-Frequency-(and-Phase)-Response-Chirp)
   * [Amp Dynamics](https://github.com/QuantAsylum/QA402/wiki/Amp-Dynamics)
