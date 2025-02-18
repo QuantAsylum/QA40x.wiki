@@ -118,9 +118,9 @@ Actual attenuator measurements were made and are recorded below. Even though the
 
 |       Position       |  BAL GAIN |  UNBAL GAIN  |
 |-----------------------|------------|--------------|
-| POS A                |   0 dB     |     0 dB     |
-| POS B                | -17.65 dB   |   -12.69 dB    |
-| POS C                | -23.70 dB   |   -18.24 dB    |
+| POS A                |   -0.44 dB     |     -0.45 dB     |
+| POS B                | -18.08 dB   |   -13.14 dB    |
+| POS C                | -24.15 dB   |   -18.70 dB    |
 
 Using the NX3000D in bridged mode, with the load in Position C (gain = -23.70 dB), the NX3000D measured 1.34 kW of output power. The RMS voltage out of the amp was 73.35 Vrms (37.31 dBV) with the channel A gain at max. The atten knocked the 37.31 dBV down to 37.31-23.70=13.6 dBV, allow us to the use the +18 dBV input range. This gain was measured as 47.31 dB, which squares with the GEN1 output at -10 + 47.31 = 37.31 dBV.
 
@@ -135,6 +135,13 @@ Reading some forums, it seems Behringer likes to quote peak power when they spea
 Their manual also doesn't list a distortion we could expect at the peak. There are 3 LEDs for each channel. The first indicates -40 dB (signal present), the next is -6 dBV, then -3 then 0 dBV. At -8 dBV in the 0 dB LED will illuminate. This is showing 1.7 kW with 9.2% distortion.
 
 ![image](https://github.com/user-attachments/assets/5908d5fa-829b-415c-a14d-aa2f6b66933b)
+
+## Hypex NCx500
+A Hypex NCx500 class D was measured, as these are quite a bit more refined than the Behringer measured above. 
+
+Because the NCx500 drives the output + terminal and the output - terminal is held at ground, the load config was set to UNBALANCED and POS C (-18.74 dB of attenuation) was selected. 
+
+The QA403 was used in differential output mode. The L+ and L- BNC outputs were converted to RCA, and then an RCA to 1/4 Phono jack cable was used to connect to the NCx500 module. The actual unit used for testing was a Buckeye Amps NCx500 Monoblock. The Buckeye pre-amp was bypassed using the provided jumpers, and the Hypex module was set to 
 
 ### Thermal Performance of Load
 The input to the NX3000D was adjusted to give 194W of power. The FFT size was set to 64 k and 48 ksps, yielding a 1.3 second burst with the default processing delay between bursts (around 200mS). The 70C temperature was indicated at 90 seconds, and 90C was indicated at 140 seconds. 
