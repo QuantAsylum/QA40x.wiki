@@ -141,7 +141,38 @@ A Hypex NCx500 class D was measured, as these are quite a bit more refined than 
 
 Because the NCx500 drives the output + terminal and the output - terminal is held at ground, the load config was set to UNBALANCED and POS C (-18.74 dB of attenuation) was selected. 
 
-The QA403 was used in differential output mode. The L+ and L- BNC outputs were converted to RCA, and then an RCA to 1/4 Phono jack cable was used to connect to the NCx500 module. The actual unit used for testing was a Buckeye Amps NCx500 Monoblock. The Buckeye pre-amp was bypassed using the provided jumpers, and the Hypex module was set to 
+The QA403 was used in differential output mode. The L+ and L- BNC outputs were converted to RCA, and then an RCA to 1/4 Phono jack cable was used to connect to the NCx500 module via a 1/4" TRS to XLR. The actual unit used for testing was a Buckeye Amps NCx500 Monoblock. The Buckeye pre-amp was bypassed using the provided jumpers, and the Hypex module was set to "Buffered", which should provide between 26.6 dB and 27 dB of gain.
+
+The QA403 settings to achieve the input gain (due to the attenuator) and the output gain (due to the use of balanced analyzer outputs) are both set in the dBV Content Menu:
+
+![image](https://github.com/user-attachments/assets/e8aa0f23-acab-41c2-95dd-f18719b52132)
+
+With these settings made, we can measure the gain, which is a bit higher than the expected max of 27 dB:
+
+![image](https://github.com/user-attachments/assets/d2e8fae2-aa76-451c-8e33-9b17380d2e83)
+
+We can disable the QA403 output and take an RMS measurement (unweighted, 20 to 20 kHz). We see the noise is 55 uV. The NCx500 spec indicates buffered mode noise at 20uV (typical). Since it's not indicated, we might assume that is unweighted. Note this figure is equivalent to -85.13 dBV, and with 27.7 dB of gain, the input referenced noise is -112 dBV. This is getting close to the output noise of the QA403 DACs, and so we want to dig a bit more here.
+
+![image](https://github.com/user-attachments/assets/9baeb7ad-af12-4206-8e1a-0488277d8cff)
+
+First, let's change the Load jumpes to POS A and update the input gain. The measured noise doesn't change, suggesting the measurement is valid. 
+
+![image](https://github.com/user-attachments/assets/be9932f7-bb38-40e1-867e-e71376bdf0d1)
+
+Next, we can short the XLR Hot and Cold together (and optionally connect both to Chassis Ground). This causes a big rise in hum and noise:
+
+![image](https://github.com/user-attachments/assets/aad56cf3-0326-4253-9d69-4a10524ead7b)
+
+So, we might take the 50 uV noise figure (unweighted, 20-20 kHz) as the actual measured noise.
+
+Next, let's do a sweep of THD versus Frequency at 10, 100 and 300W. For this, we need to revert to POS C (-18.70 dB attenuation). For this, we'll use the PWR THD versus Frequency Automated Test. 
+
+ 
+
+
+
+
+
 
 ### Thermal Performance of Load
 The input to the NX3000D was adjusted to give 194W of power. The FFT size was set to 64 k and 48 ksps, yielding a 1.3 second burst with the default processing delay between bursts (around 200mS). The 70C temperature was indicated at 90 seconds, and 90C was indicated at 140 seconds. 
