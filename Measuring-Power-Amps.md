@@ -142,6 +142,9 @@ The input to the NX3000D was adjusted to give 194W of power. The FFT size was se
 ## Load Ruggedness
 The Arcol planar resistors are rated for 500 W each, and so two in parallel should allow momentary operation up to 1000 W. During testing of the NC3000D the levels went up to almost 2 kW, or 1000 W per resistor. It's not recommended to exceed the manufacturer's recommendation, of course. And in order to hit these power levels, the fuse will need to be upgraded. 
 
+## Load Design Files
+A link to the various design files, including gerbers and dxf, is located [HERE](https://cdn.shopify.com/s/files/1/1631/5609/files/Arcol_Load_Board_REVC_Public.zip?v=1739842512).
+
 
 # Summary
 It's important to understand the amp topology you are dealing with, as that has an impact on the attenuator you design. For balanced amps, you will need a balanced attenuator. And for single-ended amps, you will want a single-ended attenuator. Of course, in a perfect world there is no difference. But mismatching attenuator types can put a heavy burden on the analyzer and limit in your input options. 
