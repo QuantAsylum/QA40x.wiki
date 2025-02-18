@@ -136,7 +136,13 @@ Their manual also doesn't list a distortion we could expect at the peak. There a
 
 ![image](https://github.com/user-attachments/assets/5908d5fa-829b-415c-a14d-aa2f6b66933b)
 
-## Hypex NCx500
+### Thermal Performance of Load
+The input to the NX3000D was adjusted to give 194W of power. The FFT size was set to 64 k and 48 ksps, yielding a 1.3 second burst with the default processing delay between bursts (around 200mS). The 70C temperature was indicated at 90 seconds, and 90C was indicated at 140 seconds. 
+
+## Load Ruggedness
+The Arcol planar resistors are rated for 500 W each, and so two in parallel should allow momentary operation up to 1000 W. During testing of the NC3000D the levels went up to almost 2 kW, or 1000 W per resistor. It's not recommended to exceed the manufacturer's recommendation, of course. And in order to hit these power levels, the fuse will need to be upgraded. 
+
+# Hypex NCx500
 A Hypex NCx500 class D was measured, as these are quite a bit more refined than the Behringer measured above. 
 
 Because the NCx500 drives the output + terminal and the output - terminal is held at ground, the load config was set to UNBALANCED and POS C (-18.74 dB of attenuation) was selected. 
@@ -167,18 +173,9 @@ So, we might take the 50 uV noise figure (unweighted, 20-20 kHz) as the actual m
 
 Next, let's do a sweep of THD versus Frequency at 10, 100 and 300W. For this, we need to revert to POS C (-18.70 dB attenuation). For this, we'll use the PWR THD versus Frequency Automated Test. 
 
- 
+![image](https://github.com/user-attachments/assets/fff4facb-ecb1-4ec8-8467-5148902770fc)
 
-
-
-
-
-
-### Thermal Performance of Load
-The input to the NX3000D was adjusted to give 194W of power. The FFT size was set to 64 k and 48 ksps, yielding a 1.3 second burst with the default processing delay between bursts (around 200mS). The 70C temperature was indicated at 90 seconds, and 90C was indicated at 140 seconds. 
-
-## Load Ruggedness
-The Arcol planar resistors are rated for 500 W each, and so two in parallel should allow momentary operation up to 1000 W. During testing of the NC3000D the levels went up to almost 2 kW, or 1000 W per resistor. It's not recommended to exceed the manufacturer's recommendation, of course. And in order to hit these power levels, the fuse will need to be upgraded. 
+Sweeping at 300W, 20-10 kHz and 3 points per octave yielded 27 test steps. At 64k FFT, each step took 1.4 seconds. The load was around 70C after the test had completed.
 
 ## Load Design Files
 A link to the various design files, including gerbers and dxf, is located [HERE](https://cdn.shopify.com/s/files/1/1631/5609/files/Arcol_Load_Board_REVC_Public.zip?v=1739842512).
