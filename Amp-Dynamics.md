@@ -91,6 +91,8 @@ Next, let's look at the compressor in a region it's more commonly used, and that
 
 ![image](https://user-images.githubusercontent.com/27789827/138962639-12c34f63-844a-4622-af46-c722284b521b.png)
 
+(See the Forum Post [HERE](https://forum.quantasylum.com/t/issues-with-calibration-compared-with-my-audio-precision/1880/20) for more info on measuring a compressor). 
+
 ## Conclusion
 With the additional peak detection intelligence added and the ability to de-skew the incoming waveform (both added in release 1.13) it should be much easier to see the mechanics of a DAW-based compressor in action.
 
