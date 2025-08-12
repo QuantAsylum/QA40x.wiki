@@ -11,18 +11,18 @@ Some common accessories you will need:
 ### BNC Shorting Blocks
 The analyzer has differential inputs for both the left and right channels. Shorting blocks are used to short the unused INPUTS on the audio analyzer. For example, if you want to make a single-ended measurement on the L+ input, then you need a shorting block on the L- input. NEVER connect a shorting block to the outputs of the analyzer as it can overheat the output opamps and that could cause a shift in performance. 
 
-There are generally two types of shorting blocks: 50 ohms or 75 ohms. Either will work. They are commonly used for terminating CCTV equipment. A picture of some BNC shorting blocks sold on [Amazon](https://www.amazon.com/CESS-Coaxial-Connector-Adapter-Terminator/dp/B01ASF5H18/) are below:
+There are generally two types of shorting blocks: 50 ohms or 75 ohms. Either will work. They are commonly used for terminating CCTV equipment. A picture of some BNC shorting blocks sold on [Amazon](https://www.amazon.com/s?k=bnc+terminators) are below:
 
 ![image](https://user-images.githubusercontent.com/27789827/116827338-56ade300-ab4d-11eb-807e-6a16901d4fa3.png)
 
 You will need at most 4 of these, but they are inexpensive and they will eventually "wear out" and deliver an intermittent connection. So, look for a deal where you are buying 10 at a time. They are handy to have around.
 
 ### BNC Cables
-The QA402 uses BNC inputs and outputs. For loopback tests, you might want some short and very flexible BNC cables. These can be useful for patching between the QA40x hardware and other QuantAsylum equipment (such as the QA451). The 6" length works well for loopback and also when the QuantAsylum equipment is stacked atop each other. At audio frequencies, you don't need thick coax. Long, thick cables are tougher to bend around a tight radius. 
+The QA402 uses BNC inputs and outputs. For loopback tests, you might want some short and very flexible BNC cables. These can be useful for patching between the QA40x hardware and other QuantAsylum equipment (such as the QA451). The 6" length works well for loopback and also when the QuantAsylum equipment is stacked atop each other. At audio frequencies, you don't need thick coax. Long, thick cables are tougher to bend around a tight radius. Look for cables with a <3mm diameter.
 
 ![image](https://user-images.githubusercontent.com/27789827/116827584-8c070080-ab4e-11eb-8b86-382822dfdac5.png)
 
-For single-ended loopback tests, you will need 2 of these (4 for balanced). The best source of BNC cables we've found is [PI Manufacturing](https://www.pimfg.com/product-detail/VB870-BNC-MM-6). 
+For single-ended loopback tests, you will need 2 of these (4 for balanced). 
 
 ### Getting to XLR
 The QA402 and QA403 hardware can be adapted to XLR via adapters. In an XLR connection, Pin 2 and Pin 3 carry the signals. The signals are balanced, meaning they are 180 degrees out of phase. If you wanted to take the QA40x hardware output to an XLR connector, you'd take the L+ output and connect that to Pin 2 of the XLR, and the L- output and connect that to Pin 3 of the XLR. And the BNC shells (which are all connected together) would be Pin 1 on the XLR connector.
