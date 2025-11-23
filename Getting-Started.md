@@ -44,7 +44,7 @@ When looking at cables, it's important to make sure the balanced signals are pre
 ![image](https://user-images.githubusercontent.com/27789827/169875348-08899404-d28a-4fc0-ba5a-ce340c04edaf.png)
 
 ### USB Cable
-The QA402 pulls around 800 mA of current over the USB connection. You want to minimize the drop across the USB cable, and that means you'll want what is normally called a "heavy duty USB cable." Often, you'll see the wire gauges written on the side of the sleeve. Look for cables that are 24 gauge for the power conductors. As with the BNC shorting blocks, [Amazon](https://www.amazon.com/gp/product/B01D8RBSPM) is a good place for these 24 AWG cables if you don't already have some.
+The QA402 pulls around 800 mA of current over the USB connection. You want to minimize the drop across the USB cable, and that means you'll want what is normally called a "heavy duty USB cable." Often, you'll see the wire gauges written on the side of the sleeve. Look for cables that are 24 gauge for the power conductors. As with the BNC shorting blocks, [Amazon](https://www.amazon.com/Monoprice-USB-Male-USB-B-Cable/dp/B002KL26JA) is a good place for these 24 AWG cables if you don't already have some.
 
 The QA40x application will report the measured USB voltage in the status bar. When the voltage is too low, you'll see the USB voltage reported with an orange background (borderline) or red background (too low). It's OK to use with the analyzer if your USB voltage is too low, but some measurements that rely on large signal swings might be invalid. 
 
