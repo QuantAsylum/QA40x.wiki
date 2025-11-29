@@ -2,7 +2,7 @@
 * [Home](https://github.com/QuantAsylum/QA402/wiki)
 * [Getting Started](https://github.com/QuantAsylum/QA402/wiki/Getting-Started)
 * [Linux and MacOS](https://github.com/QuantAsylum/QA40x/wiki/Linux-and-MacOS)
-* [Verifying Calibration Manually](https://github.com/QuantAsylum/QA40x/wiki/Verifying-Calibration)
+* [Verifying Calibration Manually](https://github.com/QuantAsylum/QA40x/wiki/Verifying-Calibration-Manually)
 * [Verifying Calibration Automatically](https://github.com/QuantAsylum/QA40x/wiki/Verifying-Calibration-Automatically)
 * [Verifying USB Connectivity](https://github.com/QuantAsylum/QA40x/wiki/Verifying-USB-Connectivity)
 * [DAC Output Diagram](https://github.com/QuantAsylum/QA402/wiki/DAC-Output-Block-Diagram)
