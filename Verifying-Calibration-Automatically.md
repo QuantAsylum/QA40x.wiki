@@ -12,3 +12,27 @@ DVMs tend to have ranges that based on multiples of either 1's or 2's. That is, 
 The range choice matters, and so make sure you are clear on the your DVM type. 
 
 ## Starting the Test
+In the 1.221 and later software releases, you'll see a new menu item in Help, and that is "Verify Calibration". Before running, make sure your DVM and QA40x hardware are both acclimated to room temperature, and that the DVM is within the specified limits in your most recent calibration certificate for that instrument. 
+
+When you select the Verify Calibration menu item, you'll see a window as below:
+
+<img width="891" height="1132" alt="image" src="https://github.com/user-attachments/assets/250954d7-fdbb-444e-9d8d-677414ad5125" />
+
+Note that you need to select the range type appropriate for your DVM. And as you change the range type, you'll notice the specified reading and range errors will change. Carefully copy the manufacturer's accuracy specifications for AC readings into the fields. You can also enter the DVM details, room temperature and analyzer serial number. The test frequency you select will be the test at which everything is run. Typically, this will be 1000 Hz.
+
+After entering the test details, you can click "Start Verification" and you'll see the task window populate with tasks you must complete. For example, the first task we see instructs us to apply shorting blocks to L- IN and R- IN.
+
+<img width="881" height="479" alt="image" src="https://github.com/user-attachments/assets/f0c2f74a-5561-4f19-b8cc-0f08113a82a5" />
+
+Complete the task, and then click Next. You'll see the completed task go dim and get pushed downward, and a new task appear at the top.
+
+<img width="881" height="479" alt="image" src="https://github.com/user-attachments/assets/33aa05c7-928a-4354-b16e-883d42e7a18c" />
+
+Work your way through the tasks. You can scroll through to see completed tasks. The first few tasks will use your benchtop DVM to verify the output ranges of the QA40x hardware. Once the errors are known for the L+ output, the DVM is no longer needed and we can then use the L+ out to drive the 4 inputs (L+ IN, L- IN, R+ IN, R- IN). And once we know the error of those inputs relative to the L+ out (for which we know the DVM error) we can then measure the 4 outputs (L+ OUT, L- OUT, R+ OUT, R- OUT). This means all measurements can be made and traced back to the initial DVM errors we made. 
+
+There are 13 tasks total, and the process should take about 10-15 minutes. Once it has completed, you'll see the following (the graph will build as you complete the steps).
+
+<img width="891" height="1132" alt="image" src="https://github.com/user-attachments/assets/80213c67-34d2-48ca-8e53-8cbf644b9b73" />
+
+What this lets us see is the relative IO linearity of the analyzer
+
