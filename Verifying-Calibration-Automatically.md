@@ -34,5 +34,15 @@ There are 13 tasks total, and the process should take about 10-15 minutes. Once 
 
 <img width="891" height="1132" alt="image" src="https://github.com/user-attachments/assets/80213c67-34d2-48ca-8e53-8cbf644b9b73" />
 
-What this lets us see is the relative IO linearity of the analyzer
+What this lets us see is the relative IO linearity of the analyzer, from -100 dBV to 18 dBV. Here we can see make the statement that for -20 dBV output, we can see the error is inside the ±0.05 dB error bars. Note that this graph doesn't reflect any of the absolute DVM measurements. This is just relative errors. 
+
+When the last task is completed, you should also see a HTML page open in your browser. You can then use your browser to print the HTML report to PDF. Use printer scaling if needed to get it all to fit a single page. You can see a PDF test report [HERE](https://github.com/user-attachments/files/24553050/Calibration.Report.pdf)
+
+The test report is where you'll see relative and absolute errors combined, and a summary. For the unit tested above, the last paragraph of the summary gives the information we need: "If we conservatively add the worst-case linearity deviation to the worst-case absolute error from the DVM checks, we obtain an overall upper bound on level accuracy of roughly
+±0.39% over the region from about 50 dB below full-scale input up to full-scale. In practice, typical errors will be smaller than this bound."
+
+This means we can expect our worst-case error to be about ±0.4% over the measured range. Note that the analyzer can only verify itself up to 18 dBV (about 8Vrms) and so we can't really know what the error might be beyond that, however, we can be reasonably confident it is similar because the input attenuators are resistive, and we'd not expect to see a shift in resistors at higher input voltages.
+
+
+
 
